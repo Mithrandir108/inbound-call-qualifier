@@ -1,0 +1,70 @@
+{
+  "$id": "tenant",
+  "title": "Tenant config (one fictional Aircall customer)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "country",
+    "crm",
+    "aircall_number_id",
+    "languages",
+    "plans",
+    "currency"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "enum": [
+        "MX",
+        "BR",
+        "CO"
+      ]
+    },
+    "crm": {
+      "enum": [
+        "hubspot",
+        "salesforce",
+        "monday"
+      ]
+    },
+    "aircall_number_id": {
+      "type": "integer"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "es-MX",
+          "es-CO",
+          "pt-BR",
+          "en-US"
+        ]
+      },
+      "minItems": 1
+    },
+    "plans": {
+      "type": "object",
+      "description": "Fictional monthly price per plan, used only to turn created deals into a fictional MRR pipeline figure.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "currency": {
+      "enum": [
+        "MXN",
+        "BRL",
+        "COP",
+        "USD"
+      ]
+    }
+  }
+}

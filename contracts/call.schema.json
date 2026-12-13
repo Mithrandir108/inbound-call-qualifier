@@ -1,0 +1,24 @@
+{
+  "$id": "call",
+  "title": "Call object (subset used by this integration)",
+  "description": "Subset of the call object sent with call.ended. Times are UNIX seconds. Talk time = ended_at - answered_at.",
+  "type": "object",
+  "required": ["id", "direction", "status", "started_at", "ended_at", "duration", "raw_digits", "number"],
+  "properties": {
+    "id": { "type": "integer" },
+    "direction": { "enum": ["inbound", "outbound"] },
+    "status": { "enum": ["done", "initial", "answered"] },
+    "started_at": { "type": "integer" },
+    "answered_at": { "type": ["integer", "null"] },
+    "ended_at": { "type": "integer" },
+    "duration": { "type": "integer", "minimum": 0 },
+    "raw_digits": { "type": "string", "pattern": "^\\+[0-9 ]{8,20}$" },
+    "missed_call_reason": { "type": ["string", "null"] },
+    "number": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": { "id": { "type": "integer" }, "name": { "type": "string" } }
+    },
+    "tags": { "type": "array", "items": { "type": "object" } }
+  }
+}
