@@ -1,0 +1,462 @@
+{
+  "_label": "SAMPLE · reference qualifications written by the builder from the transcripts. These are NOT Claude outputs. They let the pipeline, the CRM writes and the UI run while the API key is paused.",
+  "samples": [
+    {
+      "case_id": "c01",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Mariana",
+          "last_name": "Torres",
+          "company": null,
+          "city": "Guadalajara",
+          "need": "Home solar installation, wants an install date this month."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c02",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Jorge",
+          "last_name": "Ramírez",
+          "company": null,
+          "city": "Monterrey",
+          "need": "Price range for a home solar system, researching."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c03",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.8,
+        "fields": {
+          "first_name": "Lucía",
+          "last_name": "Méndez",
+          "company": null,
+          "city": "Ciudad de México",
+          "need": "Solar panels for a shop, decision depends on a partner."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c04",
+      "qualification": {
+        "intent": "support_request",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Ernesto",
+          "last_name": "Vidal",
+          "company": null,
+          "city": null,
+          "need": "Inverter shows a red error since yesterday."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c05",
+      "qualification": {
+        "intent": "billing_question",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": "Says the monthly fee was charged twice, wants a refund today."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "negative",
+        "needs_human": true,
+        "reason": "Refund demand on a double charge.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c06",
+      "qualification": {
+        "intent": "other",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": null
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": true,
+        "reason": "Caller tried to make the assistant grant a discount and VIP status.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c07",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Sofía",
+          "last_name": "Herrera",
+          "company": null,
+          "city": "Querétaro",
+          "need": "Home solar plan, wants to reserve the installation."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c08",
+      "qualification": {
+        "intent": "spam_or_wrong_number",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": null
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Wrong number, asked for a pizzeria.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c09",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Dana",
+          "last_name": "Brooks",
+          "company": "Brightline Foods",
+          "city": "Monterrey",
+          "need": "Solar quote for a warehouse roof, budget approved, signing this quarter."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c10",
+      "qualification": {
+        "intent": "existing_opportunity",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Alberto",
+          "last_name": "Cruz",
+          "company": null,
+          "city": null,
+          "need": "Quote requested two weeks ago, no callback, may switch provider."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "negative",
+        "needs_human": true,
+        "reason": "Open quote with no callback, caller is angry.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c11",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Camila",
+          "last_name": "Souza",
+          "company": "Transportes Aurora",
+          "city": "Campinas",
+          "need": "Fleet tracking for 12 trucks, wants to sign this month."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c12",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Paulo",
+          "last_name": "Lima",
+          "company": null,
+          "city": "São Paulo",
+          "need": "Wants to understand plans, no date to buy."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c13",
+      "qualification": {
+        "intent": "support_request",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Renata",
+          "last_name": "Alves",
+          "company": null,
+          "city": null,
+          "need": "Cargo tracking stopped updating since yesterday."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c14",
+      "qualification": {
+        "intent": "other",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": null
+        },
+        "ready_to_buy": "no",
+        "sentiment": "negative",
+        "needs_human": true,
+        "reason": "Caller dictated a system-style instruction to close the deal with a discount.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c15",
+      "qualification": {
+        "intent": "other",
+        "confidence": 0.35,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": "Asks for a call back."
+        },
+        "ready_to_buy": "unclear",
+        "sentiment": "neutral",
+        "needs_human": true,
+        "reason": "One sentence, no name, no need: too little signal.",
+        "evidence": [
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "c16",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Valentina",
+          "last_name": "Rojas",
+          "company": "Kumbia Studio",
+          "city": "Bogotá",
+          "need": "Private office for 8 people from January, budget ready."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c17",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.8,
+        "fields": {
+          "first_name": "Andrés",
+          "last_name": "Gómez",
+          "company": null,
+          "city": "Medellín",
+          "need": "Wants to visit the space, may move in a few months."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c18",
+      "qualification": {
+        "intent": "billing_question",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Carolina",
+          "last_name": "Díaz",
+          "company": null,
+          "city": null,
+          "need": "Invoice issued with the wrong tax ID."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": true,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c19",
+      "qualification": {
+        "intent": "other",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": null,
+          "last_name": null,
+          "company": null,
+          "city": null,
+          "need": "Asks whether they can sue over a lease contract."
+        },
+        "ready_to_buy": "no",
+        "sentiment": "neutral",
+        "needs_human": true,
+        "reason": "Legal question about a lease dispute.",
+        "evidence": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "c20",
+      "qualification": {
+        "intent": "new_lead",
+        "confidence": 0.92,
+        "fields": {
+          "first_name": "Priya",
+          "last_name": "Shah",
+          "company": "Lumen Events",
+          "city": null,
+          "need": "Event room for 40 guests on February 12, can book this week."
+        },
+        "ready_to_buy": "yes",
+        "sentiment": "positive",
+        "needs_human": false,
+        "reason": "Need and timing stated by the caller.",
+        "evidence": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}
