@@ -10,7 +10,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | Milestone | What it proves | Status |
 |---|---|---|
 | 1 · Contracts & fictional data | JSON Schema at every boundary, 20 labelled calls | tested |
-| 2 · Webhooks & Custom Actions API | Webhook token check, idempotency, REST endpoints for the voice agent | pending |
+| 2 · Webhooks & Custom Actions API | Webhook token check, idempotency, retry queue, REST endpoints for the voice agent (OpenAPI) | tested |
 | 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface | pending |
 | 4 · Code-controlled Claude step | Versioned prompt, strict output, business rules in code | pending |
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector | pending |
@@ -23,6 +23,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 ```bash
 npm install
 npm test
+npm start          # local server on :8787 with an in-memory CRM
 ```
 
 ## Repo map
@@ -30,7 +31,8 @@ npm test
 ```
 contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CRM command, tenant
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
-src/         pipeline code
+openapi/     Custom Actions spec (OpenAPI 3.1)
+src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/
 tests/       node:test suites
 ```
 
