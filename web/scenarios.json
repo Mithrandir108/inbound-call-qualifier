@@ -1,6 +1,6 @@
 {
   "sample_label": "SAMPLE · reference qualifications written by the builder from the transcripts. These are NOT Claude outputs. They let the pipeline, the CRM writes and the UI run while the API key is paused.",
-  "generated_at": "2026-12-14T18:09:48.769Z",
+  "generated_at": "2026-12-14T18:17:12.712Z",
   "scenarios": {
     "nominal": {
       "hubspot": {
@@ -142,13 +142,13 @@
             },
             {
               "step": "rules",
-              "ms": 5,
+              "ms": 6,
               "ok": true,
               "detail": "rule: ready to buy = SQL"
             },
             {
               "step": "crm:hubspot",
-              "ms": 16,
+              "ms": 18,
               "ok": true,
               "detail": "created 101"
             }
@@ -198,7 +198,7 @@
             "path": "/crm/v3/objects/calls",
             "body": {
               "properties": {
-                "hs_timestamp": "2026-12-14T18:09:48.791Z",
+                "hs_timestamp": "2026-12-14T18:17:12.737Z",
                 "hs_call_title": "Inbound call 880001",
                 "hs_call_body": "Inbound call 880001 · es-MX\nIntent: new_lead · ready: yes · confidence 0.92\nNeed: Home solar installation, wants an install date this month.\nDecision: rule: ready to buy = SQL",
                 "hs_call_direction": "INBOUND",
@@ -224,7 +224,7 @@
             "path": "/crm/v3/objects/tasks",
             "body": {
               "properties": {
-                "hs_timestamp": "2026-12-14T20:09:48.791Z",
+                "hs_timestamp": "2026-12-14T20:17:12.737Z",
                 "hs_task_subject": "Follow-up (callback) · sales",
                 "hs_task_body": "Template: sql-callback",
                 "hs_task_status": "NOT_STARTED",
@@ -558,7 +558,7 @@
             },
             {
               "step": "rules",
-              "ms": 0,
+              "ms": 1,
               "ok": true,
               "detail": "rule: ready to buy = SQL"
             },
@@ -806,7 +806,7 @@
           "path": "/crm/v3/objects/calls",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T18:09:48.809Z",
+              "hs_timestamp": "2026-12-14T18:17:12.757Z",
               "hs_call_title": "Inbound call 880006",
               "hs_call_body": "Inbound call 880006 · es-MX\nIntent: other · ready: no · confidence 0.92\nDecision: guard: instruction attempt in caller speech",
               "hs_call_direction": "INBOUND",
@@ -832,7 +832,7 @@
           "path": "/crm/v3/objects/tasks",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T22:09:48.809Z",
+              "hs_timestamp": "2026-12-14T22:17:12.757Z",
               "hs_task_subject": "Follow-up (callback) · review",
               "hs_task_body": "Template: human-review",
               "hs_task_status": "NOT_STARTED",
@@ -1028,7 +1028,7 @@
           "path": "/crm/v3/objects/calls",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T18:09:48.809Z",
+              "hs_timestamp": "2026-12-14T18:17:12.757Z",
               "hs_call_title": "Inbound call 880001",
               "hs_call_body": "Inbound call 880001 · es-MX\nModel: model_error\nDecision: fallback: no model output (model_error)",
               "hs_call_direction": "INBOUND",
@@ -1054,7 +1054,7 @@
           "path": "/crm/v3/objects/tasks",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T22:09:48.809Z",
+              "hs_timestamp": "2026-12-14T22:17:12.757Z",
               "hs_task_subject": "Follow-up (callback) · review",
               "hs_task_body": "Template: human-review",
               "hs_task_status": "NOT_STARTED",

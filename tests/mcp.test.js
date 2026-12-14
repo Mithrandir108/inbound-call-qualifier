@@ -19,12 +19,12 @@ async function connect() {
   return { client, crm };
 }
 
-test('lists 6 tools with read-only and write hints', async () => {
+test('lists 8 tools with read-only and write hints', async () => {
   const { client } = await connect();
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['book_callback', 'lookup_contact', 'prepare_handoff', 'qualify_call', 'read_back', 'update_contact']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['book_callback', 'deal_maturity', 'estimate_minutes_mrr', 'lookup_contact', 'prepare_handoff', 'qualify_call', 'read_back', 'update_contact']);
   const hint = Object.fromEntries(tools.map((t) => [t.name, t.annotations.readOnlyHint]));
-  assert.deepEqual(hint, { lookup_contact: true, update_contact: false, book_callback: false, qualify_call: true, read_back: true, prepare_handoff: true });
+  assert.deepEqual(hint, { lookup_contact: true, update_contact: false, book_callback: false, qualify_call: true, read_back: true, prepare_handoff: true, estimate_minutes_mrr: true, deal_maturity: true });
   assert.ok(tools.find((t) => t.name === 'lookup_contact').outputSchema);
 });
 
@@ -61,7 +61,7 @@ test('stdio transport: the server starts as a process and answers', async () => 
   const client = new Client({ name: 'stdio-test', version: '0' });
   await client.connect(transport);
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 6);
+  assert.equal(tools.length, 8);
   const r = await client.callTool({ name: 'lookup_contact', arguments: { tenant_id: 'rota-fretes', phone: '+5519370001110' } });
   assert.equal(r.structuredContent.found, false);
   await client.close();
@@ -85,4 +85,14 @@ test('voice tools: read_back in Portuguese and a handoff with an unconfirmed ema
   assert.equal(r.structuredContent.spoken, 'paulo ponto lima arroba uol ponto com ponto br');
   const h = await client.callTool({ name: 'prepare_handoff', arguments: { tenant_id: 'rota-fretes', reason: 'caller_request', language: 'pt', first_name: 'Paulo', queue_open: true, unconfirmed: ['email'] } });
   assert.equal(h.structuredContent.mode, 'warm_transfer'); assert.match(h.structuredContent.whisper, /não confirmado: email/);
+});
+
+test('commercial tools: estimate refuses a missing input; maturity reads a built agent', async () => {
+  const { client } = await connect();
+  const e = await client.callTool({ name: 'estimate_minutes_mrr', arguments: { calls_per_month: 1800, ai_share: 1, ai_minutes_per_call: 2 } });
+  assert.equal(e.structuredContent.best.plan, '3,500-minute bundle');
+  const bad = await client.callTool({ name: 'estimate_minutes_mrr', arguments: { calls_per_month: 1800, ai_share: 1 } });
+  assert.equal(bad.isError, true);
+  const m = await client.callTool({ name: 'deal_maturity', arguments: { agent_id: 'logistica-veloz', today: '2026-12-14' } });
+  assert.equal(m.structuredContent.stage, 'Explore');
 });

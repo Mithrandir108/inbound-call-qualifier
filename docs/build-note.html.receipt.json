@@ -1,14 +1,14 @@
 {
   "file": "build-note.html",
-  "sha256": "4f54a50e9670a5f5b9adc681051fa17343415cfb38efdbc08bd99f2de0f4e6e2",
-  "bytes": 190566,
-  "at": "2026-12-14T08:49:10+00:00",
+  "sha256": "69dc7c0a0c8f1b4bfd454935e5a053a98af19bbf716727f5016f93289c9fb02b",
+  "bytes": 204815,
+  "at": "2026-12-14T18:19:19+00:00",
   "gates": {
     "validate": "pass",
     "deliver": "pass",
     "check": "pass"
   },
-  "diagrams": 2,
+  "diagrams": 3,
   "sections": [
     "tour",
     "map",

@@ -10,6 +10,17 @@ import { createSampleQualifier, SAMPLE_LABEL } from '../src/qualify/samples.js';
 import { buildRequest } from '../src/qualify/claude.js';
 import { readFileSync } from 'node:fs';
 import { simulate } from '../src/voice/simulate.js';
+import { copyFileSync } from 'node:fs';
+import { maturity } from '../src/commercial/maturity.js';
+
+// Calculator page: same pricing module and price book as the tests; deal cards from the built agents.
+copyFileSync(new URL('../src/commercial/pricing.js', import.meta.url), new URL('./pricing.js', import.meta.url));
+copyFileSync(new URL('../commercial/price-book.json', import.meta.url), new URL('./price-book.json', import.meta.url));
+const deals = ['clinicas-alba', 'logistica-veloz'].map((id) => {
+  const c = JSON.parse(readFileSync(new URL(`../agents/${id}/agent-config.json`, import.meta.url), 'utf8'));
+  return { id, calls: c.kpis.calls_per_month, ...maturity(c, { today: new Date('2026-12-14') }) };
+});
+writeFileSync(new URL('./deals.json', import.meta.url), JSON.stringify({ as_of: '2026-12-14', deals }, null, 2));
 
 const voiceScripts = JSON.parse(readFileSync(new URL('../fixtures/voice/scenarios.json', import.meta.url), 'utf8')).scenarios;
 const voice = Object.fromEntries(voiceScripts.map((v) => { const r = simulate(v); return [v.language.slice(0, 2), { title: v.title, tenant: tenantById(v.tenant), ...r }]; }));

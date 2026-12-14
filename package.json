@@ -21,7 +21,8 @@
     "demo:data": "node web/build-data.mjs",
     "demo": "npx serve web",
     "agent:new": "node src/builder/cli.mjs",
-    "loop": "node src/loop/run.mjs"
+    "loop": "node src/loop/run.mjs",
+    "deal": "node src/commercial/deal.mjs"
   },
   "license": "MIT",
   "dependencies": {
