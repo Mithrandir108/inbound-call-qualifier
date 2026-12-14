@@ -13,7 +13,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 2 · Webhooks & Custom Actions API | Webhook token check, idempotency, retry queue, REST endpoints for the voice agent (OpenAPI) | tested |
 | 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface, one contract suite run 4 times | tested |
 | 4 · Code-controlled Claude step | Versioned prompt, strict tool use, PII masking, injection screen, grounding, business rules in code | tested with SAMPLE answers · live model pending |
-| 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector | pending |
+| 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector, Salesforce Flow | see table below |
 | 6 · MCP server | Same tools over the Model Context Protocol | pending |
 | 7 · Evals & monitoring | pass@1, pass^3, CI gate, containment, AHT, CSAT, MRR pipeline | pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios | pending |
@@ -36,6 +36,7 @@ openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
+orchestration/  n8n, Zapier, Make, Workato, CRM-native automation
 src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/ (one interface, 3 vendors)
 tests/       node:test suites
 ```
@@ -63,6 +64,22 @@ transcription.created ──► fetch transcript ──► guards ──► Clau
 | `sample` | Hand-written reference answer from `samples/`. Labelled `SAMPLE` in traces, logs and UI |
 | `pending_model` | No key and no sample: the call goes to human review |
 | `invalid_output` · `model_error` | Fallback: human review, retry if the API is down |
+
+## Low-code orchestration
+
+The orchestrator owns the sequence. The service owns the judgement (guards, Claude, rules) and the CRM contract, through 3 endpoints: `POST /v1/qualify`, `POST /v1/crm/apply`, `GET /v1/results`.
+
+| Tool | Artefact | How it was checked | Status |
+|---|---|---|---|
+| n8n | `orchestration/n8n/inbound-call-qualifier.workflow.json` (14 nodes) | Imported and run in n8n 1.123.108: 41 webhooks, [20/20 calls routed as labelled](orchestration/n8n/live-run.md) | tested live |
+| Zapier | Platform CLI app, `orchestration/zapier/` | Zapier's own `createAppTester` against the running service, plus `zapier-platform-schema` validation | tested |
+| Workato | Connector SDK, `orchestration/workato/connector.rb` | Real lambdas run by a minimal Ruby stand-in for the SDK runtime, against the running service | tested · official SDK runner pending |
+| Make | Custom app in IML, `orchestration/make/app.json` | Parameter references checked | not uploaded to make.com: pending |
+| Salesforce Flow · HubSpot workflow · monday recipe | `orchestration/crm-native/` | Flow XML well-formed; build sheets for the other two | not deployed: pending |
+
+```bash
+npm run test:all     # core suite + Zapier app + Workato connector
+```
 
 ## CRM connector
 
