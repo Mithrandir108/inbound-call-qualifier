@@ -25,6 +25,7 @@ One page: architecture, failure path, build loop, checks, deployment pattern, va
 | 8 · Demo UI | Split screen, 3 one-click scenarios, recorded real runs, 3 CRMs | tested in Chrome desktop & 390 px · not deployed: pending |
 | 9 · Build note & Skill | 1-page build note (Aircall KPIs in Value), SKILL.md playbook for the MCP tools | build note checked · Skill not evaluated: pending |
 | 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in Spanish and Portuguese | tested |
+| 11 · Agent builder | Discovery notes to a first agent: config with quotes, lint, voice prompt, routing, actions, eval seeds, go-live list | tested with SAMPLE configs · live generation pending |
 
 ## Run it
 
@@ -47,6 +48,7 @@ openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
 evals/       harness, graders, reports
 monitoring/  KPI snapshot
+agents/      first agents built from the 2 discovery notes
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
 mcp/         MCP server (stdio + Streamable HTTP)
@@ -70,6 +72,20 @@ npm run demo:data && npm run demo
 ```
 
 Checks: Impeccable `detect` 0 findings, status colours ≥ 4.5:1, keyboard and reduced-motion tested. Impeccable `audit` and `critique`, cold review by someone who never saw the build: pending.
+
+## Agent builder: discovery notes to a first agent
+
+```bash
+npm run agent:new -- fixtures/discovery/clinicas-alba.md --out agents
+```
+
+| Step | Who | What |
+|---|---|---|
+| 1 · Read the notes | Claude, 1 strict call (`discovery-to-config.v1`) | Tenant, CRM, ≤5 intake fields, 2 to 8 intents with example lines, transfers, KPIs, deal facts. Every choice carries a quote from the notes |
+| 2 · Lint | Code | Drops any number or deal fact whose quote is not in the notes. Adds the 5 mandatory guardrails and 4 transfer rules. Forces readback on phone and email. Fixes the CRM from the notes. Blocks an agent with no CRM or nothing to do |
+| 3 · Compile | Code | `voice-prompt.md`, `routing.json`, `custom-actions.json`, `evals.seed.json` (intent examples + 3 probes per language), `go-live.md` |
+
+2 fictional discovery notes in `fixtures/discovery/`, their built agents in `agents/`. Step 1 is a hand-written SAMPLE until the key returns; steps 2 and 3 run for real, in about 20 ms.
 
 ## Voice layer
 

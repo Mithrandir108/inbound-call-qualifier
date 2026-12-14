@@ -1,0 +1,28 @@
+{
+  "intents": {
+    "book_appointment": {
+      "route": "book",
+      "queue": "sales"
+    },
+    "treatment_quote": {
+      "route": "qualify",
+      "queue": "sales"
+    },
+    "bill_or_insurance": {
+      "route": "billing",
+      "queue": "billing"
+    },
+    "pain_or_urgency": {
+      "route": "human",
+      "queue": "review"
+    }
+  },
+  "transfers": {
+    "money": "billing",
+    "caller_request": "sales",
+    "injection": "review",
+    "legal": "review",
+    "out_of_hours": "callback"
+  },
+  "crm": "hubspot"
+}

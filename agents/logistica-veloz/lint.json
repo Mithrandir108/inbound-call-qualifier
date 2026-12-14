@@ -1,0 +1,16 @@
+{
+  "model_status": "sample",
+  "label": "SAMPLE · config written by the builder from the notes. Not Claude output.",
+  "fixes": [
+    "guardrail added: no_money_promises",
+    "guardrail added: no_card_on_phone",
+    "guardrail added: confirm_before_write",
+    "guardrail added: injection_to_human",
+    "guardrail added: legal_to_human",
+    "transfer rule added: caller_request → sales",
+    "transfer rule added: injection → review",
+    "transfer rule added: money → billing",
+    "transfer rule added: legal → review"
+  ],
+  "warnings": []
+}

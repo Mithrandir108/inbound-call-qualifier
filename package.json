@@ -19,7 +19,8 @@
     "evals:fallback": "node evals/run.mjs --mode fallback",
     "monitor": "node src/monitoring/report.mjs",
     "demo:data": "node web/build-data.mjs",
-    "demo": "npx serve web"
+    "demo": "npx serve web",
+    "agent:new": "node src/builder/cli.mjs"
   },
   "license": "MIT",
   "dependencies": {
