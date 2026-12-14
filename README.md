@@ -1,6 +1,6 @@
 # Inbound Call Qualifier
 
-**88/88 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · live model eval pending.**
+**131/131 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · voice scenarios in Spanish & Portuguese · live model eval pending.**
 
 > **Showcase mode.** The Claude API key is paused for this build. Every model output shown in this repo is either a hand-written sample labelled `SAMPLE` or marked `pending`. No fallback output is presented as model output.
 
