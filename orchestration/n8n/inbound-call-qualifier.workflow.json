@@ -1,0 +1,552 @@
+{
+  "name": "Inbound Call Qualifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aircall-inbound",
+        "options": {}
+      },
+      "id": "0d12abd8-7be9-5e1b-801f-9f773c8ea3fa",
+      "name": "Aircall webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "e27f1a90-7f76-5eda-bff0-d6d7bccf9158",
+      "notes": "Answers 200 at once (responseMode onReceived). The platform disables slow webhooks.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "3de64f5b-5d1e-554e-9ceb-4ea1275db573",
+              "leftValue": "={{ $json.body.token }}",
+              "rightValue": "={{ $env.AIRCALL_WEBHOOK_TOKEN }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f36ac5d2-2e89-558b-a54f-61a73aa8e6f8",
+      "name": "Token valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b7af2a0a-c752-5e82-8acc-edc44854d7de",
+      "name": "Reject: bad token",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        440,
+        480
+      ],
+      "notes": "Logged, nothing else runs.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "8c273e3d-f166-54de-9610-5ff28ebb93cf",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "transcription.created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c134d848-70c2-5739-972c-2b28ce20adca",
+      "name": "Transcript ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "68fa8f6a-c442-55d2-a442-980ed0443ff6",
+      "name": "Ignore other events",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        480
+      ],
+      "notes": "call.ended arrives first. This flow waits for transcription.created.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AIRCALL_BASE_URL }}/v1/calls/{{ $('Aircall webhook').item.json.body.data.call_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Basic {{ $env.AIRCALL_BASIC_AUTH }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "ab464a55-eb60-5ca1-93ef-2077aa15f95c",
+      "name": "Get call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AIRCALL_BASE_URL }}/v1/calls/{{ $('Aircall webhook').item.json.body.data.call_id }}/transcription",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Basic {{ $env.AIRCALL_BASIC_AUTH }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "50353bc4-f9d9-527c-a921-a8b39f64273d",
+      "name": "Get transcript",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "jsCode": "// Light scripting: map the platform transcript to the internal contract and pick the tenant.\n// Tenant routing is config (Aircall number id -> tenant). Kept here so ops can read it in one place.\nconst TENANTS = { 1001: 'nubia-solar', 2001: 'rota-fretes', 3001: 'andes-cowork' };\nconst SPEAKER = { agent: 'ai_agent', external: 'caller', internal: 'human_agent' };\nconst call = $('Get call').first().json.call;\nconst t = $input.first().json.transcription;\nconst tenant_id = TENANTS[call.number.id];\nif (!tenant_id) throw new Error(`No tenant for number ${call.number.id}`);\nreturn [{ json: {\n  tenant_id,\n  call,\n  transcript: {\n    call_id: call.id,\n    language: t.language,\n    segments: t.content.utterances\n      .filter((u) => (u.text || '').trim())\n      .map((u) => ({ speaker: SPEAKER[u.participant_type] || 'caller', start_s: Number(u.start_time || 0), text: u.text.trim() })),\n  },\n} }];"
+      },
+      "id": "ed076c3b-4995-51f2-8848-c7889cd5dcb4",
+      "name": "Map transcript & tenant",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.QUALIFIER_URL }}/v1/qualify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.ORCH_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "fca6ccb7-03a5-5b9f-8660-52489028a972",
+      "name": "Qualify (guards + Claude + rules)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "The only AI step. Returns a CRM command; the code has already applied the guardrails.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "f9493f75-5aab-57a9-b057-3e38d6f30d1b",
+                    "leftValue": "={{ $json.command.action }}",
+                    "rightValue": "upsert_lead",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "id": "a890b893-b8da-5c54-ad75-931c5031b39a",
+                    "leftValue": "={{ $json.command.action }}",
+                    "rightValue": "log_support_call",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "Write"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "54157b60-6cb3-5dcb-aff8-76e6075f654d",
+                    "leftValue": "={{ $json.command.action }}",
+                    "rightValue": "review_queue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Human review"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "94e2b185-878c-58e2-bbd5-4dde6d101c3a",
+                    "leftValue": "={{ $json.command.action }}",
+                    "rightValue": "discard",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Discard"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "621464d6-f6a9-5393-8e5d-59512633ae84",
+      "name": "Route by action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.QUALIFIER_URL }}/v1/crm/apply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.ORCH_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ command: $json.command }) }}"
+      },
+      "id": "6d403372-4641-5ab1-b3d8-d8ed7a74d8f0",
+      "name": "Write to CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "HubSpot, Salesforce or monday.com: the tenant's connector decides.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.QUALIFIER_URL }}/v1/crm/apply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.ORCH_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ command: $json.command }) }}"
+      },
+      "id": "a3abb3ea-b087-5ce1-bd43-8ff39e6c5f0f",
+      "name": "Write review record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {},
+      "id": "9bdd1702-800a-5de4-a470-fd8673acb808",
+      "name": "Alert review queue",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2040,
+        400
+      ],
+      "notes": "Production: Slack or Teams message to the review queue, with the decision trace.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {},
+      "id": "048b0bec-54c2-520d-9ff0-df0aef2f78a7",
+      "name": "Discarded",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        600
+      ],
+      "notes": "",
+      "notesInFlow": false
+    }
+  ],
+  "connections": {
+    "Aircall webhook": {
+      "main": [
+        [
+          {
+            "node": "Token valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token valid?": {
+      "main": [
+        [
+          {
+            "node": "Transcript ready?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject: bad token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript ready?": {
+      "main": [
+        [
+          {
+            "node": "Get call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ignore other events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get call": {
+      "main": [
+        [
+          {
+            "node": "Get transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transcript": {
+      "main": [
+        [
+          {
+            "node": "Map transcript & tenant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map transcript & tenant": {
+      "main": [
+        [
+          {
+            "node": "Qualify (guards + Claude + rules)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify (guards + Claude + rules)": {
+      "main": [
+        [
+          {
+            "node": "Route by action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by action": {
+      "main": [
+        [
+          {
+            "node": "Write to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write review record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discarded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write review record": {
+      "main": [
+        [
+          {
+            "node": "Alert review queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "id": "icqInboundQualifier01",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}

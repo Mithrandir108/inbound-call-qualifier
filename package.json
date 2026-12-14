@@ -9,7 +9,10 @@
   },
   "scripts": {
     "test": "node --test --test-reporter=spec 'tests/**/*.test.js'",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test:zapier": "cd orchestration/zapier && npm test",
+    "test:workato": "ruby orchestration/workato/test_connector.rb",
+    "test:all": "npm test && npm run test:zapier && npm run test:workato"
   },
   "license": "MIT",
   "dependencies": {

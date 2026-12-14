@@ -40,7 +40,7 @@ function rateLimiter({ limit, windowMs, clock }) {
   };
 }
 
-export function createApp({ webhookToken, actionTokens, enqueue, actions, log = () => {}, clock = Date.now, seenTtlMs = 24 * 3600e3, actionLimit = 60 }) {
+export function createApp({ webhookToken, actionTokens, enqueue, actions, orchestration = null, mockTranscripts = null, log = () => {}, clock = Date.now, seenTtlMs = 24 * 3600e3, actionLimit = 60 }) {
   const seen = new Map(); // idempotency: event + resource id
   const allow = rateLimiter({ limit: actionLimit, windowMs: 60e3, clock });
 
@@ -85,10 +85,41 @@ export function createApp({ webhookToken, actionTokens, enqueue, actions, log = 
     return send(res, 200, result);
   }
 
+  // 3. Orchestration API: what n8n, Zapier, Make and Workato call. One bearer token.
+  //    POST /v1/qualify     { tenant_id, call, transcript } -> decision (guards + Claude + rules), no CRM write
+  //    POST /v1/crm/apply   { command }                     -> written through the tenant's CRM connector
+  //    GET  /v1/results     ?since=ISO                      -> processed calls, for polling triggers
+  async function orch(req, res, pathname) {
+    if (!orchestration) return send(res, 404, { error: 'not found' });
+    if (!safeEqual((req.headers.authorization ?? '').replace(/^Bearer /, ''), orchestration.token)) return send(res, 401, { error: 'unauthorized' });
+    if (req.method === 'GET' && pathname === '/v1/results') {
+      const since = new URL(req.url, 'http://x').searchParams.get('since');
+      return send(res, 200, orchestration.results(since));
+    }
+    if (req.method !== 'POST') return send(res, 405, { error: 'method not allowed' });
+    const body = await readJson(req);
+    if (pathname === '/v1/qualify') {
+      const r = await orchestration.qualify(body);
+      return send(res, r.error ? 422 : 200, r);
+    }
+    if (pathname === '/v1/crm/apply') {
+      const r = await orchestration.apply(body.command);
+      return send(res, r.error ? 422 : 200, r);
+    }
+    return send(res, 404, { error: 'not found' });
+  }
+
   return async function handle(req, res) {
     try {
       const { pathname } = new URL(req.url, 'http://x');
       if (req.method === 'GET' && pathname === '/healthz') return send(res, 200, { ok: true });
+      if (pathname.startsWith('/v1/')) return await orch(req, res, pathname);
+      // Demo only: serves fixture transcripts in the assumed platform shape, so a workflow can run offline.
+      const mt = pathname.match(/^\/mock\/aircall\/v1\/calls\/(\d+)(\/transcription)?$/);
+      if (mockTranscripts && req.method === 'GET' && mt) {
+        const r = mockTranscripts(Number(mt[1]), Boolean(mt[2]));
+        return r ? send(res, 200, r) : send(res, 404, { error: 'not found' });
+      }
       if (req.method === 'POST' && pathname === '/webhooks/aircall') return await webhook(req, res);
       const m = pathname.match(/^\/actions\/([a-z0-9-]+)\/([a-z_]+)$/);
       if (m && (req.method === 'GET' || req.method === 'POST')) return await action(req, res, m[1], m[2]);

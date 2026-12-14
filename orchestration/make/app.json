@@ -1,0 +1,93 @@
+{
+  "_status": "Custom app definition in Make's IML format. Checked by tests/lowcode.test.js. Not yet uploaded to make.com: pending.",
+  "name": "inbound-call-qualifier",
+  "label": "Inbound Call Qualifier",
+  "base": {
+    "baseUrl": "{{connection.baseUrl}}",
+    "headers": { "Authorization": "Bearer {{connection.apiToken}}" },
+    "response": {
+      "error": {
+        "type": "{{if(statusCode == 401, 'ConnectionError', if(statusCode >= 500, 'RuntimeError', 'DataError'))}}",
+        "message": "[{{statusCode}}] {{body.error}}"
+      }
+    }
+  },
+  "connection": {
+    "type": "basic",
+    "parameters": [
+      { "name": "baseUrl", "type": "url", "label": "Service URL", "required": true },
+      { "name": "apiToken", "type": "password", "label": "API token", "required": true }
+    ],
+    "communication": {
+      "url": "{{parameters.baseUrl}}/v1/results",
+      "headers": { "Authorization": "Bearer {{parameters.apiToken}}" },
+      "response": { "valid": "{{statusCode == 200}}" }
+    }
+  },
+  "modules": {
+    "qualifyCall": {
+      "type": "action",
+      "label": "Qualify a call",
+      "description": "Guards, the Claude step and the business rules. Returns a CRM command and writes nothing.",
+      "communication": {
+        "url": "/v1/qualify",
+        "method": "POST",
+        "body": { "tenant_id": "{{parameters.tenantId}}", "call": "{{parameters.call}}", "transcript": "{{parameters.transcript}}" },
+        "response": { "output": "{{body}}" }
+      },
+      "mappableParameters": [
+        { "name": "tenantId", "type": "select", "label": "Tenant", "required": true, "options": [
+          { "label": "Nubia Solar (HubSpot)", "value": "nubia-solar" },
+          { "label": "Rota Fretes (Salesforce)", "value": "rota-fretes" },
+          { "label": "Andes Cowork (monday.com)", "value": "andes-cowork" } ] },
+        { "name": "call", "type": "any", "label": "Call", "required": true },
+        { "name": "transcript", "type": "any", "label": "Transcript", "required": true }
+      ],
+      "interface": [
+        { "name": "model_status", "type": "text" }, { "name": "needs_human", "type": "boolean" },
+        { "name": "fired", "type": "array", "spec": { "type": "text" } },
+        { "name": "command", "type": "collection", "spec": [
+          { "name": "action", "type": "text" }, { "name": "stage", "type": "text" }, { "name": "phone", "type": "text" }, { "name": "note", "type": "text" } ] }
+      ]
+    },
+    "applyCrmCommand": {
+      "type": "action",
+      "label": "Apply a CRM command",
+      "description": "Writes the record, the call log and the follow-up task in the tenant's CRM.",
+      "communication": {
+        "url": "/v1/crm/apply",
+        "method": "POST",
+        "body": { "command": "{{parameters.command}}" },
+        "response": { "output": "{{body}}" }
+      },
+      "mappableParameters": [ { "name": "command", "type": "any", "label": "Command", "required": true } ],
+      "interface": [
+        { "name": "applied", "type": "boolean" }, { "name": "crm", "type": "text" }, { "name": "record_id", "type": "text" },
+        { "name": "created", "type": "boolean" }, { "name": "stage", "type": "text" }, { "name": "task_id", "type": "text" }
+      ]
+    },
+    "watchProcessedCalls": {
+      "type": "trigger",
+      "label": "Watch processed calls",
+      "communication": {
+        "url": "/v1/results",
+        "method": "GET",
+        "qs": { "since": "{{epoch.since}}" },
+        "response": {
+          "iterate": "{{body}}",
+          "output": "{{item}}",
+          "trigger": { "id": "{{item.call_id}}", "date": "{{item.at}}", "type": "date", "order": "asc" }
+        }
+      },
+      "epoch": { "url": "/v1/results", "response": { "iterate": "{{body}}", "output": { "label": "{{item.call_id}} · {{item.action}}", "date": "{{item.at}}" } } },
+      "staticParameters": [],
+      "interface": [
+        { "name": "call_id", "type": "number" }, { "name": "crm", "type": "text" }, { "name": "stage", "type": "text" },
+        { "name": "action", "type": "text" }, { "name": "at", "type": "date" }
+      ]
+    }
+  },
+  "scenario": {
+    "description": "Reference scenario: Aircall (Watch calls) -> HTTP get transcript -> Qualify a call -> Router (needs_human) -> Apply a CRM command -> Slack on the review branch."
+  }
+}
