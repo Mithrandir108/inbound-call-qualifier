@@ -71,7 +71,7 @@ The orchestrator owns the sequence. The service owns the judgement (guards, Clau
 
 | Tool | Artefact | How it was checked | Status |
 |---|---|---|---|
-| n8n | `orchestration/n8n/inbound-call-qualifier.workflow.json` (14 nodes) | Graph and Code node tested in `tests/lowcode.test.js` | tested · live n8n run: see PR |
+| n8n | `orchestration/n8n/inbound-call-qualifier.workflow.json` (14 nodes) | Imported and run in n8n 1.123.108: 41 webhooks, [20/20 calls routed as labelled](orchestration/n8n/live-run.md) | tested live |
 | Zapier | Platform CLI app, `orchestration/zapier/` | Zapier's own `createAppTester` against the running service, plus `zapier-platform-schema` validation | tested |
 | Workato | Connector SDK, `orchestration/workato/connector.rb` | Real lambdas run by a minimal Ruby stand-in for the SDK runtime, against the running service | tested · official SDK runner pending |
 | Make | Custom app in IML, `orchestration/make/app.json` | Parameter references checked | not uploaded to make.com: pending |
