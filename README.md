@@ -12,7 +12,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 1 · Contracts & fictional data | JSON Schema at every boundary, 20 labelled calls | tested |
 | 2 · Webhooks & Custom Actions API | Webhook token check, idempotency, retry queue, REST endpoints for the voice agent (OpenAPI) | tested |
 | 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface, one contract suite run 4 times | tested |
-| 4 · Code-controlled Claude step | Versioned prompt, strict output, business rules in code | pending |
+| 4 · Code-controlled Claude step | Versioned prompt, strict tool use, PII masking, injection screen, grounding, business rules in code | tested with SAMPLE answers · live model pending |
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector | pending |
 | 6 · MCP server | Same tools over the Model Context Protocol | pending |
 | 7 · Evals & monitoring | pass@1, pass^3, CI gate, containment, AHT, CSAT, MRR pipeline | pending |
@@ -23,7 +23,8 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 ```bash
 npm install
 npm test
-npm start          # local server on :8787 with an in-memory CRM
+npm start                      # local server on :8787, in-memory CRM, model status pending_model
+SHOWCASE=samples npm start     # same, with the hand-written SAMPLE answers
 ```
 
 ## Repo map
@@ -33,9 +34,35 @@ contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CR
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
 openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
+prompts/     versioned system prompt (qualify.v1)
+samples/     SAMPLE qualifications written by the builder, not model output
 src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/ (one interface, 3 vendors)
 tests/       node:test suites
 ```
+
+## How a call is decided
+
+```
+call.ended ──► store call
+transcription.created ──► fetch transcript ──► guards ──► Claude (1 strict tool call) ──► rules ──► CRM
+                                              mask PII     submit_qualification        code decides
+                                              flag injection, money, legal, anger
+```
+
+| Who decides | What |
+|---|---|
+| Code, before the model | Mask cards (Luhn), emails, IDs. Flag instruction attempts, refunds, legal, anger in caller speech only |
+| Claude | Intent, 5 fields, ready to buy, sentiment, confidence, evidence. One forced tool call, `strict: true` |
+| Code, after the model | Re-validate against the full schema. Drop any field the transcript never mentions. Injection, money, legal, confidence < 0.6 or no model output → a person reviews. Ready = SQL, vague or later = MQL |
+
+### Model status, shown on every result
+
+| Status | Meaning |
+|---|---|
+| `ok` | Real Claude output (needs `ANTHROPIC_API_KEY`) |
+| `sample` | Hand-written reference answer from `samples/`. Labelled `SAMPLE` in traces, logs and UI |
+| `pending_model` | No key and no sample: the call goes to human review |
+| `invalid_output` · `model_error` | Fallback: human review, retry if the API is down |
 
 ## CRM connector
 
