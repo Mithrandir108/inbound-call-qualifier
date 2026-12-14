@@ -26,6 +26,7 @@ One page: architecture, failure path, build loop, checks, deployment pattern, va
 | 9 · Build note & Skill | 1-page build note (Aircall KPIs in Value), SKILL.md playbook for the MCP tools | build note checked · Skill not evaluated: pending |
 | 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in Spanish and Portuguese | tested |
 | 11 · Agent builder | Discovery notes to a first agent: config with quotes, lint, voice prompt, routing, actions, eval seeds, go-live list | tested with SAMPLE configs · live generation pending |
+| 12 · Post-live loop | Reads the calls, clusters what goes to people, proposes agent 2 and its transfer edge | tested on a SYNTHETIC log |
 
 ## Run it
 
@@ -48,7 +49,8 @@ openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
 evals/       harness, graders, reports
 monitoring/  KPI snapshot
-agents/      first agents built from the 2 discovery notes
+agents/      agents built from discovery notes (2) and from the post-live loop (1)
+loop/        post-live report
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
 mcp/         MCP server (stdio + Streamable HTTP)
@@ -72,6 +74,21 @@ npm run demo:data && npm run demo
 ```
 
 Checks: Impeccable `detect` 0 findings, status colours ≥ 4.5:1, keyboard and reduced-motion tested. Impeccable `audit` and `critique`, cold review by someone who never saw the build: pending.
+
+## Post-live loop: from agent 1's calls to agent 2
+
+```bash
+npm run loop      # writes loop/latest.md and agents/nubia-solar-installations/
+```
+
+1. Read the call log: outcome, transfer reason, talk time, caller lines.
+2. Keep what was handed to people; planned SQL handoffs are excluded.
+3. Find word stems far more frequent there than in contained calls; cluster calls on them; merge clusters that need the same system.
+4. Money, legal, anger and injection stay with people by policy. The rest is ranked by people-minutes.
+5. Build agent 2 from the top topic with the same lint and compile as the agent builder: examples and eval seeds are real caller lines.
+6. Add the transfer edge from agent 1, in shadow mode for 2 weeks.
+
+On the 4-week SYNTHETIC log (320 calls, patterns planted on purpose): installation scheduling is 50% of handoffs and 323 people-minutes; the loop proposes an installation desk. [Report](loop/latest.md).
 
 ## Agent builder: discovery notes to a first agent
 

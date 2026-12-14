@@ -1,0 +1,20 @@
+{
+  "intents": {
+    "installations_status": {
+      "route": "support",
+      "queue": "support"
+    },
+    "talk_to_person": {
+      "route": "human",
+      "queue": "review"
+    }
+  },
+  "transfers": {
+    "frustration": "support",
+    "caller_request": "sales",
+    "injection": "review",
+    "money": "billing",
+    "legal": "review"
+  },
+  "crm": "hubspot"
+}
