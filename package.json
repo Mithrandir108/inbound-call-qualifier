@@ -17,7 +17,9 @@
     "evals": "node evals/run.mjs --mode live",
     "evals:sample": "node evals/run.mjs --mode sample",
     "evals:fallback": "node evals/run.mjs --mode fallback",
-    "monitor": "node src/monitoring/report.mjs"
+    "monitor": "node src/monitoring/report.mjs",
+    "demo:data": "node web/build-data.mjs",
+    "demo": "npx serve web"
   },
   "license": "MIT",
   "dependencies": {

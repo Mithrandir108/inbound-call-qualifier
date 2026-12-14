@@ -23,7 +23,7 @@ export function createSalesforceCrm({ instanceUrl, token, apiVersion = 'v62.0', 
       return { id: l.Id, first_name: l.FirstName ?? null, last_name: l.LastName === '[not provided]' ? null : l.LastName, company: l.Company === '[not provided]' ? null : l.Company, city: l.City ?? null, stage: FROM_LABEL[l[stageField]] ?? 'none' };
     },
     async upsertContact(phone, contact, stage, prev) {
-      prev ??= await this.findContactByPhone(phone);
+      if (prev === undefined) prev = await this.findContactByPhone(phone); // null means "looked up, not found"
       const fields = Object.fromEntries(Object.entries({
         FirstName: contact.first_name, LastName: contact.last_name, Company: contact.company, City: contact.city, [stageField]: STAGE_LABEL[stage],
       }).filter(([, v]) => v != null));

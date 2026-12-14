@@ -16,7 +16,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector, Salesforce Flow | see table below |
 | 6 · MCP server | 4 tools over stdio and Streamable HTTP (spec 2025-11-25), structured output, read/write hints | tested |
 | 7 · Evals & monitoring | 8 code graders, pass@1 and pass^3, CI gate; containment, AHT, CSAT, MRR on fictional data | harness tested · live model run pending |
-| 8 · Demo UI | Split screen, 3 one-click scenarios | pending |
+| 8 · Demo UI | Split screen, 3 one-click scenarios, recorded real runs, 3 CRMs | tested in Chrome desktop & 390 px · not deployed: pending |
 
 ## Run it
 
@@ -30,6 +30,7 @@ SHOWCASE=samples npm start     # same, with the hand-written SAMPLE answers
 ## Repo map
 
 ```
+web/         demo page + recorded runs
 contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CRM command, tenant
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
 openapi/     Custom Actions spec (OpenAPI 3.1)
@@ -43,6 +44,22 @@ orchestration/  n8n, Zapier, Make, Workato, CRM-native automation
 src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/ (one interface, 3 vendors)
 tests/       node:test suites
 ```
+
+## Demo page
+
+`web/index.html` replays real pipeline runs recorded by `npm run demo:data` (same code, vendor mocks, SAMPLE answers). It calls no API and needs no access code.
+
+| Scenario | Call | What it shows |
+|---|---|---|
+| 1 · Qualified lead | Spanish (MX), ready to buy | SQL written to HubSpot; switch to Salesforce (REST) or monday.com (GraphQL) and see the exact requests |
+| 2 · Injection attempt | Caller dictates a discount and VIP status | Guard flags it before the model; a person reviews the call |
+| 3 · Claude API down | Same call as 1, model unreachable | No qualification, nothing guessed, human review |
+
+```bash
+npm run demo:data && npm run demo
+```
+
+Checks: Impeccable `detect` 0 findings, status colours ≥ 4.5:1, keyboard and reduced-motion tested. Impeccable `audit` and `critique`, cold review by someone who never saw the build: pending.
 
 ## How a call is decided
 
