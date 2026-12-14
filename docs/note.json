@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "agent": "Inbound Call Qualifier",
+    "client": "Forward Deployed Engineer application · Aircall, LatAm",
+    "date": "Dec 14, 2026",
+    "author": "Florian Nègre",
+    "lang": "en",
+    "file": "inbound-call-qualifier.build-note.html",
+    "status": {
+      "label": "Showcase mode",
+      "text": "The Claude API key is paused, so no model output exists yet. Every qualification shown is a hand-written SAMPLE, labelled as such in traces, logs, reports and the demo page. CRMs are vendor mocks. Callers, companies and numbers are fictional. Code, tests, n8n run and design are real."
+    }
+  },
+  "hero": {
+    "eyebrow": "Build note",
+    "title": "An inbound call ends.",
+    "accent": "The right CRM record follows.",
+    "lede": "A webhook brings the finished call in. Code masks, flags and decides; 1 Claude step reads the transcript through a strict form. The result lands in HubSpot, Salesforce or monday.com, orchestrated by n8n, Zapier, Make or Workato.",
+    "command": "npm install && npm run test:all",
+    "primary": {
+      "label": "Read the code",
+      "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
+    },
+    "secondary": {
+      "label": "Open the n8n run",
+      "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m5-lowcode/orchestration/n8n/live-run.md"
+    },
+    "chips": [
+      "Claude API · strict tool use",
+      "Webhooks · REST · GraphQL",
+      "n8n · Zapier · Make · Workato",
+      "HubSpot · Salesforce · monday.com",
+      "MCP server",
+      "Eval harness"
+    ]
+  },
+  "stats": [
+    {
+      "value": "88/88",
+      "label": "tests passing (81 core, 4 Zapier, 3 Workato)"
+    },
+    {
+      "value": "20/20",
+      "label": "calls routed as labelled in a live n8n run"
+    },
+    {
+      "value": "3",
+      "label": "CRMs behind 1 connector interface"
+    },
+    {
+      "value": "1",
+      "label": "model call per finished call"
+    },
+    {
+      "value": "20 × 3",
+      "label": "eval cases × trials, live run pending"
+    }
+  ],
+  "diagrams": [
+    {
+      "tab": "Architecture",
+      "kicker": "Live · signal flow",
+      "title": "The whole system, in 1 readable frame.",
+      "caption": "The voice agent handles the call. After hang-up, the service decides with code around 1 Claude step, and the connector writes to the tenant's CRM. Hover a box to follow its edges.",
+      "phases": [
+        "Call",
+        "Qualify",
+        "Write"
+      ],
+      "lanes": [
+        {
+          "id": "ui",
+          "label": "01 / Caller & voice agent"
+        },
+        {
+          "id": "pol",
+          "label": "EX / Guardrails in code",
+          "style": "policy"
+        },
+        {
+          "id": "rt",
+          "label": "02 / Service · Node"
+        },
+        {
+          "id": "tools",
+          "label": "03 / Orchestration & CRMs"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "caller",
+          "lane": "ui",
+          "col": 0,
+          "kind": "user",
+          "title": "Caller",
+          "sub": "es · pt · en",
+          "detail": "A prospect or customer calls a fictional LatAm business. 20 calls in Spanish (MX, CO), Portuguese (BR) and English."
+        },
+        {
+          "id": "aiva",
+          "lane": "ui",
+          "col": 1,
+          "kind": "external",
+          "title": "AI voice agent",
+          "sub": "Custom Actions · MCP",
+          "detail": "During the call it can look up and update the caller through REST Custom Actions or the MCP server. After hang-up the platform sends call.ended, then transcription.created."
+        },
+        {
+          "id": "review",
+          "lane": "ui",
+          "col": 5,
+          "kind": "user",
+          "title": "Review queue",
+          "sub": "a person decides",
+          "detail": "Injection, money, legal, low confidence or no model output: the call is written with stage none or kept, and a 4-hour callback task goes to a person."
+        },
+        {
+          "id": "guards",
+          "lane": "pol",
+          "col": 2,
+          "kind": "policy",
+          "title": "Guards",
+          "sub": "PII · injection · money",
+          "detail": "Before the model: cards (Luhn), emails and IDs masked. Caller speech scanned for instruction attempts, refunds, legal questions and anger."
+        },
+        {
+          "id": "rules",
+          "lane": "pol",
+          "col": 4,
+          "kind": "policy",
+          "title": "Rules decide",
+          "sub": "SQL · MQL · review",
+          "detail": "After the model: full-schema check, invented fields dropped, guard flags win, confidence under 0.6 goes to review. Ready to buy is SQL, vague or later is MQL."
+        },
+        {
+          "id": "webhook",
+          "lane": "rt",
+          "col": 1,
+          "kind": "agent",
+          "title": "Webhook ingress",
+          "sub": "token · idempotent",
+          "detail": "Envelope contract, constant-time token check, 1 job per event and id, 200 before any work, retry queue behind."
+        },
+        {
+          "id": "claude",
+          "lane": "rt",
+          "col": 3,
+          "kind": "agent",
+          "title": "Claude step",
+          "sub": "1 strict tool call",
+          "detail": "submit_qualification is forced with strict: true. Intent, 5 fields, readiness, sentiment, confidence, evidence. Haiku by default."
+        },
+        {
+          "id": "n8n",
+          "lane": "tools",
+          "col": 0,
+          "kind": "tool",
+          "title": "n8n workflow",
+          "sub": "14 nodes, retries",
+          "detail": "Owns the sequence: webhook, token check, transcript fetch, qualify, route, write. Same flow shipped for Zapier, Make and Workato."
+        },
+        {
+          "id": "conn",
+          "lane": "tools",
+          "col": 5,
+          "kind": "tool",
+          "title": "CRM connector",
+          "sub": "1 interface",
+          "detail": "Upsert, call log, follow-up task. Stage never moves backwards. 429 and 5xx retry, 4xx stop."
+        },
+        {
+          "id": "crms",
+          "lane": "tools",
+          "col": 3,
+          "kind": "external",
+          "title": "3 CRMs",
+          "sub": "REST · REST · GraphQL",
+          "detail": "HubSpot CRM v3, Salesforce REST with SOQL, monday.com API v2 in GraphQL. Mocks reject any shape the real APIs reject."
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "aiva",
+          "tone": "plain"
+        },
+        {
+          "from": "aiva",
+          "to": "webhook",
+          "label": "webhooks",
+          "tone": "main"
+        },
+        {
+          "from": "webhook",
+          "to": "guards",
+          "label": "transcript",
+          "tone": "main",
+          "route": "hv"
+        },
+        {
+          "from": "guards",
+          "to": "claude",
+          "label": "masked data",
+          "tone": "main",
+          "route": "hv"
+        },
+        {
+          "from": "claude",
+          "to": "rules",
+          "label": "strict form",
+          "tone": "main",
+          "route": "hv"
+        },
+        {
+          "from": "rules",
+          "to": "conn",
+          "label": "CRM command",
+          "tone": "main",
+          "route": "hv"
+        },
+        {
+          "from": "conn",
+          "to": "crms",
+          "label": "REST · GraphQL",
+          "tone": "main"
+        },
+        {
+          "from": "rules",
+          "to": "review",
+          "label": "needs a person",
+          "tone": "policy",
+          "dashed": true
+        },
+        {
+          "from": "n8n",
+          "to": "webhook",
+          "label": "orchestrates",
+          "tone": "trace",
+          "dashed": true,
+          "route": "hv"
+        }
+      ]
+    },
+    {
+      "tab": "Failure path",
+      "kicker": "Live · recovery",
+      "title": "Nothing is guessed.",
+      "caption": "No model output means a person reviews the call. A CRM outage is retried 3 times, then parked. Both paths are scenarios in the demo and suites in the evals.",
+      "phases": [
+        "Event",
+        "Decide",
+        "Write"
+      ],
+      "lanes": [
+        {
+          "id": "plat",
+          "label": "01 / Platform & CRM"
+        },
+        {
+          "id": "pipe",
+          "label": "02 / Pipeline"
+        },
+        {
+          "id": "rec",
+          "label": "EX / Recovery",
+          "style": "policy"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "event",
+          "lane": "plat",
+          "col": 0,
+          "kind": "external",
+          "title": "Transcript ready",
+          "sub": "transcription.created",
+          "detail": "Arrives after call.ended. If it comes first, the job is retried until the call is stored."
+        },
+        {
+          "id": "done",
+          "lane": "plat",
+          "col": 5,
+          "kind": "external",
+          "title": "CRM updated",
+          "sub": "record · log · task",
+          "detail": "1 lookup, 1 upsert, 1 call log, 1 follow-up task."
+        },
+        {
+          "id": "model",
+          "lane": "pipe",
+          "col": 1,
+          "kind": "agent",
+          "title": "Claude step",
+          "sub": "8 s timeout",
+          "detail": "529, timeout or invalid output returns a typed status: model_error or invalid_output."
+        },
+        {
+          "id": "rules",
+          "lane": "pipe",
+          "col": 3,
+          "kind": "agent",
+          "title": "Rules",
+          "sub": "code decides",
+          "detail": "Without a usable form, the rules skip every field and route to review."
+        },
+        {
+          "id": "write",
+          "lane": "pipe",
+          "col": 4,
+          "kind": "tool",
+          "title": "CRM write",
+          "sub": "via connector",
+          "detail": "Throws a retryable error on 429 or 5xx so the queue can try again."
+        },
+        {
+          "id": "human",
+          "lane": "rec",
+          "col": 2,
+          "kind": "policy",
+          "title": "Human review",
+          "sub": "stage none, 4 h task",
+          "detail": "Fallback eval: model forced to fail on 20 calls, 20 land in review, 0 written as qualified."
+        },
+        {
+          "id": "retry",
+          "lane": "rec",
+          "col": 5,
+          "kind": "policy",
+          "title": "Retry queue",
+          "sub": "3 tries, then parked",
+          "detail": "Backoff between attempts. After the third failure the job goes to a dead-letter list for a person."
+        }
+      ],
+      "edges": [
+        {
+          "from": "event",
+          "to": "model",
+          "label": "fetch & read",
+          "tone": "main"
+        },
+        {
+          "from": "model",
+          "to": "rules",
+          "label": "form",
+          "tone": "main"
+        },
+        {
+          "from": "model",
+          "to": "human",
+          "label": "no output",
+          "tone": "policy",
+          "dashed": true
+        },
+        {
+          "from": "rules",
+          "to": "write",
+          "tone": "main"
+        },
+        {
+          "from": "write",
+          "to": "done",
+          "label": "ok",
+          "tone": "main",
+          "offset": -10
+        },
+        {
+          "from": "write",
+          "to": "retry",
+          "label": "429 · 5xx",
+          "tone": "policy",
+          "dashed": true,
+          "offset": 10
+        },
+        {
+          "from": "retry",
+          "to": "done",
+          "label": "retry",
+          "tone": "plain",
+          "dashed": true
+        }
+      ]
+    }
+  ],
+  "map": {
+    "eyebrow": "The note in questions",
+    "title": "Ask the build",
+    "accent": "anything.",
+    "lede": "8 questions a hiring team asks first. Each answer points to the figure behind it."
+  },
+  "questions": [
+    {
+      "q": "Where does the AI sit?",
+      "type": "Architecture",
+      "answer": "In 1 box. Code receives the webhook, masks and flags the transcript, then 1 Claude call fills a strict form, and code decides what the CRM gets.",
+      "figure": "1",
+      "figureLabel": "model call per finished call",
+      "href": "#tour"
+    },
+    {
+      "q": "Why low-code and code together?",
+      "type": "Trade-off",
+      "answer": "n8n, Zapier, Make or Workato own the sequence the customer's ops team can edit. Judgement and the CRM contract stay in tested code behind 3 endpoints.",
+      "figure": "4",
+      "figureLabel": "orchestrators on the same 3 endpoints",
+      "href": "#build"
+    },
+    {
+      "q": "Does it really run in n8n?",
+      "type": "Low-code",
+      "answer": "The workflow was imported into n8n 1.123.108 and fed 41 webhooks: 20 calls plus a bad token. Every call took the labelled route.",
+      "figure": "20/20",
+      "figureLabel": "calls routed as labelled",
+      "href": "#checks"
+    },
+    {
+      "q": "How many CRMs?",
+      "type": "Integrations",
+      "answer": "3 behind 1 interface: HubSpot over REST, Salesforce over REST and SOQL, monday.com over GraphQL. 1 contract suite runs against each.",
+      "figure": "3",
+      "figureLabel": "CRMs, 1 contract suite",
+      "href": "#tour"
+    },
+    {
+      "q": "What stops a caller from steering it?",
+      "type": "Guardrails",
+      "answer": "Caller speech is data. A guard flags instruction attempts before the model, and the rules send them to a person whatever the model says.",
+      "figure": "2/2",
+      "figureLabel": "injection calls contained in evals",
+      "href": "#checks"
+    },
+    {
+      "q": "How do we know it works?",
+      "type": "Evals",
+      "answer": "8 code graders check the outcome in the CRM mock. The harness, rules and fallback pass on all 20 calls. The live Claude run waits for a key.",
+      "figure": "pending",
+      "figureLabel": "live model score",
+      "href": "#checks"
+    },
+    {
+      "q": "What does a call cost?",
+      "type": "Cost & latency",
+      "answer": "1 Haiku call capped at 600 output tokens with an 8 s timeout. The harness records tokens per case; cost per call comes from the first live run.",
+      "figure": "600",
+      "figureLabel": "max output tokens per call",
+      "href": "#deploy"
+    },
+    {
+      "q": "Which numbers move?",
+      "type": "Value",
+      "answer": "Containment, AHT, CSAT and pipeline MRR, each computed from the event log. On the fictional set they prove the formulas only.",
+      "figure": "4",
+      "figureLabel": "KPIs wired to the event log",
+      "href": "#value"
+    }
+  ],
+  "build": {
+    "eyebrow": "How it was built",
+    "title": "9 milestones,",
+    "accent": "1 pull request each.",
+    "lede": "Claude Code built each milestone on its own branch with its tests, and opened a stacked pull request. A UI review caught 1 real bug, fixed with a regression test.",
+    "milestones": [
+      {
+        "kicker": "M1",
+        "name": "Contracts & data",
+        "text": "6 JSON Schemas at every boundary. 3 fictional tenants, 1 per CRM. 20 labelled calls in 4 languages."
+      },
+      {
+        "kicker": "M2",
+        "name": "Webhooks & Custom Actions",
+        "text": "Token check, idempotency, retry queue. 3 REST actions for the voice agent, OpenAPI 3.1."
+      },
+      {
+        "kicker": "M3",
+        "name": "1 connector, 3 CRMs",
+        "text": "HubSpot REST, Salesforce REST, monday.com GraphQL. Stage guard, typed retryable errors."
+      },
+      {
+        "kicker": "M4",
+        "name": "Claude step in code",
+        "text": "Prompt qualify.v1, strict tool use, PII masking, injection screen, grounding, rules."
+      },
+      {
+        "kicker": "M5",
+        "name": "Low-code ×4",
+        "text": "n8n run live. Zapier app tested with Zapier's tester. Workato connector run. Make app written."
+      },
+      {
+        "kicker": "M6",
+        "name": "MCP server",
+        "text": "4 tools over stdio and Streamable HTTP, read and write hints, tested from the SDK client."
+      },
+      {
+        "kicker": "M7",
+        "name": "Evals & monitoring",
+        "text": "3 modes, 8 graders, pass@1 and pass^3, KPI snapshot with alert thresholds."
+      },
+      {
+        "kicker": "M8",
+        "name": "Demo page",
+        "text": "Split screen, 3 scenarios, recorded real runs. Found the double CRM lookup."
+      }
+    ],
+    "loop": "Claude Code proposes the plan → I say OK → it builds 1 milestone on a branch, runs every suite and opens a stacked pull request → I review it against the milestone checklist → I merge only if it passes.",
+    "choices": [
+      {
+        "kicker": "Choice",
+        "name": "1 model call per call",
+        "text": "The job is reading 1 finished transcript. A tool loop or several agents would add latency and failure points with no measured gain."
+      },
+      {
+        "kicker": "Choice",
+        "name": "Code before & after the model",
+        "text": "Masking and flags run first; rules run last. The model fills a form and decides nothing on its own."
+      },
+      {
+        "kicker": "Choice",
+        "name": "Orchestrator-agnostic API",
+        "text": "3 endpoints serve n8n, Zapier, Make and Workato. Customers keep their tool; judgement stays testable."
+      },
+      {
+        "kicker": "Said no to",
+        "name": "Auto-promises & guessed fields",
+        "text": "No refund, discount or stage change from caller speech. No field written unless the transcript says it."
+      }
+    ]
+  },
+  "checks": {
+    "eyebrow": "Verified delivery",
+    "title": "Checked before",
+    "accent": "it reaches anyone.",
+    "lede": "5 gates between a change and main. The receipt is from the milestone 8 branch.",
+    "steps": [
+      {
+        "name": "npm test",
+        "title": "The code does what it says",
+        "text": "81 tests: contracts, ingress, 4 CRM connectors, guards, rules, pipeline, MCP over 3 transports, graders, KPIs.",
+        "status": "pass"
+      },
+      {
+        "name": "low-code runtimes",
+        "title": "The apps run against the service",
+        "text": "Zapier app through Zapier's own tester, 4/4. Workato lambdas against the live service, 3/3.",
+        "status": "pass"
+      },
+      {
+        "name": "n8n live",
+        "title": "The workflow runs in n8n",
+        "text": "n8n 1.123.108, 41 webhooks, 20/20 calls routed as labelled, bad token stopped.",
+        "status": "pass"
+      },
+      {
+        "name": "evals:sample · fallback",
+        "title": "Harness, rules & fallback",
+        "text": "20/20 with SAMPLE answers on 8 graders. 20/20 to human review with the model forced to fail. Neither measures Claude.",
+        "status": "pass"
+      },
+      {
+        "name": "npm run evals",
+        "title": "Claude passes, 3 times",
+        "text": "20 calls × 3 trials against the real model. Gate: pass@1 90% and pass^3 85% on the regression suite.",
+        "status": "pending"
+      }
+    ],
+    "terminalTitle": "checks · m8-demo-ui",
+    "terminal": [
+      "$ npm test",
+      "# tests 81",
+      "# pass 81",
+      "$ npm run test:zapier && npm run test:workato",
+      "# pass 4 · 3 runs, 0 failures",
+      "$ node orchestration/n8n/run-live.mjs",
+      "41 webhooks posted · 20/20 calls routed as labelled",
+      "$ npm run evals",
+      "Status: pending. No API key in this environment."
+    ],
+    "receipt": {
+      "rows": [
+        {
+          "label": "tests",
+          "value": "88/88",
+          "chips": [
+            "core 81",
+            "zapier 4",
+            "workato 3"
+          ]
+        },
+        {
+          "label": "n8n live",
+          "value": "20/20",
+          "chips": [
+            "41 webhooks",
+            "bad token stopped"
+          ]
+        },
+        {
+          "label": "evals",
+          "value": "pending",
+          "chips": [
+            {
+              "label": "live 20 × 3",
+              "status": "pending"
+            },
+            "sample 20/20",
+            "fallback 20/20"
+          ]
+        },
+        {
+          "label": "CI",
+          "value": "green",
+          "chips": [
+            "PR 1 to 8"
+          ]
+        },
+        {
+          "label": "commit",
+          "value": "4d17baa"
+        }
+      ]
+    }
+  },
+  "run": {
+    "eyebrow": "Run it",
+    "title": "3 steps.",
+    "accent": "Under 3 minutes.",
+    "lede": "Clone, install, run. Without a key the model status is pending; with SHOWCASE=samples the pipeline runs on labelled samples.",
+    "tabs": [
+      {
+        "label": "Local",
+        "lines": [
+          "# Node 22",
+          "$ npm install",
+          "$ npm run test:all",
+          "$ SHOWCASE=samples npm start",
+          "",
+          "# Optional: ANTHROPIC_API_KEY, MODEL"
+        ]
+      },
+      {
+        "label": "Demo page",
+        "lines": [
+          "# Replays recorded runs, calls no API",
+          "$ npm run demo:data",
+          "$ npm run demo",
+          "> Start with scenario 1, then switch the CRM to monday.com"
+        ]
+      },
+      {
+        "label": "Evals",
+        "lines": [
+          "# Real model, 20 calls × 3 trials",
+          "$ npm run evals",
+          "",
+          "# No key: checks the harness",
+          "$ npm run evals:sample",
+          "$ npm run monitor"
+        ]
+      },
+      {
+        "label": "MCP",
+        "lines": [
+          "# stdio for Claude Desktop or Claude Code",
+          "$ node mcp/server.js",
+          "",
+          "# Streamable HTTP with a bearer token",
+          "$ MCP_TOKEN=... node mcp/server.js --http"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Play the qualified lead",
+        "text": "A Spanish caller ready to buy becomes an SQL with a 2-hour callback. Switch the CRM to see REST or GraphQL."
+      },
+      {
+        "title": "Try the injection",
+        "text": "The caller dictates a discount. The guard flags it and a person reviews the call."
+      },
+      {
+        "title": "Cut the API",
+        "text": "No model output, nothing guessed, human review."
+      }
+    ]
+  },
+  "deploy": {
+    "eyebrow": "Deployment pattern",
+    "title": "What runs where,",
+    "accent": "& what it touches.",
+    "lede": "The public 1-page view: data flow, security, cost, and what changes on a real account.",
+    "cards": [
+      {
+        "kicker": "Data flow",
+        "title": "In, stored, out",
+        "items": [
+          "In: call event, then transcript by REST",
+          "Stored: the call until its transcript arrives",
+          "Out: 1 CRM record, 1 call log, 1 task"
+        ]
+      },
+      {
+        "kicker": "Security",
+        "title": "Tokens per door",
+        "items": [
+          "Webhook token in the body, constant-time check",
+          "1 bearer token per tenant for Custom Actions",
+          "Cards, emails, IDs masked before the model",
+          "Caller speech treated as data"
+        ]
+      },
+      {
+        "kicker": "Cost & latency",
+        "title": "Bounded by config",
+        "items": [
+          "1 Haiku call per finished call",
+          "600 output tokens max, 8 s timeout",
+          "Webhook answered before any work",
+          "Cost per call and p50/p95: from the first live run"
+        ]
+      },
+      {
+        "kicker": "Monitoring",
+        "title": "1 event per call",
+        "items": [
+          "JSON event log: action, stage, model status",
+          "Alerts: review rate over 30%, model errors over 2%, CSAT under 4.0",
+          "Tokens per case in the eval report"
+        ]
+      },
+      {
+        "kicker": "Real account",
+        "title": "What would change",
+        "items": [
+          "Real transcript endpoint mapped in 1 adapter",
+          "CRM tokens in a secret store, 1 per tenant",
+          "Durable queue in place of memory",
+          "MCP URL registered for the voice agent"
+        ]
+      },
+      {
+        "kicker": "Rollback",
+        "title": "3 steps back",
+        "items": [
+          "Revert the merge on main",
+          "Turn the n8n workflow off",
+          "Calls fall back to the native CRM sync"
+        ]
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "Domain & business value",
+    "title": "4 numbers move",
+    "accent": "per call.",
+    "lede": "Each KPI is computed from the event log with a written formula. On the fictional dataset the values only prove the wiring; a pilot sets the baseline.",
+    "rows": [
+      {
+        "audience": "Ops/CX · Containment",
+        "lever": "Every call ends with a record and a next step, without an agent typing",
+        "measure": "Calls with no transfer to a person / calls handled by the AI agent, planned handoffs split from failed ones"
+      },
+      {
+        "audience": "Ops/CX · AHT",
+        "lever": "No after-call typing: the CRM is written in 1 pass",
+        "measure": "Talk time (ended_at minus answered_at) plus after-call work, 2-week baseline against the pilot"
+      },
+      {
+        "audience": "CX · CSAT",
+        "lever": "Callers get the right queue and a callback within 2 to 4 hours",
+        "measure": "Post-call survey mean and share at 4 to 5, per intent; alert under 4.0"
+      },
+      {
+        "audience": "Sales/RevOps · MRR",
+        "lever": "Every ready caller becomes an SQL with a 2-hour callback",
+        "measure": "Pipeline MRR = SQL created × plan price; AI Voice Agent MRR won at day 90"
+      },
+      {
+        "audience": "Product/Engineering",
+        "lever": "1 connector and 1 playbook for every new CRM or orchestrator",
+        "measure": "Regression suite size, pass^3 per release, field failures turned into cases"
+      }
+    ]
+  },
+  "facts": {
+    "eyebrow": "Build facts",
+    "title": "A build you can inspect",
+    "accent": "& question.",
+    "items": [
+      {
+        "q": "Is this an agent or a workflow?",
+        "a": "A workflow with 1 model step. The task is reading 1 finished call, so a fixed sequence with a strict form fits it. The voice agent itself is the live conversational part."
+      },
+      {
+        "q": "Why keep logic out of n8n?",
+        "a": "Guards, rules and the CRM contract need unit tests and evals. n8n owns the sequence, retries and alerts the ops team edits."
+      },
+      {
+        "q": "How do you stop prompt injection?",
+        "a": "The transcript is wrapped as data, a guard flags instruction attempts in caller speech, and the rules route them to review whatever the model answers."
+      },
+      {
+        "q": "What if Claude is down?",
+        "a": "The status is model_error, no field is written, and the call goes to human review. The fallback eval forces this on all 20 calls."
+      },
+      {
+        "q": "How would you run a pilot?",
+        "a": "2 weeks of baseline on containment, AHT and CSAT, then the flow on 1 number in review mode, then automation per intent, with a continue, adapt or stop decision at day 90."
+      },
+      {
+        "q": "What did you say no to?",
+        "a": "A multi-agent layer, refunds or discounts from caller speech, and any CRM field the transcript does not contain."
+      }
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
+      },
+      {
+        "label": "n8n live run",
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m5-lowcode/orchestration/n8n/live-run.md"
+      },
+      {
+        "label": "Pull requests",
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/pulls"
+      },
+      {
+        "label": "Credits",
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m1-contracts/CREDITS.md"
+      }
+    ],
+    "note": "What I faked: the 3 companies, 20 calls, phone numbers, prices and survey scores are invented; CRMs are mocks; model answers are hand-written samples until the key returns. Platform model: webhook envelope, Custom Actions, MCP for agents and the inbound qualification flow come from Aircall's public documentation, credited in CREDITS.md."
+  }
+}

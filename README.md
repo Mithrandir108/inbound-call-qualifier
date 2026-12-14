@@ -1,9 +1,15 @@
 # Inbound Call Qualifier
 
+**88/88 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · live model eval pending.**
+
 > **Showcase mode.** The Claude API key is paused for this build. Every model output shown in this repo is either a hand-written sample labelled `SAMPLE` or marked `pending`. No fallback output is presented as model output.
 
 An inbound call ends. This service qualifies the caller and updates the right CRM record within one minute, then queues the follow-up.
 Built for a Forward Deployed Engineer application, on a fictional LatAm dataset: 3 made-up companies, 20 calls in Spanish (MX, CO), Portuguese (BR) and English.
+
+## Build note
+
+One page: architecture, failure path, build loop, checks, deployment pattern, value. [`docs/build-note.html`](docs/build-note.html), source `docs/note.json`.
 
 ## Status
 
@@ -17,6 +23,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 6 · MCP server | 4 tools over stdio and Streamable HTTP (spec 2025-11-25), structured output, read/write hints | tested |
 | 7 · Evals & monitoring | 8 code graders, pass@1 and pass^3, CI gate; containment, AHT, CSAT, MRR on fictional data | harness tested · live model run pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios, recorded real runs, 3 CRMs | tested in Chrome desktop & 390 px · not deployed: pending |
+| 9 · Build note & Skill | 1-page build note (Aircall KPIs in Value), SKILL.md playbook for the MCP tools | build note checked · Skill not evaluated: pending |
 
 ## Run it
 
@@ -31,6 +38,8 @@ SHOWCASE=samples npm start     # same, with the hand-written SAMPLE answers
 
 ```
 web/         demo page + recorded runs
+docs/        build note (HTML + note.json)
+skills/      SKILL.md playbook for agents using the MCP tools
 contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CRM command, tenant
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
 openapi/     Custom Actions spec (OpenAPI 3.1)
