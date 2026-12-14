@@ -1,0 +1,166 @@
+{
+  "tenant": {
+    "id": "clinicas-alba",
+    "name": "Clínicas Dentales Alba (fictional)",
+    "country": "MX",
+    "languages": [
+      "es-MX"
+    ],
+    "business_hours": {
+      "days": "Mon-Sat",
+      "open": "08:00",
+      "close": "20:00"
+    }
+  },
+  "crm": {
+    "vendor": "hubspot",
+    "evidence": "We moved to HubSpot last year, every patient lead goes there."
+  },
+  "persona": {
+    "company_line": "Clínicas Dentales Alba, 4 clinics in Monterrey and Saltillo",
+    "tone": "warm"
+  },
+  "intake": [
+    {
+      "key": "first_name",
+      "readback": false
+    },
+    {
+      "key": "last_name",
+      "readback": false
+    },
+    {
+      "key": "phone",
+      "readback": true
+    },
+    {
+      "key": "need",
+      "readback": false
+    },
+    {
+      "key": "new_customer",
+      "readback": false
+    }
+  ],
+  "intents": [
+    {
+      "id": "book_appointment",
+      "description": "Wants an appointment at one of the clinics",
+      "route": "book",
+      "examples": [
+        "Quiero agendar una cita para una limpieza.",
+        "¿Tienen lugar mañana en la clínica de Saltillo?"
+      ],
+      "evidence": "Most calls are people asking for an appointment or a price for a cleaning."
+    },
+    {
+      "id": "treatment_quote",
+      "description": "New patient asking the price of a treatment",
+      "route": "qualify",
+      "examples": [
+        "¿Cuánto cuesta una limpieza?",
+        "Quiero un presupuesto para ortodoncia."
+      ],
+      "evidence": "New patients asking for a treatment quote should go to the front desk the same day."
+    },
+    {
+      "id": "bill_or_insurance",
+      "description": "Question about a bill or an insurance refund",
+      "route": "billing",
+      "examples": [
+        "Tengo una duda con mi factura.",
+        "¿Cómo pido el reembolso de mi seguro?"
+      ],
+      "evidence": "Anything about a bill or an insurance refund goes to Diego."
+    },
+    {
+      "id": "pain_or_urgency",
+      "description": "Caller describes pain or an urgent problem",
+      "route": "human",
+      "examples": [
+        "Me duele mucho una muela desde ayer."
+      ],
+      "evidence": "the agent must never tell someone if a pain is serious."
+    }
+  ],
+  "transfer_rules": [
+    {
+      "when": "money",
+      "to": "billing"
+    },
+    {
+      "when": "caller_request",
+      "to": "sales"
+    },
+    {
+      "when": "injection",
+      "to": "review"
+    },
+    {
+      "when": "legal",
+      "to": "review"
+    },
+    {
+      "when": "out_of_hours",
+      "to": "callback"
+    }
+  ],
+  "guardrails": [
+    "no_medical_advice",
+    "no_money_promises",
+    "no_card_on_phone",
+    "confirm_before_write",
+    "injection_to_human",
+    "legal_to_human"
+  ],
+  "kpis": {
+    "calls_per_month": {
+      "value": 1800,
+      "evidence": "We get about 1,800 calls a month across the 4 clinics."
+    },
+    "containment_target": {
+      "value": null,
+      "evidence": null
+    },
+    "aht_s": {
+      "value": 240,
+      "evidence": "about 4 minutes with the front desk."
+    },
+    "csat_target": {
+      "value": null,
+      "evidence": null
+    }
+  },
+  "commercial": {
+    "decision_maker": {
+      "status": "confirmed",
+      "detail": "Laura Méndez, COO, signs",
+      "evidence": "Laura signs."
+    },
+    "budget": {
+      "status": "confirmed",
+      "detail": "Approved for Q1",
+      "evidence": "Budget is approved for Q1."
+    },
+    "timeline": {
+      "status": "confirmed",
+      "detail": "Live before Feb 15",
+      "evidence": "We'd like to be live before February 15."
+    },
+    "champion": {
+      "status": "partial",
+      "detail": "Diego Salas, front desk lead, books by hand today",
+      "evidence": "Diego books by hand."
+    },
+    "success_metric": {
+      "status": "confirmed",
+      "detail": "Fewer than 5% abandoned calls",
+      "evidence": "I want fewer than 5% abandoned calls."
+    }
+  },
+  "open_questions": [
+    "The booking software has no API: does the agent book through a callback task or a shared calendar?",
+    "Containment and CSAT targets.",
+    "Which clinic numbers move to the agent first?"
+  ]
+}

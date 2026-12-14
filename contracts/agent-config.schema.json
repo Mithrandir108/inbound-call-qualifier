@@ -1,0 +1,383 @@
+{
+  "$id": "agent-config",
+  "title": "Agent config generated from discovery notes",
+  "description": "Everything needed to stand up a first inbound voice agent. Each choice that came from the notes carries the quote it came from.",
+  "type": "object",
+  "required": [
+    "tenant",
+    "crm",
+    "persona",
+    "intake",
+    "intents",
+    "transfer_rules",
+    "guardrails",
+    "kpis",
+    "commercial",
+    "open_questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tenant": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "country",
+        "languages",
+        "business_hours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "country": {
+          "enum": [
+            "MX",
+            "BR",
+            "CO",
+            "AR",
+            "CL",
+            "PE",
+            "US"
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "es-MX",
+              "es-CO",
+              "pt-BR",
+              "en-US"
+            ]
+          },
+          "minItems": 1
+        },
+        "business_hours": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "days",
+            "open",
+            "close"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "type": "string"
+            },
+            "open": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$"
+            },
+            "close": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$"
+            }
+          }
+        }
+      }
+    },
+    "crm": {
+      "type": "object",
+      "required": [
+        "vendor",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "enum": [
+            "hubspot",
+            "salesforce",
+            "monday",
+            "none"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "persona": {
+      "type": "object",
+      "required": [
+        "company_line",
+        "tone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "company_line": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "tone": {
+          "enum": [
+            "warm",
+            "formal",
+            "brief"
+          ]
+        }
+      }
+    },
+    "intake": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "readback"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "enum": [
+              "first_name",
+              "last_name",
+              "company",
+              "city",
+              "phone",
+              "email",
+              "need",
+              "ready_to_buy",
+              "preferred_time",
+              "order_number",
+              "new_customer"
+            ]
+          },
+          "readback": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "route",
+          "examples",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "route": {
+            "enum": [
+              "qualify",
+              "book",
+              "support",
+              "billing",
+              "faq",
+              "human"
+            ]
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "transfer_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "when": {
+            "enum": [
+              "caller_request",
+              "frustration",
+              "money",
+              "legal",
+              "injection",
+              "readback_failed",
+              "not_understood",
+              "out_of_hours"
+            ]
+          },
+          "to": {
+            "enum": [
+              "sales",
+              "support",
+              "billing",
+              "review",
+              "callback"
+            ]
+          }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "no_money_promises",
+          "no_card_on_phone",
+          "confirm_before_write",
+          "injection_to_human",
+          "legal_to_human",
+          "no_medical_advice",
+          "no_delivery_promises"
+        ]
+      }
+    },
+    "kpis": {
+      "type": "object",
+      "required": [
+        "calls_per_month",
+        "containment_target",
+        "aht_s",
+        "csat_target"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "calls_per_month": {
+          "$ref": "#/$defs/figure"
+        },
+        "containment_target": {
+          "$ref": "#/$defs/figure"
+        },
+        "aht_s": {
+          "$ref": "#/$defs/figure"
+        },
+        "csat_target": {
+          "$ref": "#/$defs/figure"
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "required": [
+        "decision_maker",
+        "budget",
+        "timeline",
+        "champion",
+        "success_metric"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision_maker": {
+          "$ref": "#/$defs/fact"
+        },
+        "budget": {
+          "$ref": "#/$defs/fact"
+        },
+        "timeline": {
+          "$ref": "#/$defs/fact"
+        },
+        "champion": {
+          "$ref": "#/$defs/fact"
+        },
+        "success_metric": {
+          "$ref": "#/$defs/fact"
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "maxItems": 10
+    }
+  },
+  "$defs": {
+    "figure": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "description": "A number stated in the notes, with its quote. No quote, no number: value null.",
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "status",
+        "detail",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "confirmed",
+            "partial",
+            "missing"
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

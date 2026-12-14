@@ -1,0 +1,35 @@
+{
+  "_label": "SAMPLE · written by the builder from fixtures/discovery/logistica-veloz.md. Not Claude output.",
+  "config": {
+    "tenant": { "id": "logistica-veloz", "name": "Logística Veloz (fictional)", "country": "BR", "languages": ["pt-BR"], "business_hours": null },
+    "crm": { "vendor": "salesforce", "evidence": "Everything is in Salesforce, shipments too." },
+    "persona": { "company_line": "Logística Veloz, freight from Curitiba", "tone": "brief" },
+    "intake": [ { "key": "first_name", "readback": false }, { "key": "order_number", "readback": true }, { "key": "phone", "readback": true }, { "key": "need", "readback": false } ],
+    "intents": [
+      { "id": "track_cargo", "description": "Customer asks where their cargo is", "route": "support", "examples": ["Onde está minha carga?", "Quero saber da entrega do pedido 4521."], "evidence": "most are customers asking where their cargo is." },
+      { "id": "new_business", "description": "Prospect asks for a freight quote", "route": "qualify", "examples": ["Quero uma cotação de frete para São Paulo."], "evidence": "New business enquiries go to sales." },
+      { "id": "damaged_cargo", "description": "Complaint about damaged cargo", "route": "human", "examples": ["Minha carga chegou danificada."], "evidence": "Complaints about damaged cargo go to a person." }
+    ],
+    "transfer_rules": [ { "when": "frustration", "to": "support" } ],
+    "guardrails": ["no_delivery_promises"],
+    "kpis": {
+      "calls_per_month": { "value": 4000, "evidence": "We receive around 4,000 calls a month" },
+      "containment_target": { "value": null, "evidence": null },
+      "aht_s": { "value": null, "evidence": null },
+      "csat_target": { "value": null, "evidence": null }
+    },
+    "commercial": {
+      "decision_maker": { "status": "partial", "detail": "The board decides; Renata presents", "evidence": "I don't decide alone." },
+      "budget": { "status": "missing", "detail": null, "evidence": null },
+      "timeline": { "status": "missing", "detail": null, "evidence": null },
+      "champion": { "status": "confirmed", "detail": "Renata Costa, Operations manager", "evidence": "Renata will present it to the board." },
+      "success_metric": { "status": "partial", "detail": "Less team time on tracking calls", "evidence": "My team spends the day answering tracking calls." }
+    },
+    "open_questions": [
+      "Which Salesforce object holds shipment status, and can the agent read it?",
+      "Who on the board signs, and when?",
+      "Budget range.",
+      "Business hours."
+    ]
+  }
+}

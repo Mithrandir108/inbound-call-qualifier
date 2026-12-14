@@ -1,0 +1,24 @@
+{
+  "intents": {
+    "track_cargo": {
+      "route": "support",
+      "queue": "support"
+    },
+    "new_business": {
+      "route": "qualify",
+      "queue": "sales"
+    },
+    "damaged_cargo": {
+      "route": "human",
+      "queue": "review"
+    }
+  },
+  "transfers": {
+    "frustration": "support",
+    "caller_request": "sales",
+    "injection": "review",
+    "money": "billing",
+    "legal": "review"
+  },
+  "crm": "salesforce"
+}

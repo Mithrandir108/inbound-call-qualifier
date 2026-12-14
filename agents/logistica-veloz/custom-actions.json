@@ -1,0 +1,32 @@
+[
+  {
+    "name": "get_contact",
+    "method": "GET",
+    "path": "/actions/logistica-veloz/get_contact",
+    "auth": "bearer (1 token per tenant)"
+  },
+  {
+    "name": "update_contact",
+    "method": "POST",
+    "path": "/actions/logistica-veloz/update_contact",
+    "auth": "bearer (1 token per tenant)"
+  },
+  {
+    "name": "read_back",
+    "method": "POST",
+    "path": "/actions/logistica-veloz/read_back",
+    "auth": "bearer (1 token per tenant)"
+  },
+  {
+    "name": "prepare_handoff",
+    "method": "POST",
+    "path": "/actions/logistica-veloz/prepare_handoff",
+    "auth": "bearer (1 token per tenant)"
+  },
+  {
+    "name": "book_callback",
+    "method": "POST",
+    "path": "/actions/logistica-veloz/book_callback",
+    "auth": "bearer (1 token per tenant)"
+  }
+]
