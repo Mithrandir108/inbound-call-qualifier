@@ -1,0 +1,38 @@
+{
+  "$id": "crm-command",
+  "title": "Canonical CRM command",
+  "description": "What the deterministic router sends to the CRM connector. Same shape for HubSpot, Salesforce and monday.com.",
+  "type": "object",
+  "required": ["tenant_id", "call_id", "phone", "action", "contact", "stage", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": { "type": "string" },
+    "call_id": { "type": "integer" },
+    "phone": { "type": "string", "pattern": "^\\+[0-9]{8,15}$" },
+    "action": { "enum": ["upsert_lead", "log_support_call", "review_queue", "discard"] },
+    "contact": {
+      "type": "object",
+      "required": ["first_name", "last_name", "company", "city"],
+      "additionalProperties": false,
+      "properties": {
+        "first_name": { "type": ["string", "null"] },
+        "last_name": { "type": ["string", "null"] },
+        "company": { "type": ["string", "null"] },
+        "city": { "type": ["string", "null"] }
+      }
+    },
+    "stage": { "enum": ["sql", "mql", "customer", "none"] },
+    "note": { "type": "string", "maxLength": 2000 },
+    "follow_up": {
+      "type": ["object", "null"],
+      "required": ["channel", "due_in_hours", "owner_queue", "template_id"],
+      "additionalProperties": false,
+      "properties": {
+        "channel": { "enum": ["sms", "email", "callback"] },
+        "due_in_hours": { "type": "integer", "minimum": 0, "maximum": 168 },
+        "owner_queue": { "enum": ["sales", "support", "billing", "review"] },
+        "template_id": { "type": "string" }
+      }
+    }
+  }
+}

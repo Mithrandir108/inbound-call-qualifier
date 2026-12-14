@@ -1,0 +1,15 @@
+{
+  "$id": "webhook-envelope",
+  "title": "Aircall-style webhook envelope",
+  "description": "Modelled on Aircall's public developer docs: five top-level fields, the token travels in the body (no HMAC header).",
+  "type": "object",
+  "required": ["resource", "event", "timestamp", "token", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "resource": { "enum": ["call", "conversation_intelligence"] },
+    "event": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$" },
+    "timestamp": { "type": "integer", "minimum": 0 },
+    "token": { "type": "string", "minLength": 8 },
+    "data": { "type": "object" }
+  }
+}

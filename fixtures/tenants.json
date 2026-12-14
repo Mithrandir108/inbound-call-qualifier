@@ -1,0 +1,8 @@
+{
+  "_notice": "FICTIONAL DATA. Three made-up Aircall customers, one per CRM. Names, numbers and prices are invented for the demo and describe no real company.",
+  "tenants": [
+    { "id": "nubia-solar", "name": "Nubia Solar (fictional)", "country": "MX", "crm": "hubspot", "aircall_number_id": 1001, "languages": ["es-MX", "en-US"], "currency": "MXN", "plans": { "residencial": 1490, "pyme": 4900 } },
+    { "id": "rota-fretes", "name": "Rota Fretes (fictional)", "country": "BR", "crm": "salesforce", "aircall_number_id": 2001, "languages": ["pt-BR"], "currency": "BRL", "plans": { "basico": 890, "frota": 3200 } },
+    { "id": "andes-cowork", "name": "Andes Cowork (fictional)", "country": "CO", "crm": "monday", "aircall_number_id": 3001, "languages": ["es-CO", "en-US"], "currency": "COP", "plans": { "flex": 450000, "oficina": 1900000 } }
+  ]
+}

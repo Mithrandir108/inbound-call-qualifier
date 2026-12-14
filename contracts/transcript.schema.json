@@ -1,0 +1,55 @@
+{
+  "$id": "transcript",
+  "title": "Normalized transcript",
+  "description": "Internal shape. The real transcription payload is fetched by REST after transcription.created and mapped to this shape in src/ingress/transcript.js.",
+  "type": "object",
+  "required": [
+    "call_id",
+    "language",
+    "segments"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "type": "integer"
+    },
+    "language": {
+      "enum": [
+        "es-MX",
+        "es-CO",
+        "pt-BR",
+        "en-US"
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "start_s",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {
+            "enum": [
+              "ai_agent",
+              "caller",
+              "human_agent"
+            ]
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
