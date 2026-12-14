@@ -61,6 +61,31 @@ export function createMcpServer({ crmFor, qualify, log = () => {} }) {
     return ok(await actions.book_callback({ tenant: tenant_id, phone: e164, reason }));
   });
 
+  server.registerTool('read_back', {
+    title: 'Read a detail back',
+    description: 'Returns how to say a phone number, email or name back to the caller, in their language (digits grouped the local way, @ and dots as words, names spelled). Confirm before any write.',
+    inputSchema: { tenant_id: tenantId, phone: phone.optional(), field: z.enum(['phone', 'email', 'name']), value: z.string().max(200).optional(), language: z.enum(['es', 'pt', 'en']) },
+    outputSchema: { field: z.string(), spoken: z.string() },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ field, phone: p, value, language }) => {
+    if (field === 'phone') { const e164 = guardPhone(p ?? value); if (!e164) return fail('phone must be E.164'); return ok(await actions.read_back({ field, phone: e164, language })); }
+    if (!value) return fail('value is required for email and name');
+    return ok(await actions.read_back({ field, value, language }));
+  });
+
+  server.registerTool('prepare_handoff', {
+    title: 'Prepare a transfer to a person',
+    description: 'Builds the whisper for the person who takes the call, the line to tell the caller, and the target queue. Warm transfer when the queue is open, callback task otherwise.',
+    inputSchema: {
+      tenant_id: tenantId,
+      reason: z.enum(['caller_request', 'frustration', 'money', 'legal', 'injection', 'readback_failed', 'not_understood']),
+      language: z.enum(['es', 'pt', 'en']), first_name: z.string().optional(), last_name: z.string().optional(), city: z.string().optional(),
+      need: z.string().max(160).optional(), stage: z.enum(['sql', 'mql', 'customer', 'none']).optional(), queue_open: z.boolean(),
+      unconfirmed: z.array(z.enum(['phone', 'email', 'name'])).optional(),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ tenant_id, ...rest }) => ok(await actions.prepare_handoff(rest)));
+
   server.registerTool('qualify_call', {
     title: 'Qualify a finished call',
     description: 'Run guards, the Claude step and the business rules on a transcript. Returns the CRM command and why. Writes nothing.',

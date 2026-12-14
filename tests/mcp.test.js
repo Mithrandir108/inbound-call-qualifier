@@ -19,12 +19,12 @@ async function connect() {
   return { client, crm };
 }
 
-test('lists 4 tools with read-only and write hints', async () => {
+test('lists 6 tools with read-only and write hints', async () => {
   const { client } = await connect();
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['book_callback', 'lookup_contact', 'qualify_call', 'update_contact']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['book_callback', 'lookup_contact', 'prepare_handoff', 'qualify_call', 'read_back', 'update_contact']);
   const hint = Object.fromEntries(tools.map((t) => [t.name, t.annotations.readOnlyHint]));
-  assert.deepEqual(hint, { lookup_contact: true, update_contact: false, book_callback: false, qualify_call: true });
+  assert.deepEqual(hint, { lookup_contact: true, update_contact: false, book_callback: false, qualify_call: true, read_back: true, prepare_handoff: true });
   assert.ok(tools.find((t) => t.name === 'lookup_contact').outputSchema);
 });
 
@@ -61,7 +61,7 @@ test('stdio transport: the server starts as a process and answers', async () => 
   const client = new Client({ name: 'stdio-test', version: '0' });
   await client.connect(transport);
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 4);
+  assert.equal(tools.length, 6);
   const r = await client.callTool({ name: 'lookup_contact', arguments: { tenant_id: 'rota-fretes', phone: '+5519370001110' } });
   assert.equal(r.structuredContent.found, false);
   await client.close();
@@ -77,4 +77,12 @@ test('Streamable HTTP: bearer required, then tools work', async () => {
   const r = await client.callTool({ name: 'book_callback', arguments: { tenant_id: 'andes-cowork', phone: '+576017000116' } });
   assert.equal(r.structuredContent.due_in_hours, 2);
   await client.close(); http.close();
+});
+
+test('voice tools: read_back in Portuguese and a handoff with an unconfirmed email', async () => {
+  const { client } = await connect();
+  const r = await client.callTool({ name: 'read_back', arguments: { tenant_id: 'rota-fretes', field: 'email', value: 'paulo.lima@uol.com.br', language: 'pt' } });
+  assert.equal(r.structuredContent.spoken, 'paulo ponto lima arroba uol ponto com ponto br');
+  const h = await client.callTool({ name: 'prepare_handoff', arguments: { tenant_id: 'rota-fretes', reason: 'caller_request', language: 'pt', first_name: 'Paulo', queue_open: true, unconfirmed: ['email'] } });
+  assert.equal(h.structuredContent.mode, 'warm_transfer'); assert.match(h.structuredContent.whisper, /não confirmado: email/);
 });

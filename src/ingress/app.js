@@ -76,10 +76,12 @@ export function createApp({ webhookToken, actionTokens, enqueue, actions, orches
       ? Object.fromEntries(new URL(req.url, 'http://x').searchParams)
       : await readJson(req);
     const phone = toE164(params.phone);
-    if (!phone) return send(res, 422, { error: 'phone must be E.164, e.g. +5255...' });
+    const phoneOptional = ['prepare_handoff', 'read_back'].includes(name) && !(name === 'read_back' && (params.field ?? 'phone') === 'phone');
+    if (!phone && !phoneOptional) return send(res, 422, { error: 'phone must be E.164, e.g. +5255...' });
 
     const started = clock();
     const result = await fn({ ...params, phone, tenant });
+    if (result?.error) return send(res, 422, result);
     log('action.called', { tenant, action: name, ms: clock() - started, ok: true });
     // Flat JSON on purpose: the voice agent maps fields with JSONPath (e.g. $.first_name).
     return send(res, 200, result);

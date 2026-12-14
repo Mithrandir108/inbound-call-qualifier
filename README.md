@@ -24,6 +24,7 @@ One page: architecture, failure path, build loop, checks, deployment pattern, va
 | 7 · Evals & monitoring | 8 code graders, pass@1 and pass^3, CI gate; containment, AHT, CSAT, MRR on fictional data | harness tested · live model run pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios, recorded real runs, 3 CRMs | tested in Chrome desktop & 390 px · not deployed: pending |
 | 9 · Build note & Skill | 1-page build note (Aircall KPIs in Value), SKILL.md playbook for the MCP tools | build note checked · Skill not evaluated: pending |
+| 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in Spanish and Portuguese | tested |
 
 ## Run it
 
@@ -69,6 +70,23 @@ npm run demo:data && npm run demo
 ```
 
 Checks: Impeccable `detect` 0 findings, status colours ≥ 4.5:1, keyboard and reduced-motion tested. Impeccable `audit` and `critique`, cold review by someone who never saw the build: pending.
+
+## Voice layer
+
+Policy for the live call, under the platform's speech-to-text and text-to-speech. No model involved.
+
+| Situation | What the agent does |
+|---|---|
+| Caller speaks over the agent | Stops at once, listens. A sound under 300 ms or "ajá", "uhum", "mhm" is a listening sound: it keeps talking |
+| Silence | Re-prompts after 6 s. After 2 re-prompts, closes politely and books a callback |
+| Phone number | Reads it back in local groups ("más cinco dos, tres tres, ..."). A correction of 1 group is applied and read back again |
+| Email | Parses "punto", "arroba", "ponto", "underline" from speech, reads it back the same way |
+| Name | Spelled with a local spelling alphabet when asked |
+| 2 failed readbacks | Offers a message to confirm. The detail is never written to the CRM |
+| Transfer | Caller asks for a person, anger, money, legal, injection, unconfirmed detail. Warm transfer with a whisper when the queue is open; 2-hour callback when nobody is free |
+
+Scenarios in `fixtures/voice/`: Spanish (interruption, phone correction, email, warm transfer) and Portuguese (listening sound, email never confirmed, silence, transfer after hours). Demo scenario 4.
+Voice agent instructions: `prompts/voice-agent.v1.md`. MCP and Custom Actions gain `read_back` and `prepare_handoff`.
 
 ## How a call is decided
 

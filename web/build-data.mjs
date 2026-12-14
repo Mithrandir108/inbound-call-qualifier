@@ -8,6 +8,11 @@ import { createCrm } from '../src/crm/index.js';
 import { mockConfigFor } from '../mocks/index.js';
 import { createSampleQualifier, SAMPLE_LABEL } from '../src/qualify/samples.js';
 import { buildRequest } from '../src/qualify/claude.js';
+import { readFileSync } from 'node:fs';
+import { simulate } from '../src/voice/simulate.js';
+
+const voiceScripts = JSON.parse(readFileSync(new URL('../fixtures/voice/scenarios.json', import.meta.url), 'utf8')).scenarios;
+const voice = Object.fromEntries(voiceScripts.map((v) => { const r = simulate(v); return [v.language.slice(0, 2), { title: v.title, tenant: tenantById(v.tenant), ...r }]; }));
 
 const sample = createSampleQualifier();
 const failing = async () => ({ status: 'model_error', error: 'Claude API unreachable (simulated 529)', retryable: true });
@@ -34,6 +39,7 @@ const data = {
     nominal: { hubspot: await record('c01', sample), salesforce: await record('c11', sample), monday: await record('c16', sample) },
     escalation: await record('c06', sample),
     outage: await record('c01', failing),
+    voice,
   },
 };
 writeFileSync(new URL('./scenarios.json', import.meta.url), JSON.stringify(data, null, 2));
