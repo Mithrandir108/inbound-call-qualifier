@@ -29,13 +29,13 @@ export function proposeSecondAgent(rows, { tenant = { id: 'nubia-solar', name: '
   const doc = evidenceDoc(c, p, weeks);
   const firstLine = doc.split('\n')[1];
   const config = {
-    tenant: { id: `${tenant.id}-${topic.id}`, name: `${tenant.name} · ${topic.label}`, country: tenant.country, languages: ['es-MX'], business_hours: null },
+    tenant: { id: `${tenant.id}-${topic.id}`, name: `${tenant.name} · ${topic.label}`, country: tenant.country, languages: [rows[0]?.language ?? 'en-US'], business_hours: null },
     crm: { vendor: tenant.crm, evidence: null },
     persona: { company_line: topic.company, tone: 'warm' },
     intake: [{ key: 'first_name', readback: false }, { key: 'phone', readback: true }, { key: 'order_number', readback: true }, { key: 'need', readback: false }],
     intents: [
       { id: `${topic.id}_status`, description: `Existing customer asks about their ${topic.label.replace(' desk', '')}`, route: 'support', examples: c.examples.slice(0, 4), evidence: c.examples[0] },
-      { id: 'talk_to_person', description: 'Caller wants a person', route: 'human', examples: ['Quiero hablar con una persona.'], evidence: null },
+      { id: 'talk_to_person', description: 'Caller wants a person', route: 'human', examples: ['I want to talk to a person.'], evidence: null },
     ],
     transfer_rules: [{ when: 'frustration', to: 'support' }],
     guardrails: ['no_delivery_promises'],

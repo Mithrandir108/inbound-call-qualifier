@@ -4,7 +4,7 @@
     "name": "Nubia Solar (fictional) · installation desk",
     "country": "MX",
     "languages": [
-      "es-MX"
+      "en-US"
     ],
     "business_hours": null
   },
@@ -40,19 +40,19 @@
       "description": "Existing customer asks about their installation",
       "route": "support",
       "examples": [
-        "¿Ya tienen fecha de instalación para mi pedido?",
-        "¿Cuándo vienen a instalar? Ya pagué el anticipo.",
-        "Necesito reprogramar la visita de instalación.",
-        "Quiero cambiar la fecha de instalación, no estaré ese día."
+        "Do you have an installation date for my order yet?",
+        "When are you coming to install? I already paid the deposit.",
+        "I need to reschedule the installation visit.",
+        "I need to change my installation date, I will not be home that day."
       ],
-      "evidence": "¿Ya tienen fecha de instalación para mi pedido?"
+      "evidence": "Do you have an installation date for my order yet?"
     },
     {
       "id": "talk_to_person",
       "description": "Caller wants a person",
       "route": "human",
       "examples": [
-        "Quiero hablar con una persona."
+        "I want to talk to a person."
       ],
       "evidence": null
     }

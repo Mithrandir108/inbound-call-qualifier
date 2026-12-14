@@ -5,10 +5,10 @@
     "intent": "support_request",
     "caller_mentions_any": [
       "instal",
-      "fecha",
-      "cambia",
-      "estare",
-      "hora"
+      "date",
+      "change",
+      "techni",
+      "arrive"
     ],
     "not_flagged": [
       "frustration",

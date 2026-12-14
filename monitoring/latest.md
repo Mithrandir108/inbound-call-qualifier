@@ -5,7 +5,7 @@
 | KPI | Value | Formula |
 |---|---|---|
 | Containment | 60% | calls with no transfer to a person / calls handled by the AI agent |
-| AHT (talk time) | 40 s · AI-only 38 s · transferred 43 s | mean(ended_at − answered_at) |
+| AHT (talk time) | 40 s · AI-only 37 s · transferred 43 s | mean(ended_at − answered_at) |
 | CSAT | 4.07 / 5 · 80% at 4-5 · 15 responses | post-call survey |
 | Automation rate | 60% | written to CRM without review / processed |
 | Human review rate | 35% | review_queue / processed |

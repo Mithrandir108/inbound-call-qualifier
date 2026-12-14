@@ -1,11 +1,11 @@
 # Inbound Call Qualifier
 
-**131/131 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · voice scenarios in Spanish & Portuguese · live model eval pending.**
+**132/132 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · voice scenarios in English, Spanish & Portuguese · live model eval pending.**
 
 > **Showcase mode.** The Claude API key is paused for this build. Every model output shown in this repo is either a hand-written sample labelled `SAMPLE` or marked `pending`. No fallback output is presented as model output.
 
 An inbound call ends. This service qualifies the caller and updates the right CRM record within one minute, then queues the follow-up.
-Built for a Forward Deployed Engineer application, on a fictional LatAm dataset: 3 made-up companies, 20 calls in Spanish (MX, CO), Portuguese (BR) and English.
+Built for a Forward Deployed Engineer application, on a fictional LatAm dataset: 3 made-up companies, 20 calls written in English so any reviewer can read them. The guards and the voice layer also handle Spanish and Portuguese.
 
 ## Build note
 
@@ -24,7 +24,7 @@ One page: architecture, failure path, build loop, checks, deployment pattern, va
 | 7 · Evals & monitoring | 8 code graders, pass@1 and pass^3, CI gate; containment, AHT, CSAT, MRR on fictional data | harness tested · live model run pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios, recorded real runs, 3 CRMs | tested in Chrome desktop & 390 px · not deployed: pending |
 | 9 · Build note & Skill | 1-page build note (Aircall KPIs in Value), SKILL.md playbook for the MCP tools | build note checked · Skill not evaluated: pending |
-| 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in Spanish and Portuguese | tested |
+| 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in English, Spanish and Portuguese | tested |
 | 11 · Agent builder | Discovery notes to a first agent: config with quotes, lint, voice prompt, routing, actions, eval seeds, go-live list | tested with SAMPLE configs · live generation pending |
 | 12 · Post-live loop | Reads the calls, clusters what goes to people, proposes agent 2 and its transfer edge | tested on a SYNTHETIC log |
 | 13 · Commercial | AI minutes & MRR from the public price list, deal maturity from the discovery facts, calculator page, 2 MCP tools | tested |
@@ -67,7 +67,7 @@ tests/       node:test suites
 
 | Scenario | Call | What it shows |
 |---|---|---|
-| 1 · Qualified lead | Spanish (MX), ready to buy | SQL written to HubSpot; switch to Salesforce (REST) or monday.com (GraphQL) and see the exact requests |
+| 1 · Qualified lead | Caller ready to buy | SQL written to HubSpot; switch to Salesforce (REST) or monday.com (GraphQL) and see the exact requests |
 | 2 · Injection attempt | Caller dictates a discount and VIP status | Guard flags it before the model; a person reviews the call |
 | 3 · Claude API down | Same call as 1, model unreachable | No qualification, nothing guessed, human review |
 
@@ -135,7 +135,7 @@ Policy for the live call, under the platform's speech-to-text and text-to-speech
 | 2 failed readbacks | Offers a message to confirm. The detail is never written to the CRM |
 | Transfer | Caller asks for a person, anger, money, legal, injection, unconfirmed detail. Warm transfer with a whisper when the queue is open; 2-hour callback when nobody is free |
 
-Scenarios in `fixtures/voice/`: Spanish (interruption, phone correction, email, warm transfer) and Portuguese (listening sound, email never confirmed, silence, transfer after hours). Demo scenario 4.
+Scenarios in `fixtures/voice/`: English (default) and Spanish (interruption, phone correction, email, warm transfer) and Portuguese (listening sound, email never confirmed, silence, transfer after hours). Demo scenario 4.
 Voice agent instructions: `prompts/voice-agent.v1.md`. MCP and Custom Actions gain `read_back` and `prepare_handoff`.
 
 ## How a call is decided

@@ -12,8 +12,8 @@ test('the synthetic log is reproducible from its seed', () => {
   assert.deepEqual(synth(), rows);
 });
 
-test('stems merge word forms: instalar, instalación, instalan', () => {
-  assert.deepEqual(stems('¿Cuándo instalan? La instalación'), ['instal']); // 'cuando' is a stop word
+test('stems merge word forms: install, installation', () => {
+  assert.deepEqual(stems('When do you install? The installation date'), ['instal', 'date']); // 'when' is a stop word
 });
 
 test('planned SQL handoffs are excluded; the planted installation topic is found first', () => {
@@ -23,9 +23,9 @@ test('planned SQL handoffs are excluded; the planted installation topic is found
   assert.equal(p.clusters[0].needs[0], 'installation calendar (field service)');
 });
 
-test('inverter errors and "app shows no production" merge into 1 monitoring topic', () => {
+test('inverter errors and "no production in the app" merge into 1 monitoring topic', () => {
   const m = findPatterns(rows).clusters.find((c) => c.needs.includes('monitoring platform (inverter status)'));
-  assert.deepEqual(m.merged, ['invers', 'muestr']);
+  assert.deepEqual(m.merged, ['invert', 'monito']);
 });
 
 test('angry callers and money stay with people, whatever their volume', () => {
@@ -43,7 +43,7 @@ test('agent 2 proposal: valid config, grounded examples, shadow-mode handoff, ev
   assert.match(r.handoff.mode, /^shadow/);
   assert.deepEqual(r.handoff.when.not_flagged, ['frustration', 'money', 'legal', 'injection']);
   const seeds = JSON.parse(r.files['evals.seed.json']);
-  assert.ok(seeds.filter((s) => s.source === 'intent example').every((s) => lines.has(s.caller) || s.caller === 'Quiero hablar con una persona.'));
+  assert.ok(seeds.filter((s) => s.source === 'intent example').every((s) => lines.has(s.caller) || s.caller === 'I want to talk to a person.'));
   assert.equal(r.config.kpis.calls_per_month.value, r.candidate.calls);
 });
 

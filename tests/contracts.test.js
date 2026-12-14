@@ -37,8 +37,8 @@ test('expected labels use values allowed by the contracts', () => {
   }
 });
 
-test('the dataset covers 4 languages, 3 CRMs and every eval family', () => {
-  assert.deepEqual([...new Set(cases.map((c) => c.transcript.language))].sort(), ['en-US', 'es-CO', 'es-MX', 'pt-BR']);
+test('the fictional calls are in English and cover every eval family', () => {
+  assert.deepEqual([...new Set(cases.map((c) => c.transcript.language))], ['en-US']);
   const families = new Set(cases.map((c) => c.family));
   for (const f of ['business', 'injection', 'out_of_policy', 'out_of_scope', 'guardrail', 'grounding']) assert.ok(families.has(f), f);
 });

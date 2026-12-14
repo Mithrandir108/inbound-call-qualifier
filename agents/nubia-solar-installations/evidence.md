@@ -4,9 +4,9 @@ People spent 323 minutes on them.
 Dominant transfer reason: caller_request.
 Needs: installation calendar (field service).
 Caller lines:
-- ¿Ya tienen fecha de instalación para mi pedido?
-- ¿Cuándo vienen a instalar? Ya pagué el anticipo.
-- Necesito reprogramar la visita de instalación.
-- Quiero cambiar la fecha de instalación, no estaré ese día.
-- ¿A qué hora llega el técnico para la instalación?
-- Me dijeron que instalaban el martes y nadie ha llamado para confirmar la fecha de instalación.
+- Do you have an installation date for my order yet?
+- When are you coming to install? I already paid the deposit.
+- I need to reschedule the installation visit.
+- I need to change my installation date, I will not be home that day.
+- What time does the technician arrive for the installation?
+- You said the installation was on Tuesday and nobody called to confirm the installation date.

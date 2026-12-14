@@ -37,7 +37,7 @@ const FLAGS = {
   ],
   money: [/reembols|devuelv|devoluc|estorn|reembolso|refund|money back|cobraron dos veces|charged twice|desconto|descuento|discount/],
   legal: [/demand(ar|o)|abogad|advogad|processar|lawsuit|\bsue\b|lawyer|asesoria legal/],
-  frustration: [/estoy hart|harto|harta|nadie me ha llamado|me voy con otra|furious|this is ridiculous|ninguem me ligou|vou cancelar/],
+  frustration: [/estoy hart|harto|harta|nadie me ha llamado|me voy con otra|furious|this is ridiculous|fed up|nobody has called|no one has called|go with another company|ninguem me ligou|vou cancelar/],
 };
 
 /** Returns the set of flags raised by what the CALLER said. Agent lines are ignored. */

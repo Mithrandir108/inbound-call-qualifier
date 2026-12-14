@@ -2,14 +2,14 @@
 
 > 320 synthetic calls over 4 weeks, patterns planted on purpose. This proves the detector and the proposal, not a business result.
 
-151 contained · 46 planned handoffs to sales · **123 handed to people** · 14 not clustered
+151 contained · 46 planned handoffs to sales · **123 handed to people** · 10 not clustered
 
 | Topic | Calls | Share of handoffs | People-minutes | Mean talk | Reason | Automatable | Needs |
 |---|---|---|---|---|---|---|---|
-| instal · fecha · cambia | 61 | 50% | 323 | 317 s | caller_request | yes | installation calendar (field service) |
-| invers · marca · error | 27 | 22% | 194 | 432 s | caller_request | yes | monitoring platform (inverter status) |
-| semana · harto | 13 | 11% | 60 | 277 s | frustration | no | - |
-| factur · salio · equivo | 8 | 7% | 31 | 229 s | money | no | billing system |
+| instal · date · change | 61 | 50% | 323 | 317 s | caller_request | yes | installation calendar (field service) |
+| nobody · called · back | 17 | 14% | 79 | 280 s | frustration | no | - |
+| invert · shows · error | 27 | 22% | 194 | 432 s | caller_request | yes | monitoring platform (inverter status) |
+| invoic · wrong | 8 | 7% | 31 | 229 s | money | no | billing system |
 
 ## Proposal: Nubia Solar (fictional) · installation desk
 
@@ -25,10 +25,10 @@ Transfer edge from agent 1:
     "intent": "support_request",
     "caller_mentions_any": [
       "instal",
-      "fecha",
-      "cambia",
-      "estare",
-      "hora"
+      "date",
+      "change",
+      "techni",
+      "arrive"
     ],
     "not_flagged": [
       "frustration",

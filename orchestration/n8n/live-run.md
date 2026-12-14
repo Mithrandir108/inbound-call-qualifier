@@ -2,7 +2,7 @@
 
 > n8n 1.123.108 on the build machine, workflow imported from `inbound-call-qualifier.workflow.json`. Model answers: SAMPLE (hand-written, not Claude). CRMs: vendor mocks behind the service.
 
-2026-12-14T08:41:42.859Z · 41 webhooks posted · all answered 200 · **20/20 calls routed as labelled**
+2026-12-14T19:14:09.015Z · 41 webhooks posted · all answered 200 · **20/20 calls routed as labelled**
 
 | Case | CRM | Expected | Written by n8n | Stage |
 |---|---|---|---|---|

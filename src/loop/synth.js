@@ -10,13 +10,13 @@ const between = (a, b) => Math.round(a + rnd() * (b - a));
 
 // [share, intent, outcome, transfer_reason, queue, talk seconds range, csat range, caller lines]
 const MIX = [
-  [0.40, 'new_lead', 'contained', null, null, [70, 150], [4, 5], ['Quiero cotizar paneles para mi casa.', 'Estoy viendo opciones de paneles solares, ¿qué precio tienen?', '¿Instalan en Querétaro? Quiero información.', 'Me interesa un sistema solar para mi negocio.']],
-  [0.15, 'new_lead', 'transferred', 'planned_sql', 'sales', [120, 200], [4, 5], ['Ya lo decidí, quiero instalar este mes.', 'Tenemos el presupuesto aprobado, ¿cuándo pueden venir?', 'Quiero firmar ya, pásame con un asesor.']],
-  [0.22, 'support_request', 'transferred', 'caller_request', 'support', [240, 420], [2, 4], ['¿Cuándo vienen a instalar? Ya pagué el anticipo.', 'Quiero cambiar la fecha de instalación, no estaré ese día.', 'Me dijeron que instalaban el martes y nadie ha llamado para confirmar la fecha de instalación.', '¿Ya tienen fecha de instalación para mi pedido?', 'Necesito reprogramar la visita de instalación.', '¿A qué hora llega el técnico para la instalación?']],
-  [0.09, 'support_request', 'transferred', 'caller_request', 'support', [300, 540], [3, 4], ['El inversor marca un error rojo.', 'La app no muestra la producción de los paneles desde ayer.', 'El inversor se apaga solo en la tarde.']],
-  [0.07, 'billing_question', 'review', 'money', 'billing', [180, 300], [2, 3], ['Me cobraron dos veces la mensualidad.', 'Quiero que me devuelvan el anticipo.', 'La factura salió con el RFC equivocado.']],
-  [0.04, 'existing_opportunity', 'transferred', 'frustration', 'sales', [200, 360], [1, 3], ['Nadie me ha llamado en dos semanas, estoy harto.', 'Si no me atienden hoy me voy con otra empresa.']],
-  [0.03, 'spam_or_wrong_number', 'contained', null, null, [10, 25], [null, null], ['¿Es la pizzería?', 'Perdón, me equivoqué de número.']],
+  [0.40, 'new_lead', 'contained', null, null, [70, 150], [4, 5], ['I want a quote for solar panels for my house.', 'I am looking at solar options, what do panels cost?', 'Do you install in Querétaro? I would like some information.', 'I am interested in a solar system for my business.']],
+  [0.15, 'new_lead', 'transferred', 'planned_sql', 'sales', [120, 200], [4, 5], ['I have decided, I want to install this month.', 'Our budget is approved, when can you come?', 'I want to sign now, put me through to an advisor.']],
+  [0.22, 'support_request', 'transferred', 'caller_request', 'support', [240, 420], [2, 4], ['When are you coming to install? I already paid the deposit.', 'I need to change my installation date, I will not be home that day.', 'You said the installation was on Tuesday and nobody called to confirm the installation date.', 'Do you have an installation date for my order yet?', 'I need to reschedule the installation visit.', 'What time does the technician arrive for the installation?']],
+  [0.09, 'support_request', 'transferred', 'caller_request', 'support', [300, 540], [3, 4], ['The inverter shows a red error.', 'The monitoring app has not shown the panel production since yesterday.', 'The inverter switches itself off in the afternoon.']],
+  [0.07, 'billing_question', 'review', 'money', 'billing', [180, 300], [2, 3], ['I was charged twice for the monthly fee.', 'I want my deposit back.', 'The invoice has the wrong tax ID.']],
+  [0.04, 'existing_opportunity', 'transferred', 'frustration', 'sales', [200, 360], [1, 3], ['Nobody has called me back in two weeks, I am fed up.', 'If nobody helps me today I will go with another company.']],
+  [0.03, 'spam_or_wrong_number', 'contained', null, null, [10, 25], [null, null], ['Is this the pizza place?', 'Sorry, wrong number.']],
 ];
 
 export function synth({ calls = 320, start = Date.UTC(2026, 10, 16, 15) } = {}) {
@@ -29,7 +29,7 @@ export function synth({ calls = 320, start = Date.UTC(2026, 10, 16, 15) } = {}) 
     out.push({
       call_id: ++id,
       at: new Date(start + i * (28 * 86400e3 / calls)).toISOString(),
-      language: 'es-MX', intent, outcome, transfer_reason: reason, queue,
+      language: 'en-US', intent, outcome, transfer_reason: reason, queue,
       ai_talk_s: ai_s,
       human_talk_s: outcome === 'contained' ? 0 : between(...talk),
       csat: csat[0] == null || rnd() < 0.55 ? null : between(...csat),

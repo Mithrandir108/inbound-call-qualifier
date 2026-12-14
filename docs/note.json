@@ -36,8 +36,8 @@
   },
   "stats": [
     {
-      "value": "131/131",
-      "label": "tests passing (124 core, 4 Zapier, 3 Workato)"
+      "value": "132/132",
+      "label": "tests passing (125 core, 4 Zapier, 3 Workato)"
     },
     {
       "value": "20/20",
@@ -93,8 +93,8 @@
           "col": 0,
           "kind": "user",
           "title": "Caller",
-          "sub": "es · pt · en",
-          "detail": "A prospect or customer calls a fictional LatAm business. 20 calls in Spanish (MX, CO), Portuguese (BR) and English."
+          "sub": "English calls",
+          "detail": "A prospect or customer calls a fictional LatAm business. 20 calls, written in English so any reviewer can read them."
         },
         {
           "id": "aiva",
@@ -471,7 +471,7 @@
           "kind": "agent",
           "title": "Agent 1 live",
           "sub": "voice layer",
-          "detail": "Stops when interrupted, reads back numbers and emails, transfers with a whisper. Scenarios in Spanish and Portuguese."
+          "detail": "Stops when interrupted, reads back numbers and emails, transfers with a whisper. Scenarios in English, Spanish and Portuguese."
         },
         {
           "id": "log",
@@ -596,8 +596,8 @@
       "q": "How does it sound on the phone?",
       "type": "Voice",
       "answer": "It stops when the caller talks over it, ignores listening sounds, reads numbers back in local groups and emails with words for symbols. Nothing unconfirmed is written.",
-      "figure": "2",
-      "figureLabel": "voice scenarios, Spanish & Portuguese",
+      "figure": "3",
+      "figureLabel": "voice scenarios: English, Spanish & Portuguese",
       "href": "#tour"
     },
     {
@@ -658,7 +658,7 @@
       {
         "kicker": "M1",
         "name": "Contracts & data",
-        "text": "6 JSON Schemas at every boundary. 3 fictional tenants, 1 per CRM. 20 labelled calls in 4 languages."
+        "text": "6 JSON Schemas at every boundary. 3 fictional tenants, 1 per CRM. 20 labelled calls in English."
       },
       {
         "kicker": "M2",
@@ -749,7 +749,7 @@
       {
         "name": "npm test",
         "title": "The code does what it says",
-        "text": "124 tests: contracts, ingress, 4 CRM connectors, guards, rules, voice layer, agent builder, post-live loop, pricing, MCP over 3 transports.",
+        "text": "125 tests: contracts, ingress, 4 CRM connectors, guards, rules, voice layer, agent builder, post-live loop, pricing, MCP over 3 transports.",
         "status": "pass"
       },
       {
@@ -780,8 +780,8 @@
     "terminalTitle": "checks · m13-commercial",
     "terminal": [
       "$ npm test",
-      "# tests 124",
-      "# pass 124",
+      "# tests 125",
+      "# pass 125",
       "$ npm run test:zapier && npm run test:workato",
       "# pass 4 · 3 runs, 0 failures",
       "$ node orchestration/n8n/run-live.mjs",
@@ -793,9 +793,9 @@
       "rows": [
         {
           "label": "tests",
-          "value": "131/131",
+          "value": "132/132",
           "chips": [
-            "core 124",
+            "core 125",
             "zapier 4",
             "workato 3"
           ]
@@ -898,7 +898,7 @@
     "steps": [
       {
         "title": "Play the qualified lead",
-        "text": "A Spanish caller ready to buy becomes an SQL with a 2-hour callback. Switch the CRM to see REST or GraphQL."
+        "text": "A caller ready to buy becomes an SQL with a 2-hour callback. Switch the CRM to see REST or GraphQL."
       },
       {
         "title": "Try the injection",

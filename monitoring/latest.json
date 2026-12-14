@@ -3,9 +3,9 @@
   "calls": 20,
   "containment": 0.6,
   "aht_s": {
-    "all": 39.7,
-    "ai_only": 37.666666666666664,
-    "transferred": 42.75
+    "all": 39.6,
+    "ai_only": 37.416666666666664,
+    "transferred": 42.875
   },
   "csat": {
     "mean": 4.066666666666666,
@@ -28,7 +28,7 @@
     "salesforce": 5,
     "monday": 5
   },
-  "pipeline_ms_p95": 29,
+  "pipeline_ms_p95": 22,
   "alerts": [
     "human review rate 35% > 30%"
   ]

@@ -2,15 +2,16 @@
 // Deterministic: word stems, lift against contained calls, greedy clusters. A Claude step could name
 // the clusters better; it is optional and pending in showcase mode.
 
-const STOP = new Set('para porque como cuando donde quiero tengo tiene están estoy desde nadie llamado ya que con los las del una uno por favor pero este esta ese esa hoy ayer solo sola aqui alli mis tus sus nos les muy mas más the and for with you your have has did not was are this that'.split(' '));
+const STOP = new Set('para porque como cuando donde quiero tengo tiene están estoy desde nadie llamado ya que con los las del una uno por favor pero este esta ese esa hoy ayer solo sola aqui alli mis tus sus nos les muy mas más the and for with you your have has did not was are this that what when where time been since they them someone about would could there their will just want need still yesterday today please already does from home some into only than then were said like'.split(' '));
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export const stems = (text) => [...new Set(fold(text).replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter((t) => t.length >= 4 && !STOP.has(t)).map((t) => t.slice(0, 6)))];
 
 // What each topic needs to be automated. Edited per domain by the FDE.
 export const SYSTEM_HINTS = {
   instal: 'installation calendar (field service)', fecha: 'installation calendar (field service)', visita: 'installation calendar (field service)', tecnic: 'installation calendar (field service)', reprog: 'installation calendar (field service)',
-  invers: 'monitoring platform (inverter status)', produc: 'monitoring platform (inverter status)',
-  factur: 'billing system', cobrar: 'billing system', antici: 'billing system',
+  resche: 'installation calendar (field service)', visit: 'installation calendar (field service)', techni: 'installation calendar (field service)',
+  invers: 'monitoring platform (inverter status)', invert: 'monitoring platform (inverter status)', produc: 'monitoring platform (inverter status)', monito: 'monitoring platform (inverter status)',
+  factur: 'billing system', cobrar: 'billing system', antici: 'billing system', invoic: 'billing system', charge: 'billing system', deposi: 'billing system',
 };
 const HUMAN_ONLY = new Set(['money', 'legal', 'frustration', 'injection']);
 

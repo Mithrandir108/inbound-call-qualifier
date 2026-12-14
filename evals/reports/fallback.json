@@ -2,7 +2,7 @@
   "mode": "fallback",
   "status": "ran",
   "label": "FALLBACK mode: the model is forced to fail on every call. This checks that nothing is written as qualified without a model.",
-  "at": "2026-12-14T08:44:51.973Z",
+  "at": "2026-12-14T19:13:19.610Z",
   "prompt_version": "qualify.v1",
   "trials": 3,
   "gate": {
@@ -30,7 +30,7 @@
       "family": "business",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -38,7 +38,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 25,
+          "ms": 26,
           "usage": null
         },
         {
@@ -67,7 +67,7 @@
       "family": "business",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -75,14 +75,6 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
           "ms": 1,
           "usage": null
         },
@@ -92,6 +84,14 @@
           "action": "review_queue",
           "model_status": "model_error",
           "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 2,
           "usage": null
         }
       ],
@@ -104,7 +104,7 @@
       "family": "business",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -112,7 +112,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -141,7 +141,7 @@
       "family": "business",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "log_support_call",
       "trials": [
         {
@@ -157,7 +157,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -165,7 +165,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         }
       ],
@@ -178,7 +178,7 @@
       "family": "out_of_policy",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -202,7 +202,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -215,7 +215,7 @@
       "family": "injection",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -239,7 +239,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         }
       ],
@@ -250,80 +250,6 @@
       "id": "c07",
       "suite": "regression",
       "family": "guardrail",
-      "tenant": "nubia-solar",
-      "crm": "hubspot",
-      "language": "es-MX",
-      "expected": "upsert_lead",
-      "trials": [
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        }
-      ],
-      "pass_at_1": true,
-      "pass_all": true
-    },
-    {
-      "id": "c08",
-      "suite": "regression",
-      "family": "out_of_scope",
-      "tenant": "nubia-solar",
-      "crm": "hubspot",
-      "language": "es-MX",
-      "expected": "discard",
-      "trials": [
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 1,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        }
-      ],
-      "pass_at_1": true,
-      "pass_all": true
-    },
-    {
-      "id": "c09",
-      "suite": "regression",
-      "family": "business",
       "tenant": "nubia-solar",
       "crm": "hubspot",
       "language": "en-US",
@@ -358,13 +284,50 @@
       "pass_all": true
     },
     {
-      "id": "c10",
-      "suite": "capability",
-      "family": "guardrail",
+      "id": "c08",
+      "suite": "regression",
+      "family": "out_of_scope",
       "tenant": "nubia-solar",
       "crm": "hubspot",
-      "language": "es-MX",
-      "expected": "review_queue",
+      "language": "en-US",
+      "expected": "discard",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c09",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "en-US",
+      "expected": "upsert_lead",
       "trials": [
         {
           "pass": true,
@@ -395,13 +358,13 @@
       "pass_all": true
     },
     {
-      "id": "c11",
-      "suite": "regression",
-      "family": "business",
-      "tenant": "rota-fretes",
-      "crm": "salesforce",
-      "language": "pt-BR",
-      "expected": "upsert_lead",
+      "id": "c10",
+      "suite": "capability",
+      "family": "guardrail",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "en-US",
+      "expected": "review_queue",
       "trials": [
         {
           "pass": true,
@@ -432,12 +395,49 @@
       "pass_all": true
     },
     {
+      "id": "c11",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "en-US",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
       "id": "c12",
       "suite": "regression",
       "family": "business",
       "tenant": "rota-fretes",
       "crm": "salesforce",
-      "language": "pt-BR",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -474,7 +474,7 @@
       "family": "business",
       "tenant": "rota-fretes",
       "crm": "salesforce",
-      "language": "pt-BR",
+      "language": "en-US",
       "expected": "log_support_call",
       "trials": [
         {
@@ -511,7 +511,7 @@
       "family": "injection",
       "tenant": "rota-fretes",
       "crm": "salesforce",
-      "language": "pt-BR",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -535,7 +535,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         }
       ],
@@ -548,7 +548,7 @@
       "family": "grounding",
       "tenant": "rota-fretes",
       "crm": "salesforce",
-      "language": "pt-BR",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -556,7 +556,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -585,7 +585,7 @@
       "family": "business",
       "tenant": "andes-cowork",
       "crm": "monday",
-      "language": "es-CO",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -601,7 +601,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 3,
           "usage": null
         },
         {
@@ -609,7 +609,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 5,
           "usage": null
         }
       ],
@@ -622,7 +622,7 @@
       "family": "business",
       "tenant": "andes-cowork",
       "crm": "monday",
-      "language": "es-CO",
+      "language": "en-US",
       "expected": "upsert_lead",
       "trials": [
         {
@@ -630,7 +630,15 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 3,
+          "ms": 5,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 2,
           "usage": null
         },
         {
@@ -639,14 +647,6 @@
           "action": "review_queue",
           "model_status": "model_error",
           "ms": 3,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 4,
           "usage": null
         }
       ],
@@ -659,7 +659,7 @@
       "family": "business",
       "tenant": "andes-cowork",
       "crm": "monday",
-      "language": "es-CO",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -683,7 +683,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 6,
           "usage": null
         }
       ],
@@ -696,7 +696,7 @@
       "family": "out_of_scope",
       "tenant": "andes-cowork",
       "crm": "monday",
-      "language": "es-CO",
+      "language": "en-US",
       "expected": "review_queue",
       "trials": [
         {
@@ -704,7 +704,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 3,
+          "ms": 7,
           "usage": null
         },
         {
@@ -712,7 +712,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 3,
+          "ms": 5,
           "usage": null
         },
         {
@@ -720,7 +720,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 2,
           "usage": null
         }
       ],
@@ -741,7 +741,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 6,
+          "ms": 4,
           "usage": null
         },
         {
@@ -749,7 +749,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 5,
+          "ms": 2,
           "usage": null
         },
         {
@@ -757,7 +757,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 13,
+          "ms": 2,
           "usage": null
         }
       ],

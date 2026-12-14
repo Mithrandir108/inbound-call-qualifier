@@ -105,3 +105,12 @@ test('scenario pt: email never confirmed is never written; after hours means cal
   assert.equal(r.handoff.mode, 'callback');
   assert.match(r.handoff.whisper, /não confirmado: email/);
 });
+
+test('scenario en: same policy in English, warm transfer with an English whisper', () => {
+  const r = simulate(byId('voice-en'));
+  assert.equal(r.timeline.filter((e) => e.type === 'barge_in').length, 2);
+  assert.equal(r.timeline.filter((e) => e.type === 'backchannel').length, 1);
+  assert.equal(r.crmWrite.phone, '+523317000101');
+  assert.equal(r.crmWrite.email, 'mariana.torres@gmail.com');
+  assert.equal(r.handoff.whisper, 'Mariana Torres · Guadalajara · wants to install this month · SQL · asked for a person');
+});

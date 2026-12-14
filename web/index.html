@@ -117,7 +117,8 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   <div class="crmrow" id="langrow" hidden>
     <span>Language:</span>
     <div class="seg" role="group" aria-label="Language">
-      <button data-lang="es" aria-pressed="true">Español (MX)</button>
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="es" aria-pressed="false">Español (MX)</button>
       <button data-lang="pt" aria-pressed="false">Português (BR)</button>
     </div>
   </div>
@@ -187,7 +188,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CRM = { hubspot: 'HubSpot', salesforce: 'Salesforce', monday: 'monday.com' };
   const LANG = { 'es-MX': 'Spanish (MX)', 'es-CO': 'Spanish (CO)', 'pt-BR': 'Portuguese (BR)', 'en-US': 'English' };
-  let data, scn = 'nominal', crm = 'hubspot', lang = 'es', timers = [];
+  let data, scn = 'nominal', crm = 'hubspot', lang = 'en', timers = [];
 
   function current() { return scn === 'nominal' ? data.scenarios.nominal[crm] : data.scenarios[scn]; }
 
@@ -258,7 +259,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   function voiceSteps(v) {
     const out = [];
     const barge = v.timeline.filter((e) => e.type === 'barge_in'); const back = v.timeline.filter((e) => e.type === 'backchannel'); const rep = v.timeline.filter((e) => e.type === 'reprompt');
-    out.push({ title: 'Turn-taking', ms: '', body: `<ul><li>${barge.length} interruption${barge.length === 1 ? '' : 's'}: the agent stops and listens.</li><li>${back.length} listening sound${back.length === 1 ? '' : 's'} ignored (under 300 ms or a word like "ajá", "uhum").</li><li>${rep.length} silence re-prompt${rep.length === 1 ? '' : 's'} after 6 s. After 2, the agent closes and books a callback.</li></ul>` });
+    out.push({ title: 'Turn-taking', ms: '', body: `<ul><li>${barge.length} interruption${barge.length === 1 ? '' : 's'}: the agent stops and listens.</li><li>${back.length} listening sound${back.length === 1 ? '' : 's'} ignored (under 300 ms, or "mhm", "ajá", "uhum").</li><li>${rep.length} silence re-prompt${rep.length === 1 ? '' : 's'} after 6 s. After 2, the agent closes and books a callback.</li></ul>` });
     const conf = v.timeline.filter((e) => e.type === 'confirmed');
     const fb = v.timeline.filter((e) => e.type === 'agent_say' && e.kind === 'fallback');
     out.push({ title: 'Readback before any write', ms: '', body: `<p>${conf.map((c) => `<span class="tag green">${esc(c.field)} confirmed</span>`).join(' ')} ${fb.map((f) => `<span class="tag peach">${esc(f.field)} not confirmed</span>`).join(' ')}</p><p>Digits are grouped the local way, @ and dots are said as words. A correction is read back again. After 2 failed tries the agent offers a message and saves nothing.</p>` });
