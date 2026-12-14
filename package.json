@@ -20,7 +20,8 @@
     "monitor": "node src/monitoring/report.mjs",
     "demo:data": "node web/build-data.mjs",
     "demo": "npx serve web",
-    "agent:new": "node src/builder/cli.mjs"
+    "agent:new": "node src/builder/cli.mjs",
+    "loop": "node src/loop/run.mjs"
   },
   "license": "MIT",
   "dependencies": {
