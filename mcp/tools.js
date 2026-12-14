@@ -7,6 +7,12 @@ import { createActions } from '../src/actions.js';
 import { createOrchestration } from '../src/orchestration.js';
 import { tenants } from '../src/fixtures.js';
 import { toE164 } from '../src/phone.js';
+import { estimate } from '../src/commercial/estimate.js';
+import { maturity } from '../src/commercial/maturity.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const agentsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'agents');
 
 const TENANT_IDS = tenants.map((t) => t.id);
 const tenantId = z.enum(TENANT_IDS).describe('Which customer account. One CRM per tenant.');
@@ -85,6 +91,27 @@ export function createMcpServer({ crmFor, qualify, log = () => {} }) {
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async ({ tenant_id, ...rest }) => ok(await actions.prepare_handoff(rest)));
+
+  server.registerTool('estimate_minutes_mrr', {
+    title: 'Estimate AI minutes & MRR',
+    description: 'Billable AI Voice Agent minutes and monthly cost per plan from the public price list (dated, illustrative). Every input is required: nothing is assumed.',
+    inputSchema: {
+      calls_per_month: z.number().min(0), ai_share: z.number().min(0).max(1).describe('Share of calls the agent answers'),
+      ai_minutes_per_call: z.number().min(0), short_call_share: z.number().min(0).max(1).optional(), currency: z.enum(['USD', 'EUR', 'GBP']).optional(),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async (args) => { try { return ok(estimate(args)); } catch (e) { return fail(e.message); } });
+
+  server.registerTool('deal_maturity', {
+    title: 'Check deal maturity',
+    description: 'Decision maker, budget, timeline, champion and success metric from a built agent config, with quotes, stage (Explore, Qualify, Commit), risks and next actions.',
+    inputSchema: { agent_id: z.string().regex(/^[a-z0-9-]+$/), today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ agent_id, today }) => {
+    const file = join(agentsDir, agent_id, 'agent-config.json');
+    if (!existsSync(file)) return fail(`no built agent ${agent_id}`);
+    return ok(maturity(JSON.parse(readFileSync(file, 'utf8')), { today: today ? new Date(today) : new Date() }));
+  });
 
   server.registerTool('qualify_call', {
     title: 'Qualify a finished call',

@@ -1,0 +1,129 @@
+{
+  "as_of": "2026-12-14",
+  "deals": [
+    {
+      "id": "clinicas-alba",
+      "calls": {
+        "value": 1800,
+        "evidence": "We get about 1,800 calls a month across the 4 clinics."
+      },
+      "tenant": "Clínicas Dentales Alba (fictional)",
+      "stage": "Commit",
+      "score": 9,
+      "max": 10,
+      "facts": [
+        {
+          "key": "decision_maker",
+          "label": "Decision maker",
+          "status": "confirmed",
+          "detail": "Laura Méndez, COO, signs",
+          "evidence": "Laura signs.",
+          "next": null
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "status": "confirmed",
+          "detail": "Approved for Q1",
+          "evidence": "Budget is approved for Q1.",
+          "next": null
+        },
+        {
+          "key": "timeline",
+          "label": "Timeline",
+          "status": "confirmed",
+          "detail": "Live before Feb 15",
+          "evidence": "We'd like to be live before February 15.",
+          "next": null
+        },
+        {
+          "key": "champion",
+          "label": "Champion",
+          "status": "partial",
+          "detail": "Diego Salas, front desk lead, books by hand today",
+          "evidence": "Diego books by hand.",
+          "next": "Find the person who feels the pain daily; give them the pilot dashboard to own."
+        },
+        {
+          "key": "success_metric",
+          "label": "Success metric",
+          "status": "confirmed",
+          "detail": "Fewer than 5% abandoned calls",
+          "evidence": "I want fewer than 5% abandoned calls.",
+          "next": null
+        }
+      ],
+      "risks": [
+        "Data access is still an open question: it gates the first test call."
+      ],
+      "weeks_to_target": 9,
+      "next_actions": [
+        "Champion: Find the person who feels the pain daily; give them the pilot dashboard to own."
+      ]
+    },
+    {
+      "id": "logistica-veloz",
+      "calls": {
+        "value": 4000,
+        "evidence": "We receive around 4,000 calls a month"
+      },
+      "tenant": "Logística Veloz (fictional)",
+      "stage": "Explore",
+      "score": 4,
+      "max": 10,
+      "facts": [
+        {
+          "key": "decision_maker",
+          "label": "Decision maker",
+          "status": "partial",
+          "detail": "The board decides; Renata presents",
+          "evidence": "I don't decide alone.",
+          "next": "Ask who signs and what they need to see. Offer a 20-minute call with them before the pilot plan."
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "status": "missing",
+          "detail": null,
+          "evidence": null,
+          "next": "Share the minute estimate and ask for the budget range and who owns it."
+        },
+        {
+          "key": "timeline",
+          "label": "Timeline",
+          "status": "missing",
+          "detail": null,
+          "evidence": null,
+          "next": "Ask for the date that matters to them (season, launch, contract end) and work back to a go-live date."
+        },
+        {
+          "key": "champion",
+          "label": "Champion",
+          "status": "confirmed",
+          "detail": "Renata Costa, Operations manager",
+          "evidence": "Renata will present it to the board.",
+          "next": null
+        },
+        {
+          "key": "success_metric",
+          "label": "Success metric",
+          "status": "partial",
+          "detail": "Less team time on tracking calls",
+          "evidence": "My team spends the day answering tracking calls.",
+          "next": "Agree 1 number and its baseline before the pilot (e.g. abandoned calls, people-minutes on 1 topic)."
+        }
+      ],
+      "risks": [
+        "Data access is still an open question: it gates the first test call.",
+        "Single-threaded through the champion: the signer has not been met."
+      ],
+      "weeks_to_target": null,
+      "next_actions": [
+        "Decision maker: Ask who signs and what they need to see. Offer a 20-minute call with them before the pilot plan.",
+        "Budget: Share the minute estimate and ask for the budget range and who owns it.",
+        "Timeline: Ask for the date that matters to them (season, launch, contract end) and work back to a go-live date.",
+        "Success metric: Agree 1 number and its baseline before the pilot (e.g. abandoned calls, people-minutes on 1 topic)."
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ One page: architecture, failure path, build loop, checks, deployment pattern, va
 | 10 · Voice layer | Interruptions, readback of names, numbers and emails, transfer with whisper; scenarios in Spanish and Portuguese | tested |
 | 11 · Agent builder | Discovery notes to a first agent: config with quotes, lint, voice prompt, routing, actions, eval seeds, go-live list | tested with SAMPLE configs · live generation pending |
 | 12 · Post-live loop | Reads the calls, clusters what goes to people, proposes agent 2 and its transfer edge | tested on a SYNTHETIC log |
+| 13 · Commercial | AI minutes & MRR from the public price list, deal maturity from the discovery facts, calculator page, 2 MCP tools | tested |
 
 ## Run it
 
@@ -51,6 +52,7 @@ evals/       harness, graders, reports
 monitoring/  KPI snapshot
 agents/      agents built from discovery notes (2) and from the post-live loop (1)
 loop/        post-live report
+commercial/  price book and deal sheets
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
 mcp/         MCP server (stdio + Streamable HTTP)
@@ -74,6 +76,21 @@ npm run demo:data && npm run demo
 ```
 
 Checks: Impeccable `detect` 0 findings, status colours ≥ 4.5:1, keyboard and reduced-motion tested. Impeccable `audit` and `critique`, cold review by someone who never saw the build: pending.
+
+## Commercial: minutes, MRR, deal maturity
+
+```bash
+npm run deal -- agents/clinicas-alba --ai-share 1 --ai-minutes 2
+```
+
+| Part | Rule |
+|---|---|
+| Price book | `commercial/price-book.json`: public AI Voice Agent list prices read on Dec 14, 2026, with sources. Illustrative: contract rates differ |
+| Billing | Decimal minutes, calls under 15 s free, 50 free minutes a month, then the cheapest of pay as you go or a bundle with overage |
+| Inputs | Calls per month (from the notes), share answered by the agent, AI minutes per call (pilot or log). No default: a missing input means no MRR |
+| Maturity | Decision maker, budget, timeline, champion, success metric: confirmed, partial or missing, each with its quote. Commit, Qualify or Explore, plus risks (tight date, data access, single thread) and next actions |
+
+Deal sheets: [Clínicas Alba](commercial/deals/clinicas-alba.md) (Commit, 9/10) and [Logística Veloz](commercial/deals/logistica-veloz.md) (Explore, 4/10). Calculator page: `web/commercial.html`. MCP: `estimate_minutes_mrr`, `deal_maturity`.
 
 ## Post-live loop: from agent 1's calls to agent 2
 
