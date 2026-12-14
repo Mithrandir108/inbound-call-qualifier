@@ -1,0 +1,6 @@
+{
+  "trials": 3,
+  "confidence_floor": 0.6,
+  "gate": { "suite": "regression", "pass_at_1": 0.9, "pass_all_trials": 0.85 },
+  "price_per_mtok_usd": { "_note": "Fill with the price list in force before a live run. Left null on purpose: no invented figures.", "input": null, "output": null }
+}

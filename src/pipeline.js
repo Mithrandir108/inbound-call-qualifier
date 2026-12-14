@@ -39,6 +39,7 @@ export async function processCall({ call, transcript, tenant, crm, qualify, log 
     call_id: call.id, tenant: tenant.id, crm: crm.vendor, action: command.action, stage: crmResult?.stage ?? command.stage,
     needs_human: decision.needs_human, model_status: model.status, flags,
     talk_s: call.answered_at ? call.ended_at - call.answered_at : 0, usage: model.usage ?? null,
+    ms: trace.reduce((a, t) => a + t.ms, 0),
   });
   return result;
 }

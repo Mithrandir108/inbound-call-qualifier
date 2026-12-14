@@ -22,3 +22,25 @@ jobs:
         with:
           ruby-version: '3.3'
       - run: npm run test:workato
+      # No key, no cost: proves the harness, rules and connectors end to end. Says nothing about the model.
+      - run: npm run evals:sample
+      - run: npm run evals:fallback
+  evals-live:
+    # Real model. Runs only when the repo has the secret; the regression suite blocks the PR.
+    needs: test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run evals
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/reports/

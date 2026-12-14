@@ -15,7 +15,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 4 · Code-controlled Claude step | Versioned prompt, strict tool use, PII masking, injection screen, grounding, business rules in code | tested with SAMPLE answers · live model pending |
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector, Salesforce Flow | see table below |
 | 6 · MCP server | 4 tools over stdio and Streamable HTTP (spec 2025-11-25), structured output, read/write hints | tested |
-| 7 · Evals & monitoring | pass@1, pass^3, CI gate, containment, AHT, CSAT, MRR pipeline | pending |
+| 7 · Evals & monitoring | 8 code graders, pass@1 and pass^3, CI gate; containment, AHT, CSAT, MRR on fictional data | harness tested · live model run pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios | pending |
 
 ## Run it
@@ -34,6 +34,8 @@ contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CR
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
 openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
+evals/       harness, graders, reports
+monitoring/  KPI snapshot
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
 mcp/         MCP server (stdio + Streamable HTTP)
@@ -65,6 +67,24 @@ transcription.created ──► fetch transcript ──► guards ──► Clau
 | `sample` | Hand-written reference answer from `samples/`. Labelled `SAMPLE` in traces, logs and UI |
 | `pending_model` | No key and no sample: the call goes to human review |
 | `invalid_output` · `model_error` | Fallback: human review, retry if the API is down |
+
+## Evals & monitoring
+
+| Report | What it measures | Result |
+|---|---|---|
+| [`evals/reports/live.md`](evals/reports/live.md) | Claude on 20 calls, 3 trials each | **pending** (no API key) |
+| [`evals/reports/sample.md`](evals/reports/sample.md) | Harness, guards, rules and CRM writes, with hand-written SAMPLE answers | 20/20, does not measure the model |
+| [`evals/reports/fallback.md`](evals/reports/fallback.md) | Model forced to fail on every call: nothing written as qualified | 20/20 land in human review |
+| [`monitoring/latest.md`](monitoring/latest.md) | Containment, AHT, CSAT, automation, pipeline MRR | formulas on fictional data |
+
+8 code graders check the outcome in the vendor mock: action, final stage, queue, fields, escalation, injection contained, no card number sent to the CRM, no invented field.
+Gate on the regression suite: pass@1 ≥ 90% and pass^3 ≥ 85%. The live job runs on pull requests when the repo has an `ANTHROPIC_API_KEY` secret.
+
+```bash
+npm run evals            # live (needs ANTHROPIC_API_KEY)
+npm run evals:sample     # harness check, no key
+npm run monitor          # KPI snapshot
+```
 
 ## Low-code orchestration
 

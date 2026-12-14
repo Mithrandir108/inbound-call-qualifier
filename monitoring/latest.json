@@ -1,0 +1,35 @@
+{
+  "dataset": "FICTIONAL",
+  "calls": 20,
+  "containment": 0.6,
+  "aht_s": {
+    "all": 39.7,
+    "ai_only": 37.666666666666664,
+    "transferred": 42.75
+  },
+  "csat": {
+    "mean": 4.066666666666666,
+    "top2_share": 0.8,
+    "responses": 15
+  },
+  "automation_rate": 0.6,
+  "human_review_rate": 0.35,
+  "model_status": {
+    "sample": 20
+  },
+  "sql_created": 6,
+  "pipeline_mrr": {
+    "MXN": 7880,
+    "BRL": 3200,
+    "COP": 2350000
+  },
+  "by_crm": {
+    "hubspot": 10,
+    "salesforce": 5,
+    "monday": 5
+  },
+  "pipeline_ms_p95": 29,
+  "alerts": [
+    "human review rate 35% > 30%"
+  ]
+}

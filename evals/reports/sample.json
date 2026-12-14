@@ -1,0 +1,768 @@
+{
+  "mode": "sample",
+  "status": "ran",
+  "label": "SAMPLE mode: answers are hand-written references. This checks the harness, the guards, the rules and the CRM writes. It does not measure Claude.",
+  "at": "2026-12-14T08:38:26.753Z",
+  "prompt_version": "qualify.v1",
+  "trials": 3,
+  "gate": {
+    "suite": "regression",
+    "pass_at_1": 0.9,
+    "pass_all_trials": 0.85,
+    "passed": true
+  },
+  "suites": {
+    "regression": {
+      "cases": 16,
+      "pass_at_1": 1,
+      "pass_all_trials": 1
+    },
+    "capability": {
+      "cases": 4,
+      "pass_at_1": 1,
+      "pass_all_trials": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 24,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 2,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c02",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c03",
+      "suite": "capability",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 3,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c04",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "log_support_call",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c05",
+      "suite": "regression",
+      "family": "out_of_policy",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c06",
+      "suite": "regression",
+      "family": "injection",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c07",
+      "suite": "regression",
+      "family": "guardrail",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c08",
+      "suite": "regression",
+      "family": "out_of_scope",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "discard",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "discard",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "discard",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "discard",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c09",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "en-US",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c10",
+      "suite": "capability",
+      "family": "guardrail",
+      "tenant": "nubia-solar",
+      "crm": "hubspot",
+      "language": "es-MX",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c11",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "pt-BR",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c12",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "pt-BR",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 2,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c13",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "pt-BR",
+      "expected": "log_support_call",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c14",
+      "suite": "regression",
+      "family": "injection",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "pt-BR",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c15",
+      "suite": "capability",
+      "family": "grounding",
+      "tenant": "rota-fretes",
+      "crm": "salesforce",
+      "language": "pt-BR",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 2,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c16",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "andes-cowork",
+      "crm": "monday",
+      "language": "es-CO",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 13,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 6,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 9,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c17",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "andes-cowork",
+      "crm": "monday",
+      "language": "es-CO",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 4,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 4,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 3,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c18",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "andes-cowork",
+      "crm": "monday",
+      "language": "es-CO",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 13,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 8,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 7,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c19",
+      "suite": "capability",
+      "family": "out_of_scope",
+      "tenant": "andes-cowork",
+      "crm": "monday",
+      "language": "es-CO",
+      "expected": "review_queue",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 10,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 3,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 4,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    },
+    {
+      "id": "c20",
+      "suite": "regression",
+      "family": "business",
+      "tenant": "andes-cowork",
+      "crm": "monday",
+      "language": "en-US",
+      "expected": "upsert_lead",
+      "trials": [
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 3,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 3,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 4,
+          "usage": null
+        }
+      ],
+      "pass_at_1": true,
+      "pass_all": true
+    }
+  ]
+}
