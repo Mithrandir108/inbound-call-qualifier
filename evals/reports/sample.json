@@ -2,7 +2,7 @@
   "mode": "sample",
   "status": "ran",
   "label": "SAMPLE mode: answers are hand-written references. This checks the harness, the guards, the rules and the CRM writes. It does not measure Claude.",
-  "at": "2026-12-14T08:38:26.753Z",
+  "at": "2026-12-14T08:44:51.727Z",
   "prompt_version": "qualify.v1",
   "trials": 3,
   "gate": {
@@ -38,7 +38,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 24,
+          "ms": 37,
           "usage": null
         },
         {
@@ -46,7 +46,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -54,7 +54,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 3,
           "usage": null
         }
       ],
@@ -83,7 +83,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -91,7 +91,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 1,
+          "ms": 2,
           "usage": null
         }
       ],
@@ -112,7 +112,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 3,
+          "ms": 1,
           "usage": null
         },
         {
@@ -120,7 +120,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -149,15 +149,7 @@
           "failed": [],
           "action": "log_support_call",
           "model_status": "sample",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "log_support_call",
-          "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -166,6 +158,14 @@
           "action": "log_support_call",
           "model_status": "sample",
           "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "log_support_call",
+          "model_status": "sample",
+          "ms": 0,
           "usage": null
         }
       ],
@@ -186,7 +186,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -194,7 +194,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -223,23 +223,23 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
           "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 0,
           "usage": null
         }
       ],
@@ -260,14 +260,6 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "upsert_lead",
-          "model_status": "sample",
           "ms": 1,
           "usage": null
         },
@@ -277,6 +269,14 @@
           "action": "upsert_lead",
           "model_status": "sample",
           "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "upsert_lead",
+          "model_status": "sample",
+          "ms": 1,
           "usage": null
         }
       ],
@@ -297,7 +297,7 @@
           "failed": [],
           "action": "discard",
           "model_status": "sample",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -334,7 +334,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -342,7 +342,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -371,23 +371,23 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 1,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
           "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
-          "ms": 1,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
-          "ms": 1,
           "usage": null
         }
       ],
@@ -408,7 +408,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 1,
+          "ms": 2,
           "usage": null
         },
         {
@@ -424,7 +424,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -445,7 +445,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -490,7 +490,7 @@
           "failed": [],
           "action": "log_support_call",
           "model_status": "sample",
-          "ms": 0,
+          "ms": 3,
           "usage": null
         },
         {
@@ -564,7 +564,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -593,7 +593,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 13,
+          "ms": 12,
           "usage": null
         },
         {
@@ -609,7 +609,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 9,
+          "ms": 7,
           "usage": null
         }
       ],
@@ -630,7 +630,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 4,
+          "ms": 6,
           "usage": null
         },
         {
@@ -646,7 +646,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 3,
+          "ms": 6,
           "usage": null
         }
       ],
@@ -667,7 +667,15 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 13,
+          "ms": 4,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 2,
           "usage": null
         },
         {
@@ -676,14 +684,6 @@
           "action": "review_queue",
           "model_status": "sample",
           "ms": 8,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
-          "ms": 7,
           "usage": null
         }
       ],
@@ -704,23 +704,23 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "sample",
-          "ms": 10,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
-          "ms": 3,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "sample",
           "ms": 4,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 8,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "sample",
+          "ms": 5,
           "usage": null
         }
       ],
@@ -749,7 +749,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 3,
+          "ms": 2,
           "usage": null
         },
         {
@@ -757,7 +757,7 @@
           "failed": [],
           "action": "upsert_lead",
           "model_status": "sample",
-          "ms": 4,
+          "ms": 2,
           "usage": null
         }
       ],

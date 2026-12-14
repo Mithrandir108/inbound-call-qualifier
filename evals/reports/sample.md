@@ -2,7 +2,7 @@
 
 > SAMPLE mode: answers are hand-written references. This checks the harness, the guards, the rules and the CRM writes. It does not measure Claude.
 
-2026-12-14T08:38:26.753Z · prompt qualify.v1 · 3 trials per case
+2026-12-14T08:44:51.727Z · prompt qualify.v1 · 3 trials per case
 
 | Suite | Cases | pass@1 | pass^3 |
 |---|---|---|---|

@@ -26,7 +26,7 @@ export function createHubspotCrm({ baseUrl = 'https://api.hubapi.com', token, fe
       return { id: c.id, first_name: p.firstname ?? null, last_name: p.lastname ?? null, company: p.company ?? null, city: p.city ?? null, stage: FROM_HS[p.lifecyclestage] ?? 'none' };
     },
     async upsertContact(phone, contact, stage, prev) {
-      prev ??= await this.findContactByPhone(phone);
+      if (prev === undefined) prev = await this.findContactByPhone(phone); // null means "looked up, not found"
       if (prev) {
         await call(`/crm/v3/objects/contacts/${prev.id}`, { method: 'PATCH', body: { properties: props(contact, stage) } });
         return { id: prev.id, created: false };

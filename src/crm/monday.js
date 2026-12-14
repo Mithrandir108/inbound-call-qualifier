@@ -59,7 +59,7 @@ export function createMondayCrm({ token, boardId, columns = DEFAULT_COLUMNS, cou
       return { id: it.id, first_name: col[columns.first_name] ?? null, last_name: col[columns.last_name] ?? null, company: col[columns.company] ?? null, city: col[columns.city] ?? null, stage: FROM_LABEL[col[columns.stage]] ?? 'none' };
     },
     async upsertContact(phone, contact, stage, prev) {
-      prev ??= await this.findContactByPhone(phone);
+      if (prev === undefined) prev = await this.findContactByPhone(phone); // null means "looked up, not found"
       if (prev) {
         await gql(Q.update, { board: String(boardId), item: prev.id, values: values(null, contact, stage) });
         return { id: prev.id, created: false };

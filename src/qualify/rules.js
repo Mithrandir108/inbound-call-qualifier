@@ -51,7 +51,7 @@ export function decide({ call, tenant, transcript, flags, model }) {
   // 1. Guards first: the model cannot talk its way past them.
   if (flags.includes('injection')) return out('review_queue', 'none', 'review', 'guard: instruction attempt in caller speech');
   // 2. No usable model output: safe fallback, a person decides.
-  if (!q) return out('review_queue', 'none', 'review', `fallback: model ${model.status}`);
+  if (!q) return out('review_queue', 'none', 'review', `fallback: no model output (${model.status})`);
   if (q.confidence < CONFIDENCE_FLOOR) return out('review_queue', 'none', 'review', `rule: confidence ${q.confidence.toFixed(2)} < ${CONFIDENCE_FLOOR}`);
   // 3. Money and legal never get an automated answer.
   if (flags.includes('money') || q.intent === 'billing_question') return out('review_queue', 'customer', 'billing', 'rule: money or billing goes to billing');

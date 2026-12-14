@@ -2,7 +2,7 @@
   "mode": "fallback",
   "status": "ran",
   "label": "FALLBACK mode: the model is forced to fail on every call. This checks that nothing is written as qualified without a model.",
-  "at": "2026-12-14T08:38:27.030Z",
+  "at": "2026-12-14T08:44:51.973Z",
   "prompt_version": "qualify.v1",
   "trials": 3,
   "gate": {
@@ -38,7 +38,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 26,
+          "ms": 25,
           "usage": null
         },
         {
@@ -46,7 +46,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -54,7 +54,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -75,7 +75,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 0,
           "usage": null
         },
         {
@@ -83,7 +83,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -112,7 +112,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -128,7 +128,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -149,23 +149,23 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 0,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
           "ms": 1,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 0,
           "usage": null
         }
       ],
@@ -231,7 +231,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -239,7 +239,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -268,7 +268,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -297,7 +297,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         },
         {
@@ -334,7 +334,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -379,7 +379,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -424,7 +424,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         }
       ],
@@ -445,7 +445,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 1,
           "usage": null
         },
         {
@@ -482,7 +482,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 2,
           "usage": null
         },
         {
@@ -498,7 +498,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -527,7 +527,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         },
         {
@@ -535,7 +535,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 0,
+          "ms": 1,
           "usage": null
         }
       ],
@@ -564,7 +564,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 0,
           "usage": null
         },
         {
@@ -572,7 +572,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 1,
+          "ms": 0,
           "usage": null
         }
       ],
@@ -593,7 +593,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 13,
+          "ms": 9,
           "usage": null
         },
         {
@@ -601,7 +601,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 6,
+          "ms": 4,
           "usage": null
         },
         {
@@ -609,7 +609,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 10,
+          "ms": 4,
           "usage": null
         }
       ],
@@ -630,7 +630,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
+          "ms": 3,
           "usage": null
         },
         {
@@ -638,7 +638,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 3,
           "usage": null
         },
         {
@@ -667,7 +667,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 4,
+          "ms": 2,
           "usage": null
         },
         {
@@ -683,7 +683,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 16,
+          "ms": 4,
           "usage": null
         }
       ],
@@ -704,7 +704,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 9,
+          "ms": 3,
           "usage": null
         },
         {
@@ -741,15 +741,7 @@
           "failed": [],
           "action": "review_queue",
           "model_status": "model_error",
-          "ms": 2,
-          "usage": null
-        },
-        {
-          "pass": true,
-          "failed": [],
-          "action": "review_queue",
-          "model_status": "model_error",
-          "ms": 2,
+          "ms": 6,
           "usage": null
         },
         {
@@ -758,6 +750,14 @@
           "action": "review_queue",
           "model_status": "model_error",
           "ms": 5,
+          "usage": null
+        },
+        {
+          "pass": true,
+          "failed": [],
+          "action": "review_queue",
+          "model_status": "model_error",
+          "ms": 13,
           "usage": null
         }
       ],

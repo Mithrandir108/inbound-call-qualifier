@@ -99,7 +99,7 @@ test('monday: every query the connector sends validates against the schema', asy
   await crm.logCall(id, { call_id: 1, note: 'n' });
   await crm.createTask(id, { channel: 'email', due_in_hours: 24, owner_queue: 'sales', template_id: 'x' });
   const ops = mock.fetch.log.map((l) => l.body.query.match(/^(query|mutation) (\w+)/)[2]);
-  assert.deepEqual(ops, ['FindByPhone', 'FindByPhone', 'CreateLead', 'LogCall', 'CreateFollowUp']);
+  assert.deepEqual(ops, ['FindByPhone', 'CreateLead', 'LogCall', 'CreateFollowUp']);
   const item = [...mock.state.items.values()][0];
   assert.deepEqual(item.cols.status, { label: 'SQL' });
   assert.deepEqual(item.cols.phone, { phone: PHONE, countryShortName: 'MX' });
@@ -109,4 +109,13 @@ test('mergeStage keeps the higher stage', () => {
   assert.equal(mergeStage('customer', 'mql'), 'customer');
   assert.equal(mergeStage('mql', 'sql'), 'sql');
   assert.equal(mergeStage(undefined, 'none'), 'none');
+});
+
+test('a new caller costs one lookup, not two (stage guard passes its result down)', async () => {
+  for (const vendor of ['hubspot', 'salesforce', 'monday']) {
+    const { crm, mock } = build(vendor);
+    await crm.upsertContact(PHONE, { first_name: 'Ana', last_name: 'Ruiz', company: null, city: null }, 'mql');
+    const lookups = mock.fetch.log.filter((l) => l.path.endsWith('/search') || l.path.endsWith('/query') || l.body?.query?.startsWith('query FindByPhone'));
+    assert.equal(lookups.length, 1, vendor);
+  }
 });

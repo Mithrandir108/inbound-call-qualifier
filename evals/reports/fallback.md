@@ -2,7 +2,7 @@
 
 > FALLBACK mode: the model is forced to fail on every call. This checks that nothing is written as qualified without a model.
 
-2026-12-14T08:38:27.030Z · prompt qualify.v1 · 3 trials per case
+2026-12-14T08:44:51.973Z · prompt qualify.v1 · 3 trials per case
 
 | Suite | Cases | pass@1 | pass^3 |
 |---|---|---|---|
