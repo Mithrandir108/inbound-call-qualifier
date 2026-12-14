@@ -11,7 +11,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 |---|---|---|
 | 1 · Contracts & fictional data | JSON Schema at every boundary, 20 labelled calls | tested |
 | 2 · Webhooks & Custom Actions API | Webhook token check, idempotency, retry queue, REST endpoints for the voice agent (OpenAPI) | tested |
-| 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface | pending |
+| 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface, one contract suite run 4 times | tested |
 | 4 · Code-controlled Claude step | Versioned prompt, strict output, business rules in code | pending |
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector | pending |
 | 6 · MCP server | Same tools over the Model Context Protocol | pending |
@@ -32,9 +32,23 @@ npm start          # local server on :8787 with an in-memory CRM
 contracts/   JSON Schemas: webhook envelope, call, transcript, qualification, CRM command, tenant
 fixtures/    fictional tenants and 20 labelled calls (reference answers for the evals)
 openapi/     Custom Actions spec (OpenAPI 3.1)
-src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/
+mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
+src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/ (one interface, 3 vendors)
 tests/       node:test suites
 ```
+
+## CRM connector
+
+| | HubSpot | Salesforce | monday.com |
+|---|---|---|---|
+| API | CRM v3 REST | REST, SOQL | API v2 GraphQL |
+| Caller record | Contact | Lead | Item on a Leads board |
+| Stage | `lifecyclestage` | custom field (config) | status column |
+| Call log | Call object, association 194 | Task, `CallType=Inbound` | Update on the item |
+| Follow-up | Task, association 204 | Task | Subitem |
+| Auth | Private app token | OAuth access token | API token + `API-Version` |
+
+Rules shared by all three: the stage never moves backwards; 429 and 5xx retry, 4xx stop; values travel as parameters or GraphQL variables.
 
 ## Data & credits
 
