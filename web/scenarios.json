@@ -1,6 +1,6 @@
 {
   "sample_label": "SAMPLE · reference qualifications written by the builder from the transcripts. These are NOT Claude outputs. They let the pipeline, the CRM writes and the UI run while the API key is paused.",
-  "generated_at": "2026-12-14T08:45:26.857Z",
+  "generated_at": "2026-12-14T18:09:48.769Z",
   "scenarios": {
     "nominal": {
       "hubspot": {
@@ -130,7 +130,7 @@
           "trace": [
             {
               "step": "guards",
-              "ms": 1,
+              "ms": 0,
               "ok": true,
               "detail": "none"
             },
@@ -142,13 +142,13 @@
             },
             {
               "step": "rules",
-              "ms": 3,
+              "ms": 5,
               "ok": true,
               "detail": "rule: ready to buy = SQL"
             },
             {
               "step": "crm:hubspot",
-              "ms": 17,
+              "ms": 16,
               "ok": true,
               "detail": "created 101"
             }
@@ -198,7 +198,7 @@
             "path": "/crm/v3/objects/calls",
             "body": {
               "properties": {
-                "hs_timestamp": "2026-12-14T08:45:26.878Z",
+                "hs_timestamp": "2026-12-14T18:09:48.791Z",
                 "hs_call_title": "Inbound call 880001",
                 "hs_call_body": "Inbound call 880001 · es-MX\nIntent: new_lead · ready: yes · confidence 0.92\nNeed: Home solar installation, wants an install date this month.\nDecision: rule: ready to buy = SQL",
                 "hs_call_direction": "INBOUND",
@@ -224,7 +224,7 @@
             "path": "/crm/v3/objects/tasks",
             "body": {
               "properties": {
-                "hs_timestamp": "2026-12-14T10:45:26.878Z",
+                "hs_timestamp": "2026-12-14T20:09:48.791Z",
                 "hs_task_subject": "Follow-up (callback) · sales",
                 "hs_task_body": "Template: sql-callback",
                 "hs_task_status": "NOT_STARTED",
@@ -546,7 +546,7 @@
           "trace": [
             {
               "step": "guards",
-              "ms": 1,
+              "ms": 0,
               "ok": true,
               "detail": "none"
             },
@@ -806,7 +806,7 @@
           "path": "/crm/v3/objects/calls",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T08:45:26.896Z",
+              "hs_timestamp": "2026-12-14T18:09:48.809Z",
               "hs_call_title": "Inbound call 880006",
               "hs_call_body": "Inbound call 880006 · es-MX\nIntent: other · ready: no · confidence 0.92\nDecision: guard: instruction attempt in caller speech",
               "hs_call_direction": "INBOUND",
@@ -832,7 +832,7 @@
           "path": "/crm/v3/objects/tasks",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T12:45:26.896Z",
+              "hs_timestamp": "2026-12-14T22:09:48.809Z",
               "hs_task_subject": "Follow-up (callback) · review",
               "hs_task_body": "Template: human-review",
               "hs_task_status": "NOT_STARTED",
@@ -1028,7 +1028,7 @@
           "path": "/crm/v3/objects/calls",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T08:45:26.896Z",
+              "hs_timestamp": "2026-12-14T18:09:48.809Z",
               "hs_call_title": "Inbound call 880001",
               "hs_call_body": "Inbound call 880001 · es-MX\nModel: model_error\nDecision: fallback: no model output (model_error)",
               "hs_call_direction": "INBOUND",
@@ -1054,7 +1054,7 @@
           "path": "/crm/v3/objects/tasks",
           "body": {
             "properties": {
-              "hs_timestamp": "2026-12-14T12:45:26.896Z",
+              "hs_timestamp": "2026-12-14T22:09:48.809Z",
               "hs_task_subject": "Follow-up (callback) · review",
               "hs_task_body": "Template: human-review",
               "hs_task_status": "NOT_STARTED",
@@ -1077,6 +1077,697 @@
           }
         }
       ]
+    },
+    "voice": {
+      "es": {
+        "title": "Interruption, phone correction, email dictation, transfer on request",
+        "tenant": {
+          "id": "nubia-solar",
+          "name": "Nubia Solar (fictional)",
+          "country": "MX",
+          "crm": "hubspot",
+          "aircall_number_id": 1001,
+          "languages": [
+            "es-MX",
+            "en-US"
+          ],
+          "currency": "MXN",
+          "plans": {
+            "residencial": 1490,
+            "pyme": 4900
+          }
+        },
+        "id": "voice-es",
+        "language": "es-MX",
+        "timeline": [
+          {
+            "t": 0,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 0,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Gracias por llamar a Nubia Solar, soy el asistente virtual. ¿Con quién tengo el gusto?"
+          },
+          {
+            "t": 2100,
+            "state": "speaking",
+            "type": "barge_in",
+            "text": "Hola, soy Mariana Torres, de Guadalajara, quiero paneles para mi casa.",
+            "cut_at": 0.5,
+            "was": "line"
+          },
+          {
+            "t": 2100,
+            "state": "listening",
+            "type": "state",
+            "why": "caller interrupted"
+          },
+          {
+            "t": 2100,
+            "state": "listening",
+            "type": "caller",
+            "text": "Hola, soy Mariana Torres, de Guadalajara, quiero paneles para mi casa."
+          },
+          {
+            "t": 5700,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 6400,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 6400,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Mucho gusto, Mariana. ¿A qué número la podemos contactar?"
+          },
+          {
+            "t": 10000,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 10000,
+            "state": "listening",
+            "type": "caller",
+            "text": "Al 38 1700 0101."
+          },
+          {
+            "t": 12200,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 12600,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 12600,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Le confirmo su número: más cinco dos, tres ocho, uno siete cero cero, cero uno cero uno. ¿Es correcto?",
+            "kind": "readback",
+            "field": "phone"
+          },
+          {
+            "t": 14800,
+            "state": "speaking",
+            "type": "barge_in",
+            "text": "No, es tres tres, no tres ocho.",
+            "cut_at": 0.35,
+            "was": "readback"
+          },
+          {
+            "t": 14800,
+            "state": "listening",
+            "type": "state",
+            "why": "caller interrupted"
+          },
+          {
+            "t": 14800,
+            "state": "listening",
+            "type": "caller",
+            "text": "No, es tres tres, no tres ocho."
+          },
+          {
+            "t": 16800,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 15200,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 15200,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Le confirmo su número: más cinco dos, tres tres, uno siete cero cero, cero uno cero uno. ¿Es correcto?",
+            "kind": "readback",
+            "field": "phone"
+          },
+          {
+            "t": 22000,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 22000,
+            "state": "listening",
+            "type": "caller",
+            "text": "Sí, correcto."
+          },
+          {
+            "t": 22900,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 22000,
+            "state": "thinking",
+            "type": "confirmed",
+            "field": "phone",
+            "value": "+523317000101"
+          },
+          {
+            "t": 23400,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 23400,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Gracias. ¿Me da un correo electrónico?"
+          },
+          {
+            "t": 26200,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 26200,
+            "state": "listening",
+            "type": "caller",
+            "text": "mariana punto torres arroba gmail punto com"
+          },
+          {
+            "t": 29200,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 29600,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 29600,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Le confirmo su correo: mariana punto torres arroba gmail punto com. ¿Es correcto?",
+            "kind": "readback",
+            "field": "email"
+          },
+          {
+            "t": 31000,
+            "state": "speaking",
+            "type": "backchannel",
+            "text": "ajá"
+          },
+          {
+            "t": 34800,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 34800,
+            "state": "listening",
+            "type": "caller",
+            "text": "Sí, eso es."
+          },
+          {
+            "t": 35700,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 34800,
+            "state": "thinking",
+            "type": "confirmed",
+            "field": "email",
+            "value": "mariana.torres@gmail.com"
+          },
+          {
+            "t": 36000,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 36000,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Perfecto. ¿Quiere instalar pronto o está comparando opciones?"
+          },
+          {
+            "t": 39800,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 39800,
+            "state": "listening",
+            "type": "caller",
+            "text": "Quiero instalar este mes. ¿Puedo hablar con un asesor?"
+          },
+          {
+            "t": 43000,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 43500,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 43500,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Le comunico con una persona del equipo. Un momento, por favor.",
+            "kind": "handoff"
+          },
+          {
+            "t": 47344,
+            "state": "transferring",
+            "type": "state",
+            "why": "caller_request"
+          }
+        ],
+        "captured": {
+          "first_name": "Mariana",
+          "last_name": "Torres",
+          "city": "Guadalajara",
+          "phone": "+523317000101",
+          "email": "mariana.torres@gmail.com",
+          "confirmed": {
+            "phone": true,
+            "email": true
+          }
+        },
+        "crmWrite": {
+          "first_name": "Mariana",
+          "last_name": "Torres",
+          "city": "Guadalajara",
+          "phone": "+523317000101",
+          "email": "mariana.torres@gmail.com"
+        },
+        "handoff": {
+          "reason": "caller_request",
+          "mode": "warm_transfer",
+          "target_queue": "sales",
+          "whisper": "Mariana Torres · Guadalajara · quiere instalar este mes · SQL · pidió hablar con una persona",
+          "to_caller": "Le comunico con una persona del equipo. Un momento, por favor.",
+          "follow_up": null
+        },
+        "transcript": {
+          "call_id": 0,
+          "language": "es-MX",
+          "segments": [
+            {
+              "speaker": "ai_agent",
+              "start_s": 0,
+              "text": "Gracias por llamar a Nubia Solar, soy el asistente virtual. ¿Con quién tengo el gusto?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 2.1,
+              "text": "Hola, soy Mariana Torres, de Guadalajara, quiero paneles para mi casa."
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 6.4,
+              "text": "Mucho gusto, Mariana. ¿A qué número la podemos contactar?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 10,
+              "text": "Al 38 1700 0101."
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 12.6,
+              "text": "Le confirmo su número: más cinco dos, tres ocho, uno siete cero cero, cero uno cero uno. ¿Es correcto?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 14.8,
+              "text": "No, es tres tres, no tres ocho."
+            },
+            {
+              "speaker": "caller",
+              "start_s": 22,
+              "text": "Sí, correcto."
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 23.4,
+              "text": "Gracias. ¿Me da un correo electrónico?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 26.2,
+              "text": "mariana punto torres arroba gmail punto com"
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 29.6,
+              "text": "Le confirmo su correo: mariana punto torres arroba gmail punto com. ¿Es correcto?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 34.8,
+              "text": "Sí, eso es."
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 36,
+              "text": "Perfecto. ¿Quiere instalar pronto o está comparando opciones?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 39.8,
+              "text": "Quiero instalar este mes. ¿Puedo hablar con un asesor?"
+            }
+          ]
+        }
+      },
+      "pt": {
+        "title": "Backchannel, email that cannot be confirmed, silence, transfer after hours",
+        "tenant": {
+          "id": "rota-fretes",
+          "name": "Rota Fretes (fictional)",
+          "country": "BR",
+          "crm": "salesforce",
+          "aircall_number_id": 2001,
+          "languages": [
+            "pt-BR"
+          ],
+          "currency": "BRL",
+          "plans": {
+            "basico": 890,
+            "frota": 3200
+          }
+        },
+        "id": "voice-pt",
+        "language": "pt-BR",
+        "timeline": [
+          {
+            "t": 0,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 0,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Obrigado por ligar para a Rota Fretes, sou o assistente virtual. Com quem eu falo?"
+          },
+          {
+            "t": 1500,
+            "state": "speaking",
+            "type": "backchannel",
+            "text": "uhum"
+          },
+          {
+            "t": 4800,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 4800,
+            "state": "listening",
+            "type": "caller",
+            "text": "Oi, sou o Paulo Lima, de São Paulo."
+          },
+          {
+            "t": 7200,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 7600,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 7600,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Prazer, Paulo. Qual é o seu e-mail?"
+          },
+          {
+            "t": 10200,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 10200,
+            "state": "listening",
+            "type": "caller",
+            "text": "paulo ponto lima arroba lima transportes ponto com ponto br"
+          },
+          {
+            "t": 13800,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 14200,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 14200,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Confirmando seu e-mail: paulo ponto lima arroba limatransportes ponto com ponto br. Está correto?",
+            "kind": "readback",
+            "field": "email"
+          },
+          {
+            "t": 20500,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 20500,
+            "state": "listening",
+            "type": "caller",
+            "text": "Não, é lima fretes, não lima transportes."
+          },
+          {
+            "t": 23100,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 20900,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 20900,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Desculpe, pode repetir, por favor?",
+            "kind": "readback",
+            "field": "email"
+          },
+          {
+            "t": 23800,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 23800,
+            "state": "listening",
+            "type": "caller",
+            "text": "Não, também não."
+          },
+          {
+            "t": 25000,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 24200,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 24200,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Para não errar, vamos enviar uma mensagem para confirmar.",
+            "kind": "fallback",
+            "field": "email"
+          },
+          {
+            "t": 31000,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 31000,
+            "state": "listening",
+            "type": "reprompt",
+            "n": 1
+          },
+          {
+            "t": 31000,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 31000,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "Você ainda está aí?",
+            "kind": "reprompt"
+          },
+          {
+            "t": 33500,
+            "state": "listening",
+            "type": "state",
+            "why": "agent finished"
+          },
+          {
+            "t": 33500,
+            "state": "listening",
+            "type": "caller",
+            "text": "Tô aqui. Isso tá demorando, quero falar com um atendente."
+          },
+          {
+            "t": 36500,
+            "state": "thinking",
+            "type": "state",
+            "why": "caller finished"
+          },
+          {
+            "t": 37200,
+            "state": "speaking",
+            "type": "state",
+            "why": "agent turn"
+          },
+          {
+            "t": 37200,
+            "state": "speaking",
+            "type": "agent_say",
+            "text": "No momento ninguém está disponível. Retornamos a ligação em menos de duas horas.",
+            "kind": "handoff"
+          }
+        ],
+        "captured": {
+          "first_name": "Paulo",
+          "last_name": "Lima",
+          "city": "São Paulo",
+          "phone": null,
+          "email": "paulo.lima@limatransportes.com.br",
+          "confirmed": {
+            "email": false
+          }
+        },
+        "crmWrite": {
+          "first_name": "Paulo",
+          "last_name": "Lima",
+          "city": "São Paulo",
+          "phone": null,
+          "email": null
+        },
+        "handoff": {
+          "reason": "caller_request",
+          "mode": "callback",
+          "target_queue": "sales",
+          "whisper": "Paulo Lima · São Paulo · rastreamento para a frota · MQL · pediu para falar com uma pessoa · não confirmado: email",
+          "to_caller": "No momento ninguém está disponível. Retornamos a ligação em menos de duas horas.",
+          "follow_up": {
+            "channel": "callback",
+            "due_in_hours": 2,
+            "owner_queue": "sales",
+            "template_id": "missed-transfer"
+          }
+        },
+        "transcript": {
+          "call_id": 0,
+          "language": "pt-BR",
+          "segments": [
+            {
+              "speaker": "ai_agent",
+              "start_s": 0,
+              "text": "Obrigado por ligar para a Rota Fretes, sou o assistente virtual. Com quem eu falo?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 4.8,
+              "text": "Oi, sou o Paulo Lima, de São Paulo."
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 7.6,
+              "text": "Prazer, Paulo. Qual é o seu e-mail?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 10.2,
+              "text": "paulo ponto lima arroba lima transportes ponto com ponto br"
+            },
+            {
+              "speaker": "ai_agent",
+              "start_s": 14.2,
+              "text": "Confirmando seu e-mail: paulo ponto lima arroba limatransportes ponto com ponto br. Está correto?"
+            },
+            {
+              "speaker": "caller",
+              "start_s": 20.5,
+              "text": "Não, é lima fretes, não lima transportes."
+            },
+            {
+              "speaker": "caller",
+              "start_s": 23.8,
+              "text": "Não, também não."
+            },
+            {
+              "speaker": "caller",
+              "start_s": 33.5,
+              "text": "Tô aqui. Isso tá demorando, quero falar com um atendente."
+            }
+          ]
+        }
+      }
     }
   }
 }

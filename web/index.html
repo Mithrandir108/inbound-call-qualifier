@@ -55,6 +55,9 @@ button { font-family: var(--font); font-size: 17px; cursor: pointer; }
 .bub.caller { background: var(--paper); align-self: flex-start; border-bottom-left-radius: 4px; }
 .bub.ai_agent { background: var(--lav-50); align-self: flex-end; border-bottom-right-radius: 4px; }
 .bub.human_agent { background: var(--green-50); align-self: flex-end; }
+.bub.cut { border: 2px dashed var(--peach-400); }
+.bub .note { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 500; }
+.bub.ignored { opacity: .75; font-style: normal; }
 .bub mark { background: var(--peach-50); color: #3A2620; box-shadow: inset 0 -2px 0 var(--peach-400); border-radius: 4px; padding: 0 3px; }
 .states { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .states li { font-size: 15px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--paper); color: var(--muted); }
@@ -87,6 +90,7 @@ pre { margin: 10px 0 0; background: var(--paper); border-radius: 12px; padding: 
 .below p, .below li { font-size: 16px; color: var(--lead); }
 .below ul { padding-left: 20px; margin: 8px 0 0; }
 footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
+[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 960px) { .grid, .below { grid-template-columns: 1fr; } .wrap { padding: 28px 18px 48px; } }
 @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
@@ -108,6 +112,14 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     <button class="btn" data-scn="nominal" aria-pressed="true">1 · Qualified lead</button>
     <button class="btn" data-scn="escalation" aria-pressed="false">2 · Injection attempt</button>
     <button class="btn" data-scn="outage" aria-pressed="false">3 · Claude API down</button>
+    <button class="btn" data-scn="voice" aria-pressed="false">4 · Live voice</button>
+  </div>
+  <div class="crmrow" id="langrow" hidden>
+    <span>Language:</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="es" aria-pressed="true">Español (MX)</button>
+      <button data-lang="pt" aria-pressed="false">Português (BR)</button>
+    </div>
   </div>
   <div class="crmrow" id="crmrow">
     <span>Same flow, other CRM:</span>
@@ -175,7 +187,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CRM = { hubspot: 'HubSpot', salesforce: 'Salesforce', monday: 'monday.com' };
   const LANG = { 'es-MX': 'Spanish (MX)', 'es-CO': 'Spanish (CO)', 'pt-BR': 'Portuguese (BR)', 'en-US': 'English' };
-  let data, scn = 'nominal', crm = 'hubspot', timers = [];
+  let data, scn = 'nominal', crm = 'hubspot', lang = 'es', timers = [];
 
   function current() { return scn === 'nominal' ? data.scenarios.nominal[crm] : data.scenarios[scn]; }
 
@@ -225,12 +237,45 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     return out;
   }
 
+  const sec = (ms) => `${(ms / 1000).toFixed(1)} s`;
+  function renderVoice(v) {
+    $('#callSub').textContent = `${v.tenant.name} · live call, voice layer`;
+    $('#callMeta').innerHTML = `<span>Language <b>${LANG[v.language]}</b></span><span>Events <b>${v.timeline.filter((e) => e.type !== 'state').length}</b></span><span>Handoff <b>${v.handoff ? v.handoff.mode.replace('_', ' ') : 'none'}</b></span>`;
+    const ev = v.timeline.filter((e) => ['agent_say', 'caller', 'backchannel'].includes(e.type));
+    const cutAt = new Map(v.timeline.filter((e) => e.type === 'barge_in').map((e) => [e.t, e.cut_at]));
+    const agentCut = new Set(); // an agent line is cut if a barge-in happens before the next agent line
+    let lastAgent = null;
+    for (const e of v.timeline) { if (e.type === 'agent_say') lastAgent = e; if (e.type === 'barge_in' && lastAgent) agentCut.add(lastAgent); }
+    $('#bubbles').innerHTML = ev.map((e) => {
+      if (e.type === 'backchannel') return `<div class="bub caller ignored"><small>Caller · ${sec(e.t)}</small>${esc(e.text)}<span class="note">Listening sound: the agent keeps talking</span></div>`;
+      if (e.type === 'caller') return `<div class="bub caller"><small>Caller · ${sec(e.t)}</small>${esc(e.text)}${cutAt.has(e.t) ? `<span class="note">Interrupts the agent at ${Math.round(cutAt.get(e.t) * 100)}% of its line</span>` : ''}</div>`;
+      const cut = agentCut.has(e);
+      return `<div class="bub ai_agent${cut ? ' cut' : ''}"><small>AI voice agent · ${sec(e.t)}</small>${esc(e.text)}${cut ? '<span class="note">Stopped: the caller spoke</span>' : ''}</div>`;
+    }).join('');
+    const end = v.handoff ? (v.handoff.mode === 'warm_transfer' ? ['on', 'Warm transfer'] : ['human', 'Callback booked']) : ['on', 'Call continues'];
+    $('#states').innerHTML = [['on', 'Speaking'], ['on', 'Listening'], ...(v.timeline.some((e) => e.type === 'barge_in') ? [['warn', 'Interrupted']] : []), end].map(([k, l]) => `<li class="${k}">${l}</li>`).join('');
+  }
+  function voiceSteps(v) {
+    const out = [];
+    const barge = v.timeline.filter((e) => e.type === 'barge_in'); const back = v.timeline.filter((e) => e.type === 'backchannel'); const rep = v.timeline.filter((e) => e.type === 'reprompt');
+    out.push({ title: 'Turn-taking', ms: '', body: `<ul><li>${barge.length} interruption${barge.length === 1 ? '' : 's'}: the agent stops and listens.</li><li>${back.length} listening sound${back.length === 1 ? '' : 's'} ignored (under 300 ms or a word like "ajá", "uhum").</li><li>${rep.length} silence re-prompt${rep.length === 1 ? '' : 's'} after 6 s. After 2, the agent closes and books a callback.</li></ul>` });
+    const conf = v.timeline.filter((e) => e.type === 'confirmed');
+    const fb = v.timeline.filter((e) => e.type === 'agent_say' && e.kind === 'fallback');
+    out.push({ title: 'Readback before any write', ms: '', body: `<p>${conf.map((c) => `<span class="tag green">${esc(c.field)} confirmed</span>`).join(' ')} ${fb.map((f) => `<span class="tag peach">${esc(f.field)} not confirmed</span>`).join(' ')}</p><p>Digits are grouped the local way, @ and dots are said as words. A correction is read back again. After 2 failed tries the agent offers a message and saves nothing.</p>` });
+    out.push({ title: 'What update_contact receives', ms: '', body: `<p>Only details the caller confirmed.</p><pre>${esc(JSON.stringify(v.crmWrite, null, 2))}</pre>` });
+    const h = v.handoff;
+    out.push({ title: 'Handoff to a person', ms: '', body: h ? `<div class="result ${h.mode === 'warm_transfer' ? 'ok' : 'human'}"><h3>${h.mode === 'warm_transfer' ? `Warm transfer to ${esc(h.target_queue)}` : `Nobody free: ${h.follow_up.due_in_hours} h callback for ${esc(h.target_queue)}`}</h3><p>Reason: ${esc(h.reason.replace('_', ' '))}</p></div><p>Whisper, read to the person before they pick up:</p><pre>${esc(h.whisper)}</pre>` : '<p>No transfer needed.</p>' });
+    return out;
+  }
+
   function render() {
     timers.forEach(clearTimeout); timers = [];
-    const d = current();
+    $('#langrow').hidden = scn !== 'voice';
+    $('#crmrow').hidden = scn === 'voice';
     $('#crmrow').style.visibility = scn === 'nominal' ? 'visible' : 'hidden';
-    renderCall(d);
-    const list = steps(d);
+    let list;
+    if (scn === 'voice') { const v = data.scenarios.voice[lang]; renderVoice(v); list = voiceSteps(v); }
+    else { const d = current(); renderCall(d); list = steps(d); }
     $('#steps').innerHTML = list.map((s, i) => `<li class="step ${reduce ? '' : 'hidden'}" id="st${i}"><header><span class="num" aria-hidden="true">${i + 1}</span><h3>${s.title}</h3><span class="ms">${s.ms}</span></header>${s.body}</li>`).join('');
     if (!reduce) list.forEach((_, i) => timers.push(setTimeout(() => $('#st' + i).classList.remove('hidden'), 250 + i * 380)));
   }
@@ -238,6 +283,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   function press(sel, attr, val) { document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val))); }
   document.querySelectorAll('[data-scn]').forEach((b) => b.addEventListener('click', () => { scn = b.dataset.scn; press('[data-scn]', 'scn', scn); render(); }));
   document.querySelectorAll('[data-crm]').forEach((b) => b.addEventListener('click', () => { crm = b.dataset.crm; press('[data-crm]', 'crm', crm); render(); }));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; press('[data-lang]', 'lang', lang); render(); }));
   $('#replay').addEventListener('click', render);
 
   fetch('scenarios.json').then((r) => r.json()).then((j) => { data = j; render(); })
