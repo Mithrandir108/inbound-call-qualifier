@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbound Call Qualifier · minutes, MRR & deal check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #101010; --text: #4A4642; --lead: #3F3B37; --muted: #5F5A55; --line: #BDB6B0; --paper: #FAF8F5; --white: #FFFFFF;
+  --peach-50: #FFE7DA; --peach-400: #FF977F; --green-50: #E0F2E8; --green-100: #CDEBC8; --green-900: #1F5A3A;
+  --lav-50: #ECE6FA; --lav-100: #DCD0FA; --lav-300: #B9A6F2; --lav-600: #6A55C2; --lav-900: #3B2E7A;
+  --font: "Inter Tight", Arial, sans-serif; --shadow: 0 8px 24px rgba(16,16,16,0.06);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.45; color: var(--text); background: linear-gradient(135deg, #FFF1E9, #FAF8F5, #CFEBC4); background-attachment: fixed; min-height: 100vh; }
+a { color: var(--lav-900); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px; }
+.eyebrow { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.08; color: var(--ink); margin: 0 0 14px; max-width: 980px; }
+.lead { font-size: 20px; font-weight: 300; color: var(--lead); max-width: 900px; margin: 0 0 24px; }
+.banner { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; background: rgba(255,255,255,.6); border: 2px dashed var(--lav-300); border-radius: 20px; padding: 14px 20px; margin-bottom: 28px; color: var(--lead); }
+.tag { display: inline-block; border-radius: 999px; padding: 3px 14px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tag.ink { background: var(--ink); color: #fff; } .tag.green { background: var(--green-100); color: var(--green-900); }
+.tag.lav { background: var(--lav-100); color: var(--lav-900); } .tag.peach { background: var(--peach-50); color: #3A2620; border: 1px solid var(--peach-400); }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.card { background: var(--white); border-radius: 24px; box-shadow: var(--shadow); padding: 26px 28px; }
+.card h2 { font-size: 28px; font-weight: 300; color: var(--ink); margin: 0 0 6px; }
+.sub { color: var(--muted); font-size: 16px; margin: 0 0 18px; }
+label { display: block; font-size: 16px; font-weight: 500; color: var(--ink); margin: 16px 0 6px; }
+.hint { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+input, select { width: 100%; font-family: var(--font); font-size: 17px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); min-height: 44px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--lav-600); outline-offset: 2px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font-family: var(--font); font-size: 16px; cursor: pointer; border-radius: 999px; padding: 9px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 500; min-height: 44px; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.big div { background: var(--paper); border-radius: 18px; padding: 14px 16px; }
+.big b { display: block; font-size: 34px; font-weight: 300; color: var(--ink); font-variant-numeric: tabular-nums; }
+.big div.hot { background: var(--ink); } .big div.hot b { color: #fff; } .big div.hot span { color: #FFB8A6; }
+.big span { font-size: 15px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th { text-align: left; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 12px; }
+th:first-child { border-radius: 10px 0 0 0; } th:last-child { border-radius: 0 10px 0 0; }
+td { padding: 10px 12px; border-bottom: 2px solid var(--lav-50); color: var(--lead); font-variant-numeric: tabular-nums; }
+tr.best td { background: var(--green-50); color: var(--ink); font-weight: 500; }
+.empty { background: var(--lav-50); border-radius: 18px; padding: 18px; color: var(--lav-900); }
+.note { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.deal h3 { font-size: 24px; font-weight: 400; color: var(--ink); margin: 0 0 4px; }
+.facts { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.facts li { display: grid; grid-template-columns: 140px auto; gap: 10px; align-items: start; font-size: 16px; color: var(--lead); }
+.facts q { display: block; color: var(--muted); font-size: 14px; }
+.risks { margin: 8px 0 0; padding-left: 20px; font-size: 16px; color: var(--lead); }
+footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
+@media (max-width: 900px) { .grid, .deals { grid-template-columns: 1fr; } .big { grid-template-columns: 1fr; } .wrap { padding: 28px 18px 48px; } .facts li { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Inbound Call Qualifier · commercial view</p>
+  <h1>Minutes, MRR & deal maturity, from the discovery notes.</h1>
+  <p class="lead">The same pricing code as the repository's tests. Every input is yours: the page shows no MRR until the AI minutes per call are known.</p>
+  <div class="banner" role="note">
+    <span class="tag ink">Public list prices</span>
+    <span id="bookNote"></span>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="inTitle">
+      <h2 id="inTitle">Inputs</h2>
+      <p class="sub">Start from a discovery note, or type your own.</p>
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="0">Clínicas Alba</button>
+        <button type="button" data-preset="1">Logística Veloz</button>
+      </div>
+      <form id="f" novalidate>
+        <label for="calls">Inbound calls per month<span class="hint" id="callsSrc">From the notes, or your count</span></label>
+        <input id="calls" type="number" min="0" step="1" inputmode="numeric">
+        <label for="share">Share answered by the agent (%)<span class="hint">100 = the agent answers every call first</span></label>
+        <input id="share" type="number" min="0" max="100" step="1" value="100" inputmode="numeric">
+        <label for="mins">AI minutes per call<span class="hint">Measure it in a pilot or a call log. No default on purpose</span></label>
+        <input id="mins" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. measured in the pilot">
+        <label for="short">Calls under 15 s (%)<span class="hint">Not billable</span></label>
+        <input id="short" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal">
+        <label for="cur">Currency</label>
+        <select id="cur"><option>USD</option><option>EUR</option><option>GBP</option></select>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="outTitle" aria-live="polite">
+      <h2 id="outTitle">Monthly cost of AI minutes</h2>
+      <p class="sub">Cheapest plan after the free minutes. This is the MRR the deal brings.</p>
+      <div id="out"></div>
+    </section>
+  </div>
+
+  <div class="deals" id="deals" aria-label="Deal maturity"></div>
+
+  <footer>Fictional companies. Prices read from Aircall's public support article and product page on <span id="bookDate"></span>; the article calls them illustrative and contract rates differ. Independent project, not affiliated with Aircall.</footer>
+</main>
+
+<script type="module">
+import { estimate } from './pricing.js';
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const [book, deals] = await Promise.all([fetch('price-book.json').then((r) => r.json()), fetch('deals.json').then((r) => r.json())]);
+  $('#bookNote').textContent = `${book.currencies.USD.payg_per_min} USD per minute pay as you go, bundles from ${book.currencies.USD.bundles[0].minutes.toLocaleString('en-US')} minutes, ${book.billing.free_minutes_per_month} free minutes a month, calls under ${book.billing.min_billable_seconds} s not billed. Read on ${book.read_on}. Illustrative: contract rates differ.`;
+  $('#bookDate').textContent = book.read_on;
+  const fmt = (x, cur) => new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(x);
+  const num = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+
+  function draw() {
+    const cur = $('#cur').value; const calls = num('#calls'); const mins = num('#mins');
+    if (calls == null || mins == null) {
+      $('#out').innerHTML = `<div class="empty">${calls == null ? 'Enter the calls per month.' : 'Enter the AI minutes per call to see the cost. A pilot or a call log gives it.'}</div>`;
+      return;
+    }
+    let e;
+    try { e = estimate({ calls_per_month: calls, ai_share: (num('#share') ?? 0) / 100, ai_minutes_per_call: mins, short_call_share: (num('#short') ?? 0) / 100, currency: cur }, book); }
+    catch (err) { $('#out').innerHTML = `<div class="empty" role="alert">${esc(err.message)}</div>`; return; }
+    $('#out').innerHTML = `<div class="big"><div><b>${e.billable_minutes.toLocaleString('en-US')}</b><span>billable minutes</span></div><div class="hot"><b>${fmt(e.mrr, cur)}</b><span>MRR · ${esc(e.best.plan)}</span></div><div><b>${fmt(e.arr, cur)}</b><span>ARR</span></div></div>
+      <table><thead><tr><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">Detail</th></tr></thead><tbody>
+      ${e.options.map((o) => `<tr class="${o === e.best ? 'best' : ''}"><td>${esc(o.plan)}${o === e.best ? ' · cheapest' : ''}</td><td>${fmt(o.monthly, cur)}</td><td>${esc(o.detail)}</td></tr>`).join('')}</tbody></table>
+      ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}${cur !== 'USD' ? '<p class="note">The public list shows bundles in USD only: other currencies get pay as you go.</p>' : ''}`;
+  }
+  ['#calls', '#share', '#mins', '#short', '#cur'].forEach((id) => $(id).addEventListener('input', draw));
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const d = deals.deals[Number(b.dataset.preset)];
+    $('#calls').value = d.calls.value ?? '';
+    $('#callsSrc').textContent = d.calls.evidence ? `From the notes: "${d.calls.evidence}"` : 'Not in the notes';
+    $('#mins').value = ''; $('#mins').focus(); draw();
+  }));
+
+  const STATUS = { confirmed: 'green', partial: 'lav', missing: 'peach' };
+  $('#deals').innerHTML = deals.deals.map((d) => `<section class="card deal"><p class="eyebrow">Deal check · as of ${esc(deals.as_of)}</p>
+    <h3>${esc(d.tenant)}</h3><p><span class="tag ${d.stage === 'Commit' ? 'green' : d.stage === 'Qualify' ? 'lav' : 'peach'}">Stage: ${esc(d.stage)}</span> <span class="tag lav">${d.score}/${d.max}</span>${d.weeks_to_target != null ? ` <span class="tag lav">Target in ${d.weeks_to_target} weeks</span>` : ''}</p>
+    <ul class="facts">${d.facts.map((f) => `<li><span><span class="tag ${STATUS[f.status]}">${esc(f.status)}</span></span><span><b>${esc(f.label)}</b>${f.detail ? `: ${esc(f.detail)}` : ''}${f.evidence ? `<q>${esc(f.evidence)}</q>` : ''}</span></li>`).join('')}</ul>
+    ${d.risks.length ? `<p><b>Risks</b></p><ul class="risks">${d.risks.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    ${d.next_actions.length ? `<p><b>Next actions</b></p><ul class="risks">${d.next_actions.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</section>`).join('');
+  draw();
+}
+</script>
+</body>
+</html>

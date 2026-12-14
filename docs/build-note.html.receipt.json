@@ -1,0 +1,22 @@
+{
+  "file": "build-note.html",
+  "sha256": "4120afa371c7b5e4b30714d6b42ed14f4311f79456ba1cc689ee17ddfe74aaf5",
+  "bytes": 204830,
+  "at": "2026-12-14T19:14:32+00:00",
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass"
+  },
+  "diagrams": 3,
+  "sections": [
+    "tour",
+    "map",
+    "build",
+    "checks",
+    "run",
+    "deploy",
+    "value",
+    "facts"
+  ]
+}

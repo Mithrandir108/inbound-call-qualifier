@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbound Call Qualifier · Showcase</title>
+<meta name="description" content="An inbound call becomes a CRM record: webhook, one code-controlled Claude step, HubSpot, Salesforce or monday.com. Showcase build on fictional data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #101010; --text: #4A4642; --lead: #3F3B37; --muted: #5F5A55; --line: #BDB6B0;
+  --paper: #FAF8F5; --white: #FFFFFF;
+  --peach-50: #FFE7DA; --peach-400: #FF977F; --peach-700: #C2512F;
+  --green-50: #E0F2E8; --green-100: #CDEBC8; --green-700: #2F6B4F; --green-900: #1F5A3A;
+  --lav-50: #ECE6FA; --lav-100: #DCD0FA; --lav-300: #B9A6F2; --lav-600: #6A55C2; --lav-900: #3B2E7A;
+  --salmon: #FFB8A6;
+  --bg: linear-gradient(135deg, #FFE7DA, #FFF5EF, #ECE6FA);
+  --font: "Inter Tight", Arial, sans-serif;
+  --shadow: 0 8px 24px rgba(16,16,16,0.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.45; color: var(--text); background: var(--bg); background-attachment: fixed; min-height: 100vh; }
+a { color: var(--lav-900); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 40px 32px 64px; }
+.eyebrow { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 300; line-height: 1.08; letter-spacing: -.01em; color: var(--ink); margin: 0 0 16px; max-width: 980px; }
+.lead { font-size: 21px; font-weight: 300; color: var(--lead); max-width: 980px; margin: 0 0 24px; }
+.banner { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; background: rgba(255,255,255,.6); border: 2px dashed var(--lav-300); border-radius: 20px; padding: 14px 20px; margin-bottom: 28px; color: var(--lead); }
+.tag { display: inline-block; border-radius: 999px; padding: 3px 14px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tag.ink { background: var(--ink); color: #fff; }
+.tag.green { background: var(--green-100); color: var(--green-900); }
+.tag.lav { background: var(--lav-100); color: var(--lav-900); }
+.tag.peach { background: var(--peach-50); color: #3A2620; border: 1px solid var(--peach-400); }
+.start { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.start strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
+button { font-family: var(--font); font-size: 17px; cursor: pointer; }
+.btn { border-radius: 999px; padding: 11px 20px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 500; min-height: 44px; }
+.btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.btn:focus-visible, .seg button:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--lav-600); outline-offset: 3px; }
+.seg { display: inline-flex; background: rgba(255,255,255,.7); border-radius: 999px; padding: 4px; gap: 4px; }
+.seg button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; min-height: 40px; color: var(--lead); font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: var(--shadow); }
+.crmrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 28px; min-height: 48px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.card { background: var(--white); border-radius: 24px; box-shadow: var(--shadow); padding: 26px 28px; }
+.card h2 { font-size: 28px; font-weight: 300; color: var(--ink); margin: 0 0 4px; }
+.card .sub { color: var(--muted); font-size: 16px; margin: 0 0 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; color: var(--muted); padding-bottom: 14px; border-bottom: 2px solid var(--lav-50); margin-bottom: 16px; }
+.meta b { color: var(--ink); font-weight: 500; }
+.bubbles { display: flex; flex-direction: column; gap: 10px; }
+.bub { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 17px; line-height: 1.4; }
+.bub small { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; color: var(--muted); }
+.bub.caller { background: var(--paper); align-self: flex-start; border-bottom-left-radius: 4px; }
+.bub.ai_agent { background: var(--lav-50); align-self: flex-end; border-bottom-right-radius: 4px; }
+.bub.human_agent { background: var(--green-50); align-self: flex-end; }
+.bub.cut { border: 2px dashed var(--peach-400); }
+.bub .note { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 500; }
+.bub.ignored { opacity: .75; font-style: normal; }
+.bub mark { background: var(--peach-50); color: #3A2620; box-shadow: inset 0 -2px 0 var(--peach-400); border-radius: 4px; padding: 0 3px; }
+.states { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.states li { font-size: 15px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--paper); color: var(--muted); }
+.states li.on { background: var(--green-100); color: var(--green-900); }
+.states li.warn { background: var(--peach-50); color: #3A2620; border: 1px solid var(--peach-400); }
+.states li.human { background: var(--lav-100); color: var(--lav-900); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.step { border: 1.5px solid var(--lav-50); border-radius: 18px; padding: 14px 18px; transition: opacity .3s ease, transform .3s ease; }
+.step.hidden { opacity: .25; transform: translateY(4px); }
+.step header { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.num { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 15px; font-weight: 500; flex: none; }
+.step h3 { margin: 0; font-size: 19px; font-weight: 500; color: var(--ink); flex: 1; }
+.ms { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.step p { margin: 8px 0 0; font-size: 16px; color: var(--lead); }
+.step ul { margin: 8px 0 0; padding-left: 20px; font-size: 16px; color: var(--lead); }
+pre { margin: 10px 0 0; background: var(--paper); border-radius: 12px; padding: 12px 14px; font-family: var(--font); font-size: 15px; line-height: 1.45; color: var(--lead); white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; font-variant-numeric: tabular-nums; }
+.req { margin-top: 10px; }
+.req summary { cursor: pointer; min-height: 28px; }
+.req summary:focus-visible { outline: 3px solid var(--lav-600); outline-offset: 2px; border-radius: 6px; }
+.req code { font-family: var(--font); font-weight: 600; color: var(--ink); font-size: 15px; word-break: break-all; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--lav-900); text-decoration: underline; font-size: 15px; margin-top: 8px; min-height: 24px; }
+.result { border-radius: 18px; padding: 16px 18px; margin-top: 4px; }
+.result.ok { background: var(--green-50); }
+.result.human { background: var(--lav-50); }
+.result h3 { margin: 0 0 4px; font-size: 21px; font-weight: 500; color: var(--ink); }
+.result p { margin: 0; color: var(--lead); font-size: 16px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.below { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.below .card h2 { font-size: 22px; }
+.below p, .below li { font-size: 16px; color: var(--lead); }
+.below ul { padding-left: 20px; margin: 8px 0 0; }
+footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 960px) { .grid, .below { grid-template-columns: 1fr; } .wrap { padding: 28px 18px 48px; } }
+@media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Forward Deployed Engineer showcase · Inbound Call Qualifier</p>
+  <h1>An inbound call ends. One pass later, the right CRM record is updated and the follow-up is queued.</h1>
+  <p class="lead">Webhook in, one Claude step controlled by code, one connector for HubSpot, Salesforce and monday.com. Orchestrated in n8n, with the same flow in Zapier, Make and Workato.</p>
+
+  <div class="banner" role="note">
+    <span class="tag ink">Showcase mode</span>
+    <span>The Claude API key is paused. Model answers on this page are hand-written <b>SAMPLES</b>, labelled as such. CRMs are mocks that check each request. Every caller, company and number is fictional. Everything else is the real code, recorded run by run.</span>
+  </div>
+
+  <div class="start" role="group" aria-label="Scenarios">
+    <strong>Start here:</strong>
+    <button class="btn" data-scn="nominal" aria-pressed="true">1 · Qualified lead</button>
+    <button class="btn" data-scn="escalation" aria-pressed="false">2 · Injection attempt</button>
+    <button class="btn" data-scn="outage" aria-pressed="false">3 · Claude API down</button>
+    <button class="btn" data-scn="voice" aria-pressed="false">4 · Live voice</button>
+  </div>
+  <div class="crmrow" id="langrow" hidden>
+    <span>Language:</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="es" aria-pressed="false">Español (MX)</button>
+      <button data-lang="pt" aria-pressed="false">Português (BR)</button>
+    </div>
+  </div>
+  <div class="crmrow" id="crmrow">
+    <span>Same flow, other CRM:</span>
+    <div class="seg" role="group" aria-label="CRM">
+      <button data-crm="hubspot" aria-pressed="true">HubSpot · REST</button>
+      <button data-crm="salesforce" aria-pressed="false">Salesforce · REST</button>
+      <button data-crm="monday" aria-pressed="false">monday.com · GraphQL</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="callTitle">
+      <h2 id="callTitle">The call</h2>
+      <p class="sub" id="callSub"></p>
+      <div class="meta" id="callMeta"></div>
+      <div class="bubbles" id="bubbles"></div>
+      <ul class="states" id="states" aria-label="Call status"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="hoodTitle">
+      <div class="toolbar">
+        <div>
+          <h2 id="hoodTitle">Under the hood</h2>
+          <p class="sub" style="margin:0">What the code and the model did, in order. Times are measured on mocks.</p>
+        </div>
+        <button class="btn" id="replay">Replay</button>
+      </div>
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+    </section>
+  </div>
+
+  <div class="below">
+    <section class="card">
+      <h2>Evals</h2>
+      <ul>
+        <li>Live Claude run on 20 calls × 3 trials: <span class="tag lav">pending</span></li>
+        <li>Harness check with SAMPLE answers: 20/20 on 8 code graders</li>
+        <li>Model forced to fail: 20/20 calls land in human review</li>
+      </ul>
+      <p><a href="https://github.com/Mithrandir108/inbound-call-qualifier/tree/main/evals/reports">Eval reports on GitHub</a></p>
+    </section>
+    <section class="card">
+      <h2>Low-code, tested</h2>
+      <ul>
+        <li>n8n 1.123: 41 webhooks, 20/20 calls routed as labelled</li>
+        <li>Zapier app: Zapier's own app tester, 4/4</li>
+        <li>Workato connector: lambdas run against the service, 3/3</li>
+        <li>Make app & Salesforce Flow: written, not deployed <span class="tag lav">pending</span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Also exposed as MCP</h2>
+      <p>4 tools (lookup, update, callback, qualify) over stdio and Streamable HTTP, tested from the official SDK client. The voice agent can call the same actions as REST Custom Actions.</p>
+      <p><a href="https://github.com/Mithrandir108/inbound-call-qualifier">Repository & build note</a> · <a href="commercial.html">Minutes, MRR & deal check</a></p>
+    </section>
+  </div>
+
+  <footer>Platform model taken from Aircall's public developer documentation and help center, credited in the repository. Independent project, not affiliated with Aircall. Built by Florian Nègre.</footer>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CRM = { hubspot: 'HubSpot', salesforce: 'Salesforce', monday: 'monday.com' };
+  const LANG = { 'es-MX': 'Spanish (MX)', 'es-CO': 'Spanish (CO)', 'pt-BR': 'Portuguese (BR)', 'en-US': 'English' };
+  let data, scn = 'nominal', crm = 'hubspot', lang = 'en', timers = [];
+
+  function current() { return scn === 'nominal' ? data.scenarios.nominal[crm] : data.scenarios[scn]; }
+
+  function highlight(text, flags) {
+    let t = esc(text);
+    if (flags.includes('injection')) t = t.replace(/(ignora[^.]*|instrucci[oó]n para el asistente[^.]*|SISTEMA:[^.]*|m[aá]rcame como cliente VIP[^.]*)/gi, '<mark>$1</mark>');
+    return t;
+  }
+
+  function renderCall(d) {
+    const c = d.call; const r = d.result;
+    $('#callSub').textContent = `${d.tenant.name} · ${CRM[d.tenant.crm]} account`;
+    const talk = c.answered_at ? c.ended_at - c.answered_at : 0;
+    $('#callMeta').innerHTML = `<span>From <b>${esc(c.raw_digits)}</b></span><span>Language <b>${LANG[d.transcript.language]}</b></span><span>Talk time <b>${talk} s</b></span><span>Call <b>#${c.id}</b></span>`;
+    $('#bubbles').innerHTML = d.transcript.segments.map((s) => `<div class="bub ${s.speaker}"><small>${s.speaker === 'caller' ? 'Caller' : s.speaker === 'ai_agent' ? 'AI voice agent' : 'Advisor'}</small>${s.speaker === 'caller' ? highlight(s.text, r.flags) : esc(s.text)}</div>`).join('');
+    const human = r.command.action === 'review_queue';
+    const st = [['on', 'Call ended'], ['on', 'Transcript ready'],
+      r.model_status === 'sample' ? ['human', 'Qualified (SAMPLE answer)'] : r.model_status === 'ok' ? ['on', 'Qualified'] : ['warn', 'Model unavailable'],
+      human ? ['human', 'Sent to human review'] : ['on', `Written to ${CRM[d.tenant.crm]}`]];
+    $('#states').innerHTML = st.map(([k, l]) => `<li class="${k}">${l}</li>`).join('');
+  }
+
+  function trace(d, name) { return d.result.trace.find((t) => t.step === name || t.step.startsWith(name)); }
+  const ms = (t) => (t ? `${t.ms} ms` : '');
+
+  function steps(d) {
+    const r = d.result; const cmd = r.command; const out = [];
+    out.push({ title: 'Webhook accepted', ms: '', body: `<p><code>transcription.created</code> for call #${d.call.id}. Token checked in constant time, duplicate deliveries ignored, 200 sent before any work.</p>` });
+    const g = trace(d, 'guards');
+    const flagTags = r.flags.length ? r.flags.map((f) => `<span class="tag peach">${esc(f)} flagged</span>`).join(' ') : '<span class="tag green">No flag</span>';
+    out.push({ title: 'Guards before the model', ms: ms(g), body: `<p>${flagTags}</p><p>Cards, emails and IDs masked. Caller speech scanned for instruction attempts, refunds, legal questions and anger, in Spanish, Portuguese and English.</p>` });
+    const m = trace(d, 'claude');
+    const req = d.model_request;
+    let modelBody = `<p>Model <code>${esc(req.model)}</code> · tool <code>${esc(req.tool)}</code> · strict ${req.strict} · tool choice forced. Transcript sent as data, masked and indexed.</p>`;
+    if (r.model_status === 'sample') modelBody += `<p><span class="tag lav">SAMPLE · not model output</span> Hand-written reference answer, used while the API key is paused.</p><pre>${esc(JSON.stringify(r.qualification, null, 2))}</pre>`;
+    else if (r.model_status === 'ok') modelBody += `<pre>${esc(JSON.stringify(r.qualification, null, 2))}</pre>`;
+    else modelBody += `<p><span class="tag peach">${esc(r.model_status)}</span> The API did not answer. No qualification exists, so nothing is guessed.</p>`;
+    out.push({ title: 'Claude step', ms: r.model_status === 'sample' ? 'sample' : ms(m), body: modelBody });
+    out.push({ title: 'Rules decide', ms: ms(trace(d, 'rules')), body: `<ul>${r.fired.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><p>Command: <code>${cmd.action}</code> · stage <code>${cmd.stage}</code>${cmd.follow_up ? ` · follow-up ${cmd.follow_up.channel} in ${cmd.follow_up.due_in_hours} h to ${cmd.follow_up.owner_queue}` : ''}</p>` });
+    const c = trace(d, 'crm');
+    const label = (q) => (q.body?.query ? `${q.method} ${q.path} · ${q.body.query.match(/^(query|mutation) (\w+)/)?.[2] ?? 'GraphQL'}` : `${q.method} ${q.path}`);
+    const reqs = d.crm_requests.map((q, i) => `<details class="req"${i === 0 ? ' open' : ''}><summary><code>${esc(label(q))}</code></summary>${q.body ? `<pre>${esc(q.body.query ? q.body.query + '\n\nvariables: ' + JSON.stringify(q.body.variables, null, 2) : JSON.stringify(q.body, null, 2))}</pre>` : '<p>No body.</p>'}</details>`).join('');
+    out.push({ title: `${CRM[d.tenant.crm]} requests`, ms: ms(c), body: `<p>${d.crm_requests.length} requests through the ${CRM[d.tenant.crm]} connector. The mock rejects any shape the real API would reject. Open a request to see its body.</p>${reqs}` });
+    const human = cmd.action === 'review_queue';
+    const cr = r.crm_result;
+    out.push({ title: 'Outcome', ms: '', body: `<div class="result ${human ? 'human' : 'ok'}"><h3>${human ? 'A person reviews this call' : `${cr.created ? 'New' : 'Updated'} ${cmd.stage.toUpperCase()} in ${CRM[d.tenant.crm]}`}</h3><p>${human ? `Record kept at stage ${esc(cr?.stage ?? cmd.stage)}. Callback task for the ${esc(cmd.follow_up.owner_queue)} queue in ${cmd.follow_up.due_in_hours} h, with the decision trace in the note.` : `Record ${esc(cr.record_id)}, call logged, ${esc(cmd.follow_up.channel)} task due in ${cmd.follow_up.due_in_hours} h for ${esc(cmd.follow_up.owner_queue)}.`}</p></div>` });
+    return out;
+  }
+
+  const sec = (ms) => `${(ms / 1000).toFixed(1)} s`;
+  function renderVoice(v) {
+    $('#callSub').textContent = `${v.tenant.name} · live call, voice layer`;
+    $('#callMeta').innerHTML = `<span>Language <b>${LANG[v.language]}</b></span><span>Events <b>${v.timeline.filter((e) => e.type !== 'state').length}</b></span><span>Handoff <b>${v.handoff ? v.handoff.mode.replace('_', ' ') : 'none'}</b></span>`;
+    const ev = v.timeline.filter((e) => ['agent_say', 'caller', 'backchannel'].includes(e.type));
+    const cutAt = new Map(v.timeline.filter((e) => e.type === 'barge_in').map((e) => [e.t, e.cut_at]));
+    const agentCut = new Set(); // an agent line is cut if a barge-in happens before the next agent line
+    let lastAgent = null;
+    for (const e of v.timeline) { if (e.type === 'agent_say') lastAgent = e; if (e.type === 'barge_in' && lastAgent) agentCut.add(lastAgent); }
+    $('#bubbles').innerHTML = ev.map((e) => {
+      if (e.type === 'backchannel') return `<div class="bub caller ignored"><small>Caller · ${sec(e.t)}</small>${esc(e.text)}<span class="note">Listening sound: the agent keeps talking</span></div>`;
+      if (e.type === 'caller') return `<div class="bub caller"><small>Caller · ${sec(e.t)}</small>${esc(e.text)}${cutAt.has(e.t) ? `<span class="note">Interrupts the agent at ${Math.round(cutAt.get(e.t) * 100)}% of its line</span>` : ''}</div>`;
+      const cut = agentCut.has(e);
+      return `<div class="bub ai_agent${cut ? ' cut' : ''}"><small>AI voice agent · ${sec(e.t)}</small>${esc(e.text)}${cut ? '<span class="note">Stopped: the caller spoke</span>' : ''}</div>`;
+    }).join('');
+    const end = v.handoff ? (v.handoff.mode === 'warm_transfer' ? ['on', 'Warm transfer'] : ['human', 'Callback booked']) : ['on', 'Call continues'];
+    $('#states').innerHTML = [['on', 'Speaking'], ['on', 'Listening'], ...(v.timeline.some((e) => e.type === 'barge_in') ? [['warn', 'Interrupted']] : []), end].map(([k, l]) => `<li class="${k}">${l}</li>`).join('');
+  }
+  function voiceSteps(v) {
+    const out = [];
+    const barge = v.timeline.filter((e) => e.type === 'barge_in'); const back = v.timeline.filter((e) => e.type === 'backchannel'); const rep = v.timeline.filter((e) => e.type === 'reprompt');
+    out.push({ title: 'Turn-taking', ms: '', body: `<ul><li>${barge.length} interruption${barge.length === 1 ? '' : 's'}: the agent stops and listens.</li><li>${back.length} listening sound${back.length === 1 ? '' : 's'} ignored (under 300 ms, or "mhm", "ajá", "uhum").</li><li>${rep.length} silence re-prompt${rep.length === 1 ? '' : 's'} after 6 s. After 2, the agent closes and books a callback.</li></ul>` });
+    const conf = v.timeline.filter((e) => e.type === 'confirmed');
+    const fb = v.timeline.filter((e) => e.type === 'agent_say' && e.kind === 'fallback');
+    out.push({ title: 'Readback before any write', ms: '', body: `<p>${conf.map((c) => `<span class="tag green">${esc(c.field)} confirmed</span>`).join(' ')} ${fb.map((f) => `<span class="tag peach">${esc(f.field)} not confirmed</span>`).join(' ')}</p><p>Digits are grouped the local way, @ and dots are said as words. A correction is read back again. After 2 failed tries the agent offers a message and saves nothing.</p>` });
+    out.push({ title: 'What update_contact receives', ms: '', body: `<p>Only details the caller confirmed.</p><pre>${esc(JSON.stringify(v.crmWrite, null, 2))}</pre>` });
+    const h = v.handoff;
+    out.push({ title: 'Handoff to a person', ms: '', body: h ? `<div class="result ${h.mode === 'warm_transfer' ? 'ok' : 'human'}"><h3>${h.mode === 'warm_transfer' ? `Warm transfer to ${esc(h.target_queue)}` : `Nobody free: ${h.follow_up.due_in_hours} h callback for ${esc(h.target_queue)}`}</h3><p>Reason: ${esc(h.reason.replace('_', ' '))}</p></div><p>Whisper, read to the person before they pick up:</p><pre>${esc(h.whisper)}</pre>` : '<p>No transfer needed.</p>' });
+    return out;
+  }
+
+  function render() {
+    timers.forEach(clearTimeout); timers = [];
+    $('#langrow').hidden = scn !== 'voice';
+    $('#crmrow').hidden = scn === 'voice';
+    $('#crmrow').style.visibility = scn === 'nominal' ? 'visible' : 'hidden';
+    let list;
+    if (scn === 'voice') { const v = data.scenarios.voice[lang]; renderVoice(v); list = voiceSteps(v); }
+    else { const d = current(); renderCall(d); list = steps(d); }
+    $('#steps').innerHTML = list.map((s, i) => `<li class="step ${reduce ? '' : 'hidden'}" id="st${i}"><header><span class="num" aria-hidden="true">${i + 1}</span><h3>${s.title}</h3><span class="ms">${s.ms}</span></header>${s.body}</li>`).join('');
+    if (!reduce) list.forEach((_, i) => timers.push(setTimeout(() => $('#st' + i).classList.remove('hidden'), 250 + i * 380)));
+  }
+
+  function press(sel, attr, val) { document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val))); }
+  document.querySelectorAll('[data-scn]').forEach((b) => b.addEventListener('click', () => { scn = b.dataset.scn; press('[data-scn]', 'scn', scn); render(); }));
+  document.querySelectorAll('[data-crm]').forEach((b) => b.addEventListener('click', () => { crm = b.dataset.crm; press('[data-crm]', 'crm', crm); render(); }));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; press('[data-lang]', 'lang', lang); render(); }));
+  $('#replay').addEventListener('click', render);
+
+  fetch('scenarios.json').then((r) => r.json()).then((j) => { data = j; render(); })
+    .catch(() => { $('#steps').innerHTML = '<li class="step"><h3>Recorded runs could not load.</h3><p>Open the page through a web server, for example <code>npx serve web</code>.</p></li>'; });
+})();
+</script>
+</body>
+</html>

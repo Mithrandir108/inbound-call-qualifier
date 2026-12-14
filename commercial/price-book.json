@@ -1,0 +1,28 @@
+{
+  "_notice": "Public list prices for AI Voice Agent minutes, read on Dec 14, 2026. The support article calls them illustrative: actual rates depend on the customer's contract. Another regional pricing page showed $0.49/min on the same day. Check before quoting.",
+  "read_on": "2026-12-14",
+  "sources": [
+    "https://support.aircall.io/en-gb/articles/28888299272733",
+    "https://aircall.io/products/ai/voice-agent/"
+  ],
+  "billing": {
+    "decimal_minutes": true,
+    "min_billable_seconds": 15,
+    "free_minutes_per_month": 50,
+    "order": ["free", "bundle", "overage"],
+    "bundle_rules": "Billed upfront each cycle. Unused minutes expire."
+  },
+  "currencies": {
+    "USD": {
+      "payg_per_min": 0.29,
+      "bundles": [
+        { "minutes": 1000, "price": 250 },
+        { "minutes": 3500, "price": 805 },
+        { "minutes": 10000, "price": 1900 }
+      ],
+      "custom_above_minutes": 10000
+    },
+    "EUR": { "payg_per_min": 0.25, "bundles": [], "custom_above_minutes": null },
+    "GBP": { "payg_per_min": 0.22, "bundles": [], "custom_above_minutes": null }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "tenant": {
+    "id": "nubia-solar-installations",
+    "name": "Nubia Solar (fictional) · installation desk",
+    "country": "MX",
+    "languages": [
+      "en-US"
+    ],
+    "business_hours": null
+  },
+  "crm": {
+    "vendor": "hubspot",
+    "evidence": null
+  },
+  "persona": {
+    "company_line": "Nubia Solar installation desk",
+    "tone": "warm"
+  },
+  "intake": [
+    {
+      "key": "first_name",
+      "readback": false
+    },
+    {
+      "key": "phone",
+      "readback": true
+    },
+    {
+      "key": "order_number",
+      "readback": true
+    },
+    {
+      "key": "need",
+      "readback": false
+    }
+  ],
+  "intents": [
+    {
+      "id": "installations_status",
+      "description": "Existing customer asks about their installation",
+      "route": "support",
+      "examples": [
+        "Do you have an installation date for my order yet?",
+        "When are you coming to install? I already paid the deposit.",
+        "I need to reschedule the installation visit.",
+        "I need to change my installation date, I will not be home that day."
+      ],
+      "evidence": "Do you have an installation date for my order yet?"
+    },
+    {
+      "id": "talk_to_person",
+      "description": "Caller wants a person",
+      "route": "human",
+      "examples": [
+        "I want to talk to a person."
+      ],
+      "evidence": null
+    }
+  ],
+  "transfer_rules": [
+    {
+      "when": "frustration",
+      "to": "support"
+    },
+    {
+      "when": "caller_request",
+      "to": "sales"
+    },
+    {
+      "when": "injection",
+      "to": "review"
+    },
+    {
+      "when": "money",
+      "to": "billing"
+    },
+    {
+      "when": "legal",
+      "to": "review"
+    }
+  ],
+  "guardrails": [
+    "no_delivery_promises",
+    "no_money_promises",
+    "no_card_on_phone",
+    "confirm_before_write",
+    "injection_to_human",
+    "legal_to_human"
+  ],
+  "kpis": {
+    "calls_per_month": {
+      "value": 61,
+      "evidence": "61 handed-over calls in 4 weeks out of 320 calls."
+    },
+    "containment_target": {
+      "value": null,
+      "evidence": null
+    },
+    "aht_s": {
+      "value": null,
+      "evidence": null
+    },
+    "csat_target": {
+      "value": null,
+      "evidence": null
+    }
+  },
+  "commercial": {
+    "decision_maker": {
+      "status": "missing",
+      "detail": null,
+      "evidence": null
+    },
+    "budget": {
+      "status": "missing",
+      "detail": null,
+      "evidence": null
+    },
+    "timeline": {
+      "status": "missing",
+      "detail": null,
+      "evidence": null
+    },
+    "champion": {
+      "status": "missing",
+      "detail": null,
+      "evidence": null
+    },
+    "success_metric": {
+      "status": "partial",
+      "detail": "Fewer of the 323 people-minutes per 4 weeks",
+      "evidence": "People spent 323 minutes on them."
+    }
+  },
+  "open_questions": [
+    "Read access to the installation calendar (field service) for the agent.",
+    "Shadow mode for 2 weeks before any live call is answered."
+  ]
+}

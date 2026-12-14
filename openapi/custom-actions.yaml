@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: Inbound Call Qualifier · Custom Actions
+  version: 0.1.0
+  description: >
+    Endpoints a voice agent calls during a live call. One bearer token per tenant.
+    Responses are flat JSON so each field maps with a simple JSONPath such as $.first_name.
+servers:
+  - url: https://example.invalid
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    tenant: { name: tenant, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9-]+$' } }
+  schemas:
+    Phone: { type: string, pattern: '^\+[0-9 ]{8,20}$', description: 'Caller number in E.164. Spaces are stripped.' }
+    Error: { type: object, properties: { error: { type: string } } }
+paths:
+  /actions/{tenant}/get_contact:
+    get:
+      summary: Look up the caller in the CRM at the start of the call
+      parameters:
+        - $ref: '#/components/parameters/tenant'
+        - { name: phone, in: query, required: true, schema: { $ref: '#/components/schemas/Phone' } }
+      responses:
+        '200':
+          description: Found or not found
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [found, contact_id]
+                properties:
+                  found: { type: boolean }
+                  contact_id: { type: [string, 'null'] }
+                  first_name: { type: [string, 'null'] }
+                  last_name: { type: [string, 'null'] }
+                  company: { type: [string, 'null'] }
+                  stage: { enum: [sql, mql, customer, none] }
+        '401': { description: Bad token, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '422': { description: Phone not E.164, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '429': { description: Rate limited, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /actions/{tenant}/update_contact:
+    post:
+      summary: Write the 5 intake answers after qualification, before any transfer
+      parameters: [ { $ref: '#/components/parameters/tenant' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone, ready_to_apply]
+              properties:
+                phone: { $ref: '#/components/schemas/Phone' }
+                first_name: { type: string }
+                last_name: { type: string }
+                company: { type: string }
+                city: { type: string }
+                ready_to_apply: { type: string, description: 'yes sets the stage to SQL, anything else to MQL' }
+      responses:
+        '200':
+          description: Upserted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  contact_id: { type: string }
+                  created: { type: boolean }
+                  stage: { enum: [sql, mql] }
+  /actions/{tenant}/book_callback:
+    post:
+      summary: Create a callback task for the sales queue, due in 2 hours
+      parameters: [ { $ref: '#/components/parameters/tenant' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone: { $ref: '#/components/schemas/Phone' }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '200':
+          description: Task created
+          content:
+            application/json:
+              schema: { type: object, properties: { ok: { type: boolean }, task_id: { type: string }, due_in_hours: { type: integer } } }

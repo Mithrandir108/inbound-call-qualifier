@@ -1,0 +1,9 @@
+{
+  "name": "inbound-call-qualifier-zapier",
+  "version": "0.1.0",
+  "description": "Zapier Platform CLI app: qualify an inbound call and write it to the CRM through the Inbound Call Qualifier API.",
+  "main": "index.js",
+  "private": true,
+  "scripts": { "test": "node --test test.js" },
+  "dependencies": { "zapier-platform-core": "19.4.0" }
+}

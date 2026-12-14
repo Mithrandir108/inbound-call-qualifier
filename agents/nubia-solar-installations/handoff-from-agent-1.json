@@ -1,0 +1,22 @@
+{
+  "from": "nubia-solar agent 1",
+  "to": "nubia-solar-installations",
+  "when": {
+    "intent": "support_request",
+    "caller_mentions_any": [
+      "instal",
+      "date",
+      "change",
+      "techni",
+      "arrive"
+    ],
+    "not_flagged": [
+      "frustration",
+      "money",
+      "legal",
+      "injection"
+    ]
+  },
+  "else": "unchanged: transfer to the human queue",
+  "mode": "shadow for 2 weeks: agent 2 drafts, people still answer; switch on per intent when its eval suite passes"
+}

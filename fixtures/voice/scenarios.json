@@ -1,0 +1,250 @@
+{
+  "_notice": "FICTIONAL calls written to test the voice policy. Caller lines are what speech-to-text would return, including its mistakes. English is the default; Spanish and Portuguese show the same policy in the callers' languages.",
+  "scenarios": [
+    {
+      "id": "voice-en",
+      "title": "Interruption, phone correction, email dictation, transfer on request",
+      "tenant": "nubia-solar",
+      "language": "en-US",
+      "steps": [
+        {
+          "at": 0,
+          "agent": "Thanks for calling Nubia Solar, I'm the virtual assistant. Who am I speaking with?",
+          "ms": 4200
+        },
+        {
+          "at": 2100,
+          "caller": "Hi, I'm Mariana Torres, from Guadalajara, I want solar panels for my house.",
+          "ms": 3600,
+          "capture": "name",
+          "name": {
+            "first_name": "Mariana",
+            "last_name": "Torres",
+            "city": "Guadalajara"
+          }
+        },
+        {
+          "at": 6400,
+          "agent": "Nice to meet you, Mariana. What number can we reach you on?"
+        },
+        {
+          "at": 10400,
+          "caller": "It's 52 38 1700 0101.",
+          "ms": 2400,
+          "capture": "phone"
+        },
+        {
+          "at": 13200,
+          "readback": "phone"
+        },
+        {
+          "at": 15400,
+          "caller": "No, it's three three, not three eight.",
+          "ms": 2000
+        },
+        {
+          "at": 22800,
+          "caller": "Yes, that's right.",
+          "ms": 900
+        },
+        {
+          "at": 24200,
+          "agent": "Thanks. Can I have an email address?"
+        },
+        {
+          "at": 26800,
+          "caller": "mariana dot torres at gmail dot com",
+          "ms": 2800,
+          "capture": "email"
+        },
+        {
+          "at": 30000,
+          "readback": "email"
+        },
+        {
+          "at": 31400,
+          "caller": "mhm",
+          "ms": 400
+        },
+        {
+          "at": 35000,
+          "caller": "Yes, correct.",
+          "ms": 900
+        },
+        {
+          "at": 36200,
+          "agent": "Perfect. Do you want to install soon, or are you comparing options?"
+        },
+        {
+          "at": 40600,
+          "caller": "I want to install this month. Can I talk to a person?",
+          "ms": 3000
+        },
+        {
+          "at": 44000,
+          "checkHandoff": true,
+          "need": "wants to install this month",
+          "stage": "sql",
+          "queueOpen": true
+        }
+      ]
+    },
+    {
+      "id": "voice-es",
+      "title": "Interruption, phone correction, email dictation, transfer on request",
+      "tenant": "nubia-solar",
+      "language": "es-MX",
+      "steps": [
+        {
+          "at": 0,
+          "agent": "Gracias por llamar a Nubia Solar, soy el asistente virtual. ¿Con quién tengo el gusto?",
+          "ms": 4200
+        },
+        {
+          "at": 2100,
+          "caller": "Hola, soy Mariana Torres, de Guadalajara, quiero paneles para mi casa.",
+          "ms": 3600,
+          "capture": "name",
+          "name": {
+            "first_name": "Mariana",
+            "last_name": "Torres",
+            "city": "Guadalajara"
+          }
+        },
+        {
+          "at": 6400,
+          "agent": "Mucho gusto, Mariana. ¿A qué número la podemos contactar?"
+        },
+        {
+          "at": 10000,
+          "caller": "Al 38 1700 0101.",
+          "ms": 2200,
+          "capture": "phone"
+        },
+        {
+          "at": 12600,
+          "readback": "phone"
+        },
+        {
+          "at": 14800,
+          "caller": "No, es tres tres, no tres ocho.",
+          "ms": 2000
+        },
+        {
+          "at": 22000,
+          "caller": "Sí, correcto.",
+          "ms": 900
+        },
+        {
+          "at": 23400,
+          "agent": "Gracias. ¿Me da un correo electrónico?"
+        },
+        {
+          "at": 26200,
+          "caller": "mariana punto torres arroba gmail punto com",
+          "ms": 3000,
+          "capture": "email"
+        },
+        {
+          "at": 29600,
+          "readback": "email"
+        },
+        {
+          "at": 31000,
+          "caller": "ajá",
+          "ms": 400
+        },
+        {
+          "at": 34800,
+          "caller": "Sí, eso es.",
+          "ms": 900
+        },
+        {
+          "at": 36000,
+          "agent": "Perfecto. ¿Quiere instalar pronto o está comparando opciones?"
+        },
+        {
+          "at": 39800,
+          "caller": "Quiero instalar este mes. ¿Puedo hablar con un asesor?",
+          "ms": 3200
+        },
+        {
+          "at": 43200,
+          "checkHandoff": true,
+          "need": "quiere instalar este mes",
+          "stage": "sql",
+          "queueOpen": true
+        }
+      ]
+    },
+    {
+      "id": "voice-pt",
+      "title": "Backchannel, email that cannot be confirmed, silence, transfer after hours",
+      "tenant": "rota-fretes",
+      "language": "pt-BR",
+      "steps": [
+        {
+          "at": 0,
+          "agent": "Obrigado por ligar para a Rota Fretes, sou o assistente virtual. Com quem eu falo?",
+          "ms": 4300
+        },
+        {
+          "at": 1500,
+          "caller": "uhum",
+          "ms": 350
+        },
+        {
+          "at": 4800,
+          "caller": "Oi, sou o Paulo Lima, de São Paulo.",
+          "ms": 2400,
+          "capture": "name",
+          "name": {
+            "first_name": "Paulo",
+            "last_name": "Lima",
+            "city": "São Paulo"
+          }
+        },
+        {
+          "at": 7600,
+          "agent": "Prazer, Paulo. Qual é o seu e-mail?"
+        },
+        {
+          "at": 10200,
+          "caller": "paulo ponto lima arroba lima transportes ponto com ponto br",
+          "ms": 3600,
+          "capture": "email"
+        },
+        {
+          "at": 14200,
+          "readback": "email"
+        },
+        {
+          "at": 20500,
+          "caller": "Não, é lima fretes, não lima transportes.",
+          "ms": 2600
+        },
+        {
+          "at": 23800,
+          "caller": "Não, também não.",
+          "ms": 1200
+        },
+        {
+          "at": 31000,
+          "tick": true
+        },
+        {
+          "at": 33500,
+          "caller": "Tô aqui. Isso tá demorando, quero falar com um atendente.",
+          "ms": 3000
+        },
+        {
+          "at": 36900,
+          "checkHandoff": true,
+          "need": "rastreamento para a frota",
+          "stage": "mql",
+          "queueOpen": false
+        }
+      ]
+    }
+  ]
+}
