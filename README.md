@@ -14,7 +14,7 @@ Built for a Forward Deployed Engineer application, on a fictional LatAm dataset:
 | 3 · CRM connector ×3 | HubSpot (REST), Salesforce (REST), monday.com (GraphQL) behind one interface, one contract suite run 4 times | tested |
 | 4 · Code-controlled Claude step | Versioned prompt, strict tool use, PII masking, injection screen, grounding, business rules in code | tested with SAMPLE answers · live model pending |
 | 5 · Low-code orchestration | n8n workflow, Zapier app, Make app, Workato connector, Salesforce Flow | see table below |
-| 6 · MCP server | Same tools over the Model Context Protocol | pending |
+| 6 · MCP server | 4 tools over stdio and Streamable HTTP (spec 2025-11-25), structured output, read/write hints | tested |
 | 7 · Evals & monitoring | pass@1, pass^3, CI gate, containment, AHT, CSAT, MRR pipeline | pending |
 | 8 · Demo UI | Split screen, 3 one-click scenarios | pending |
 
@@ -36,6 +36,7 @@ openapi/     Custom Actions spec (OpenAPI 3.1)
 mocks/       vendor API mocks (fetch replacements); the monday.com mock validates every query with graphql-js
 prompts/     versioned system prompt (qualify.v1)
 samples/     SAMPLE qualifications written by the builder, not model output
+mcp/         MCP server (stdio + Streamable HTTP)
 orchestration/  n8n, Zapier, Make, Workato, CRM-native automation
 src/         pipeline code: ingress/ (webhooks, transcript adapter), actions, queue, crm/ (one interface, 3 vendors)
 tests/       node:test suites
@@ -80,6 +81,23 @@ The orchestrator owns the sequence. The service owns the judgement (guards, Clau
 ```bash
 npm run test:all     # core suite + Zapier app + Workato connector
 ```
+
+## MCP server
+
+Same capabilities as the Custom Actions API, as MCP tools: `lookup_contact`, `update_contact`, `book_callback`, `qualify_call`.
+
+```bash
+node mcp/server.js                         # stdio
+MCP_TOKEN=... node mcp/server.js --http    # Streamable HTTP on :8788/mcp, bearer token
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{ "mcpServers": { "inbound-call-qualifier": { "command": "node", "args": ["/path/to/repo/mcp/server.js"], "env": { "SHOWCASE": "samples" } } } }
+```
+
+Tested from the official SDK client over memory, stdio and HTTP. Not yet tested from Claude Desktop: pending.
 
 ## CRM connector
 
