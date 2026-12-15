@@ -1,5 +1,7 @@
 # Inbound Call Qualifier
 
+**Live:** [Demo](https://claude.ai/artifact/1X2SWyc18uyPmTmeK669qo) · [Build note](https://claude.ai/artifact/BDBJutVtfiu2z3dJ8fr4Ws) · [Deal value](https://claude.ai/artifact/8waxkiRnkLoPQT7FEA5e8x)
+
 **132/132 tests · 20/20 calls routed as labelled in a live n8n run · 3 CRMs behind 1 connector · voice scenarios in English, Spanish & Portuguese · live model eval pending.**
 
 > **Showcase mode.** The Claude API key is paused for this build. Every model output shown in this repo is either a hand-written sample labelled `SAMPLE` or marked `pending`. No fallback output is presented as model output.

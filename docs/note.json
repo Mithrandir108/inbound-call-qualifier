@@ -22,8 +22,8 @@
       "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
     },
     "secondary": {
-      "label": "Open the n8n run",
-      "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m5-lowcode/orchestration/n8n/live-run.md"
+      "label": "Open the demo",
+      "url": "https://claude.ai/artifact/1X2SWyc18uyPmTmeK669qo"
     },
     "chips": [
       "Claude API · strict tool use",
@@ -1044,20 +1044,24 @@
     ],
     "links": [
       {
+        "label": "Live demo",
+        "url": "https://claude.ai/artifact/1X2SWyc18uyPmTmeK669qo"
+      },
+      {
+        "label": "Deal value",
+        "url": "https://claude.ai/artifact/8waxkiRnkLoPQT7FEA5e8x"
+      },
+      {
         "label": "Repository",
         "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
       },
       {
         "label": "n8n live run",
-        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m5-lowcode/orchestration/n8n/live-run.md"
-      },
-      {
-        "label": "Pull requests",
-        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/pulls"
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/main/orchestration/n8n/live-run.md"
       },
       {
         "label": "Credits",
-        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/m1-contracts/CREDITS.md"
+        "url": "https://github.com/Mithrandir108/inbound-call-qualifier/blob/main/CREDITS.md"
       }
     ],
     "note": "What I faked: the companies, calls, discovery notes, 4-week call log, phone numbers, plan prices and survey scores are invented; CRMs are mocks; model answers and generated configs are hand-written samples until the key returns. Platform model and AI Voice Agent list prices come from Aircall's public pages, credited in CREDITS.md and the price book."
