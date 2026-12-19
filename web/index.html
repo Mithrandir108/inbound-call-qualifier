@@ -92,6 +92,21 @@ pre { margin: 10px 0 0; background: var(--paper); border-radius: 12px; padding: 
 footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Guided demo (web-agent-design §9): ink "Next" pill + pulsing halo on the next control, step line, replay */
+.tour { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 20px; margin-bottom: 18px; border-radius: 999px; background: var(--white); border: 1px solid rgba(16,16,16,.08); box-shadow: var(--shadow); }
+.tour-line { margin: 0; font-size: 17px; color: var(--ink); }
+.tour-line b { font-weight: 600; }
+.tour-line i { font-style: normal; color: var(--muted); margin: 0 6px; }
+.tour-replay { font-size: 15px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; }
+.tour-replay:hover { background: var(--ink); color: #fff; }
+.tour-replay::before { content: "↻ "; }
+.tour-target { position: relative; animation: halo 1.6s ease-out infinite; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(16,16,16,.25); } 100% { box-shadow: 0 0 0 8px rgba(16,16,16,0); } }
+.tour-pill { position: absolute; z-index: 40; pointer-events: none; padding: 5px 9px; border-radius: 999px; background: #101010; color: #fff; font: 600 12px/1 var(--font); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 0 0 2px #fff; }
+.folded .steps { display: none; }
+.hoodbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 760px) { .tour { border-radius: 18px; } .tour-line { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .tour-target { animation: none; outline: 2px solid #101010; outline-offset: 3px; } }
 @media (max-width: 960px) { .grid, .below { grid-template-columns: 1fr; } .wrap { padding: 28px 18px 48px; } }
 @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
 </style>
@@ -106,6 +121,8 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     <span class="tag ink">Showcase mode</span>
     <span>The Claude API key is paused. Model answers on this page are hand-written <b>SAMPLES</b>, labelled as such. CRMs are mocks that check each request. Every caller, company and number is fictional. Everything else is the real code, recorded run by run.</span>
   </div>
+
+  <div class="tour" id="tour"><p class="tour-line" id="tourLine" role="status" aria-live="polite">Step 1 of 5 · Switch the CRM to Salesforce</p><button type="button" class="tour-replay" id="tourReplay" hidden>Replay the tour</button></div>
 
   <div class="start" role="group" aria-label="Scenarios">
     <strong>Start here:</strong>
@@ -140,13 +157,13 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
       <ul class="states" id="states" aria-label="Call status"></ul>
     </section>
 
-    <section class="card" aria-labelledby="hoodTitle">
+    <section class="card" id="hood" aria-labelledby="hoodTitle">
       <div class="toolbar">
         <div>
           <h2 id="hoodTitle">Under the hood</h2>
           <p class="sub" style="margin:0">What the code and the model did, in order. Times are measured on mocks.</p>
         </div>
-        <button class="btn" id="replay">Replay</button>
+        <div class="hoodbtns"><button class="btn" id="fold" aria-expanded="true" aria-controls="steps">Hide steps</button><button class="btn" id="replay">Replay</button></div>
       </div>
       <ol class="steps" id="steps" aria-live="polite"></ol>
     </section>
@@ -269,6 +286,37 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     return out;
   }
 
+
+  // Guided tour: the next control to try carries the "Next" pill. Other controls stay free; the tour resumes at the first step not seen yet.
+  const TOUR = [
+    ['[data-crm="salesforce"]', 'Switch the CRM to Salesforce', () => crm === 'salesforce'],
+    ['[data-scn="escalation"]', 'Open the injection attempt', () => scn === 'escalation'],
+    ['[data-scn="outage"]', 'See what happens when Claude is down', () => scn === 'outage'],
+    ['[data-scn="voice"]', 'Open the live voice call', () => scn === 'voice'],
+    ['[data-lang="es"]', 'Switch the voice call to Spanish', () => scn === 'voice' && lang === 'es'],
+  ];
+  let seen = new Set(), target = null;
+  const pill = document.createElement('span'); pill.className = 'tour-pill'; pill.textContent = 'Next'; pill.setAttribute('aria-hidden', 'true'); pill.hidden = true; document.body.append(pill);
+  function flag(b) { if (target) target.classList.remove('tour-target'); target = b; if (b) b.classList.add('tour-target'); }
+  function place() {
+    if (!target || !target.offsetParent || getComputedStyle(target.closest('.crmrow') || target).visibility === 'hidden') { pill.hidden = true; return; }
+    const r = target.getBoundingClientRect(); pill.hidden = false;
+    const x = Math.min(r.right + scrollX - pill.offsetWidth - 10, document.documentElement.clientWidth + scrollX - pill.offsetWidth - 6);
+    pill.style.left = `${Math.max(6, x)}px`; pill.style.top = `${r.top + scrollY - pill.offsetHeight / 2 - 2}px`;
+  }
+  (function loop() { place(); requestAnimationFrame(loop); })();
+  function guide() {
+    TOUR.forEach(([, , done], k) => { if (done()) seen.add(k); });
+    const k = TOUR.findIndex((_, n) => !seen.has(n));
+    if (k < 0) { $('#tourLine').textContent = 'Tour done. Try any scenario, CRM or language, or replay the tour.'; $('#tourReplay').hidden = false; flag(null); return; }
+    $('#tourReplay').hidden = true;
+    const line = $('#tourLine'); line.textContent = '';
+    const b = document.createElement('b'); b.textContent = `Step ${k + 1} of ${TOUR.length}`;
+    const i = document.createElement('i'); i.textContent = '·';
+    line.append(b, i, document.createTextNode(TOUR[k][1]));
+    flag(document.querySelector(TOUR[k][0]));
+  }
+
   function render() {
     timers.forEach(clearTimeout); timers = [];
     $('#langrow').hidden = scn !== 'voice';
@@ -279,6 +327,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     else { const d = current(); renderCall(d); list = steps(d); }
     $('#steps').innerHTML = list.map((s, i) => `<li class="step ${reduce ? '' : 'hidden'}" id="st${i}"><header><span class="num" aria-hidden="true">${i + 1}</span><h3>${s.title}</h3><span class="ms">${s.ms}</span></header>${s.body}</li>`).join('');
     if (!reduce) list.forEach((_, i) => timers.push(setTimeout(() => $('#st' + i).classList.remove('hidden'), 250 + i * 380)));
+    guide();
   }
 
   function press(sel, attr, val) { document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val))); }
@@ -286,6 +335,16 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
   document.querySelectorAll('[data-crm]').forEach((b) => b.addEventListener('click', () => { crm = b.dataset.crm; press('[data-crm]', 'crm', crm); render(); }));
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; press('[data-lang]', 'lang', lang); render(); }));
   $('#replay').addEventListener('click', render);
+  $('#fold').addEventListener('click', () => {
+    const shut = $('#hood').classList.toggle('folded');
+    $('#fold').textContent = shut ? 'Show steps' : 'Hide steps'; $('#fold').setAttribute('aria-expanded', String(!shut));
+  });
+  if (matchMedia('(max-width: 760px)').matches) $('#fold').click();
+  $('#tourReplay').addEventListener('click', () => {
+    seen = new Set(); scn = 'nominal'; crm = 'hubspot'; lang = 'en';
+    press('[data-scn]', 'scn', scn); press('[data-crm]', 'crm', crm); press('[data-lang]', 'lang', lang); render();
+    $('#tour').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   fetch('scenarios.json').then((r) => r.json()).then((j) => { data = j; render(); })
     .catch(() => { $('#steps').innerHTML = '<li class="step"><h3>Recorded runs could not load.</h3><p>Open the page through a web server, for example <code>npx serve web</code>.</p></li>'; });
