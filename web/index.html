@@ -100,6 +100,12 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 .tour-replay { font-size: 15px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; }
 .tour-replay:hover { background: var(--ink); color: #fff; }
 .tour-replay::before { content: "↻ "; }
+/* Step bar in vivid violet with white text (Florian 2026-12-20) */
+.tour { background: #7C3AED; border-color: #7C3AED; }
+.tour-line, .tour-line b { color: #fff; }
+.tour-line i { color: rgba(255,255,255,.7); }
+.tour-replay { color: #fff; border-color: #fff; }
+.tour-replay:hover { background: #fff; color: #5B21B6; }
 .tour-target { position: relative; animation: halo 1.4s ease-out infinite; }
 @keyframes halo{0%{box-shadow:0 0 0 0 rgba(124,58,237,.75),0 0 0 0 rgba(124,58,237,.35)}70%{box-shadow:0 0 0 10px rgba(124,58,237,0),0 0 0 20px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0),0 0 0 0 rgba(124,58,237,0)}}
 /* Next control turns vivid violet, with a wide pulse, even with reduced motion (Florian 2026-12-20) */
