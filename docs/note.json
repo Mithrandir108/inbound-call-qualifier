@@ -18,12 +18,12 @@
     "lede": "A webhook brings the finished call in. Code masks, flags and decides; 1 Claude step reads the transcript through a strict form. The result lands in HubSpot, Salesforce or monday.com. Around it: a voice layer for the live call, a builder that turns discovery notes into a first agent, a post-live loop that proposes the next agent, and a deal sheet with minutes and MRR.",
     "command": "npm install && npm run test:all",
     "primary": {
-      "label": "Read the code",
-      "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
+      "label": "Open the live demo",
+      "url": "https://claude.ai/artifact/1X2SWyc18uyPmTmeK669qo"
     },
     "secondary": {
-      "label": "Open the demo",
-      "url": "https://claude.ai/artifact/1X2SWyc18uyPmTmeK669qo"
+      "label": "Read the code",
+      "url": "https://github.com/Mithrandir108/inbound-call-qualifier"
     },
     "chips": [
       "Claude API · strict tool use",
