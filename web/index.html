@@ -92,7 +92,7 @@ pre { margin: 10px 0 0; background: var(--paper); border-radius: 12px; padding: 
 footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Guided demo (web-agent-design §9): ink "Next" pill + pulsing halo on the next control, step line, replay */
+/* Guided demo (web-agent-design §9): violet "Next" pill + pulsing halo on the next control, step line, replay */
 .tour { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 20px; margin-bottom: 18px; border-radius: 999px; background: var(--white); border: 1px solid rgba(16,16,16,.08); box-shadow: var(--shadow); }
 .tour-line { margin: 0; font-size: 17px; color: var(--ink); }
 .tour-line b { font-weight: 600; }
@@ -101,12 +101,12 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 .tour-replay:hover { background: var(--ink); color: #fff; }
 .tour-replay::before { content: "↻ "; }
 .tour-target { position: relative; animation: halo 1.6s ease-out infinite; }
-@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(16,16,16,.25); } 100% { box-shadow: 0 0 0 8px rgba(16,16,16,0); } }
-.tour-pill { position: absolute; z-index: 40; pointer-events: none; padding: 5px 9px; border-radius: 999px; background: #101010; color: #fff; font: 600 12px/1 var(--font); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 0 0 2px #fff; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(124,58,237,.45); } 100% { box-shadow: 0 0 0 8px rgba(124,58,237,0); } }
+.tour-pill { position: absolute; z-index: 40; pointer-events: none; padding: 5px 9px; border-radius: 999px; background: #7C3AED; color: #fff; font: 600 12px/1 var(--font); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 0 0 2px #fff; }
 .folded .steps { display: none; }
 .hoodbtns { display: flex; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 760px) { .tour { border-radius: 18px; } .tour-line { font-size: 15px; } }
-@media (prefers-reduced-motion: reduce) { .tour-target { animation: none; outline: 2px solid #101010; outline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { .tour-target { animation: none; outline: 2px solid #7C3AED; outline-offset: 3px; } }
 @media (max-width: 960px) { .grid, .below { grid-template-columns: 1fr; } .wrap { padding: 28px 18px 48px; } }
 @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
 </style>
