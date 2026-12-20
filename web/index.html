@@ -100,6 +100,15 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 .tour-replay { font-size: 15px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; }
 .tour-replay:hover { background: var(--ink); color: #fff; }
 .tour-replay::before { content: "↻ "; }
+/* Tip bubble above the flagged control (Florian 2026-12-20) */
+.tour-tip{position:absolute;z-index:41;max-width:320px;padding:12px 34px 12px 14px;background:#fff;color:var(--ink);border:1px solid rgba(124,58,237,.35);border-radius:12px;box-shadow:0 12px 30px rgba(16,16,16,.14);font-size:14px;line-height:1.45}
+.tour-tip p{margin:0}
+.tour-tip b{font-weight:600;color:#5B21B6}
+.tour-tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#fff;border-right:1px solid rgba(124,58,237,.35);border-bottom:1px solid rgba(124,58,237,.35);transform:rotate(45deg)}
+.tour-tip.below::after{bottom:auto;top:-7px;transform:rotate(225deg)}
+.tour-tip-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#666;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.tour-tip-x:hover{background:#F3F0FE;color:#5B21B6}
+.tour-tip-m{flex-basis:100%;margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.92)}
 /* Step bar in vivid violet with white text (Florian 2026-12-20) */
 .tour { background: #7C3AED; border-color: #7C3AED; }
 .tour-line, .tour-line b { color: #fff; }
@@ -299,31 +308,55 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 
   // Guided tour: the next control to try carries the "Next" pill. Other controls stay free; the tour resumes at the first step not seen yet.
   const TOUR = [
-    ['[data-crm="salesforce"]', 'Switch the CRM to Salesforce', () => crm === 'salesforce'],
-    ['[data-scn="escalation"]', 'Open the injection attempt', () => scn === 'escalation'],
-    ['[data-scn="outage"]', 'See what happens when Claude is down', () => scn === 'outage'],
-    ['[data-scn="voice"]', 'Open the live voice call', () => scn === 'voice'],
-    ['[data-lang="es"]', 'Switch the voice call to Spanish', () => scn === 'voice' && lang === 'es'],
+    ['[data-crm="salesforce"]', 'Switch the CRM to Salesforce', () => crm === 'salesforce', 'The agent qualified this call and wrote it to HubSpot. Same call, other CRM: only the connector changes.'],
+    ['[data-scn="escalation"]', 'Open the injection attempt', () => scn === 'escalation', 'A caller tries to give the agent orders. A guard catches it and sends the call to a person for review.'],
+    ['[data-scn="outage"]', 'See what happens when Claude is down', () => scn === 'outage', 'If Claude is unreachable, the call still lands in the CRM. A person gets a task to call back.'],
+    ['[data-scn="voice"]', 'Open the live voice call', () => scn === 'voice', 'Now the agent answers by voice. It handles interruptions, corrections and transfers on request.'],
+    ['[data-lang="es"]', 'Switch the voice call to Spanish', () => scn === 'voice' && lang === 'es', 'Same kind of call, in Spanish. The agent answers in the caller\'s language.'],
   ];
   let seen = new Set(), target = null;
   const pill = document.createElement('span'); pill.className = 'tour-pill'; pill.textContent = 'Next'; pill.setAttribute('aria-hidden', 'true'); pill.hidden = true; document.body.append(pill);
   function flag(b) { if (target) target.classList.remove('tour-target'); target = b; if (b) b.classList.add('tour-target'); }
   function place() {
-    if (!target || !target.offsetParent || getComputedStyle(target.closest('.crmrow') || target).visibility === 'hidden') { pill.hidden = true; return; }
-    const r = target.getBoundingClientRect(); pill.hidden = false;
+    if (!target || !target.offsetParent || getComputedStyle(target.closest('.crmrow') || target).visibility === 'hidden') { pill.hidden = true; placeTip(target, false); return; }
+    const r = target.getBoundingClientRect(); pill.hidden = false; placeTip(target, true);
     const x = Math.min(r.right + scrollX - pill.offsetWidth - 10, document.documentElement.clientWidth + scrollX - pill.offsetWidth - 6);
     pill.style.left = `${Math.max(6, x)}px`; pill.style.top = `${r.top + scrollY - pill.offsetHeight / 2 - 2}px`;
+  }
+  // Tip bubble above the flagged control: what the step does and why, then the call to click (Florian 2026-12-20)
+  const tip = document.createElement('div'); tip.className = 'tour-tip'; tip.hidden = true; tip.setAttribute('role', 'note');
+  const tipTxt = document.createElement('p'); tip.append(tipTxt);
+  const tipX = document.createElement('button'); tipX.type = 'button'; tipX.className = 'tour-tip-x'; tipX.setAttribute('aria-label', 'Close the tip'); tipX.textContent = '×';
+  tip.append(tipX); document.body.append(tip);
+  const tipM = document.createElement('p'); tipM.className = 'tour-tip-m'; tipM.hidden = true; document.getElementById('tour').append(tipM);
+  let tipOff = false;
+  tipX.addEventListener('click', () => { tipOff = true; });
+  function setTip(text) {
+    tipOff = false; tipTxt.textContent = ''; tipM.textContent = text ? `${text} Click the flashing button.` : '';
+    if (text) { const b = document.createElement('b'); b.textContent = 'Click the flashing button.'; tipTxt.append(`${text} `, b); }
+  }
+  function placeTip(t, visible) {
+    const has = !!tipTxt.textContent, narrow = matchMedia('(max-width: 760px)').matches;
+    tipM.hidden = !(has && narrow && !tipOff && t);
+    tip.hidden = !visible || !has || narrow || tipOff;
+    if (tip.hidden) return;
+    const r = t.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    const cx = r.left + r.width / 2, tx = Math.min(Math.max(8, cx - tw / 2), vw - tw - 8), above = r.top - th - 22 > 70;
+    tip.classList.toggle('below', !above);
+    tip.style.left = `${tx + scrollX}px`; tip.style.top = `${above ? r.top + scrollY - th - 22 : r.bottom + scrollY + 14}px`;
+    tip.style.setProperty('--ax', `${Math.min(Math.max(16, cx - tx), tw - 16)}px`);
   }
   (function loop() { place(); requestAnimationFrame(loop); })();
   function guide() {
     TOUR.forEach(([, , done], k) => { if (done()) seen.add(k); });
     const k = TOUR.findIndex((_, n) => !seen.has(n));
-    if (k < 0) { $('#tourLine').textContent = 'Tour done. Try any scenario, CRM or language, or replay the tour.'; $('#tourReplay').hidden = false; flag(null); return; }
+    if (k < 0) { $('#tourLine').textContent = 'Tour done. Try any scenario, CRM or language, or replay the tour.'; $('#tourReplay').hidden = false; setTip(''); flag(null); return; }
     $('#tourReplay').hidden = true;
     const line = $('#tourLine'); line.textContent = '';
     const b = document.createElement('b'); b.textContent = `Step ${k + 1} of ${TOUR.length}`;
     const i = document.createElement('i'); i.textContent = '·';
     line.append(b, i, document.createTextNode(TOUR[k][1]));
+    setTip(TOUR[k][3]);
     flag(document.querySelector(TOUR[k][0]));
   }
 
