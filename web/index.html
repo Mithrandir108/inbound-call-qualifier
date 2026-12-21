@@ -105,7 +105,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
 .tour-tip p{margin:0}
 .tour-tip b{font-weight:600;color:#5B21B6}
 .tour-tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#fff;border-right:1px solid rgba(124,58,237,.35);border-bottom:1px solid rgba(124,58,237,.35);transform:rotate(45deg)}
-.tour-tip.below::after{bottom:auto;top:-7px;transform:rotate(225deg)}
+.tour-tip.tip-below::after{bottom:auto;top:-7px;transform:rotate(225deg)}
 .tour-tip-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#666;font-size:18px;line-height:1;cursor:pointer;padding:0}
 .tour-tip-x:hover{background:#F3F0FE;color:#5B21B6}
 .tour-tip-m{flex-basis:100%;margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.92)}
@@ -348,7 +348,7 @@ footer { margin-top: 32px; font-size: 15px; color: var(--muted); }
     if (tip.hidden) return;
     const r = t.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth;
     const cx = r.left + r.width / 2, tx = Math.min(Math.max(8, cx - tw / 2), vw - tw - 8), above = r.top - th - 22 > 70;
-    tip.classList.toggle('below', !above);
+    tip.classList.toggle('tip-below', !above);
     tip.style.left = `${tx + scrollX}px`; tip.style.top = `${above ? r.top + scrollY - th - 22 : r.bottom + scrollY + 14}px`;
     tip.style.setProperty('--ax', `${Math.min(Math.max(16, cx - tx), tw - 16)}px`);
   }
