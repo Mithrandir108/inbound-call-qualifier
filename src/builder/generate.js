@@ -26,7 +26,7 @@ export function inlineRefs(schema) {
 export const tool = { name: TOOL, description: 'Submit the agent configuration. Call it exactly once.', strict: true, input_schema: toStrictSchema(inlineRefs(schemas['agent-config'])) };
 
 export function buildRequest(notes, { model = process.env.MODEL ?? DEFAULT_MODEL } = {}) {
-  return { model, max_tokens: 2500, temperature: 0, system: PROMPT, tools: [tool], tool_choice: { type: 'tool', name: TOOL }, messages: [{ role: 'user', content: `<notes>\n${notes}\n</notes>` }] };
+  return { model, max_tokens: 2500, system: PROMPT, tools: [tool], tool_choice: { type: 'tool', name: TOOL }, messages: [{ role: 'user', content: `<notes>\n${notes}\n</notes>` }] };
 }
 
 export function createGenerator({ client, apiKey = process.env.ANTHROPIC_API_KEY, model } = {}) {

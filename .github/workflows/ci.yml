@@ -45,8 +45,9 @@ jobs:
       - name: Live evals pending
         if: env.ANTHROPIC_API_KEY == ''
         run: echo "::notice::Live evals pending, no ANTHROPIC_API_KEY secret. No model score reported."
+      # Kept when the gate fails: that is when the report is needed.
       - uses: actions/upload-artifact@v4
-        if: env.ANTHROPIC_API_KEY != ''
+        if: always() && env.ANTHROPIC_API_KEY != ''
         with:
           name: eval-report
           path: evals/reports/

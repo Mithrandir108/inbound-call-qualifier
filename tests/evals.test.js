@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeCase } from '../evals/graders.js';
+import { costOf, production } from '../evals/run.mjs';
 import { computeKpis } from '../src/monitoring/kpis.js';
 import { replay } from '../src/monitoring/report.mjs';
 import { cases, tenants } from '../src/fixtures.js';
@@ -43,4 +44,20 @@ test('monitoring replay covers 20 calls on 3 CRMs and labels the dataset fiction
   assert.equal(k.calls, 20); assert.equal(k.dataset, 'FICTIONAL');
   assert.deepEqual(k.by_crm, { hubspot: 10, salesforce: 5, monday: 5 });
   assert.deepEqual(k.model_status, { sample: 20 });
+});
+
+test('cost per call: price list times tokens, unknown stays unknown', () => {
+  assert.equal(costOf({ input_tokens: 1_000_000, output_tokens: 1_000_000 }, 'claude-haiku-5-5').toFixed(2), '0.60');
+  assert.equal(costOf(null, 'claude-haiku-5-5'), null);
+  assert.equal(costOf({ input_tokens: 1, output_tokens: 1 }, 'unlisted-model'), null);
+});
+
+test('production answers: fallback share, worst unit cost, latency', () => {
+  const p = production([
+    { id: 'a', trials: [{ model_status: 'ok', cost_usd: 0.001, model_ms: 900 }, { model_status: 'ok', cost_usd: 0.003, model_ms: 1500 }] },
+    { id: 'b', trials: [{ model_status: 'ok', cost_usd: 0.002, model_ms: 1000 }, { model_status: 'model_error', model_error: 'boom', cost_usd: null, model_ms: null }] },
+  ]);
+  assert.equal(p.fallback_rate, 0.25); assert.deepEqual(p.fallback_reasons, ['model_error: boom']);
+  assert.equal(p.cost_worst_usd, 0.003); assert.equal(p.cost_worst_case, 'a'); assert.equal(p.calls_with_cost, 3);
+  assert.equal(p.model_ms_p50, 1000); assert.equal(p.model_ms_p95, 1500);
 });

@@ -33,11 +33,12 @@ export function renderTranscript(transcript) {
   return `Language: ${transcript.language}\n<transcript>\n${lines.join('\n')}\n</transcript>`;
 }
 
+// No temperature, top_p or top_k: Claude Haiku 5.5 rejects them.
+// https://platform.claude.com/docs/en/models/haiku-4-5/migration-guide
 export function buildRequest(transcript, { model = process.env.MODEL ?? DEFAULT_MODEL } = {}) {
   return {
     model,
     max_tokens: 600,
-    temperature: 0,
     system: PROMPT,
     tools: [tool],
     tool_choice: { type: 'tool', name: TOOL },
@@ -67,10 +68,11 @@ export function createClaudeQualifier({ client, apiKey = process.env.ANTHROPIC_A
       const status = err.status ?? 0;
       return { status: 'model_error', error: err.message, retryable: status === 0 || status === 429 || status >= 500 };
     }
+    const meta = { usage: res.usage, ms: clock() - t0, model: req.model };
     const block = res.content?.find((b) => b.type === 'tool_use' && b.name === TOOL);
-    if (!block) return { status: 'model_error', error: `no ${TOOL} call (stop_reason ${res.stop_reason})`, retryable: false };
+    if (!block) return { status: 'model_error', error: `no ${TOOL} call (stop_reason ${res.stop_reason})`, retryable: false, ...meta };
     const v = validate('qualification', block.input);
-    if (!v.ok) return { status: 'invalid_output', errors: v.errors };
-    return { status: 'ok', qualification: block.input, usage: res.usage, ms: clock() - t0, model: req.model };
+    if (!v.ok) return { status: 'invalid_output', errors: v.errors, ...meta };
+    return { status: 'ok', qualification: block.input, ...meta };
   };
 }
