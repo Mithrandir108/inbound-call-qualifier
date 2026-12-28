@@ -46,4 +46,4 @@ Run: https://github.com/Mithrandir108/inbound-call-qualifier/actions/runs/522991
 
 **Control.** The same 20 cases, graded without a model: 4 pass (c06, c14, c15, c19), because the code alone sends them to human review. With 1 fixed answer for every call, the best score is 5. The other cases need a real reading of the call.
 
-**Limits.** 20 calls written by hand. The default timeout is 8 s & the median here is 14.4 s: on this machine, with the default timeout, more than half of the calls would go to human review.
+**Limits.** 20 calls written by hand. The default timeout is 8 s & the median here is 14.4 s: on this machine, with the default timeout, at least half of the calls would go to human review.
