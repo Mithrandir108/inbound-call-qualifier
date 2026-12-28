@@ -53,7 +53,7 @@ export function buildRequest(transcript, { model = process.env.MODEL ?? DEFAULT_
  *  { status: 'invalid_output', errors }             schema failed after parsing
  *  { status: 'model_error', error, retryable }      API down, timeout, refusal
  */
-export function createClaudeQualifier({ client, apiKey = process.env.ANTHROPIC_API_KEY, model, timeoutMs = 8000, clock = Date.now } = {}) {
+export function createClaudeQualifier({ client, apiKey = process.env.ANTHROPIC_API_KEY, model, timeoutMs = Number(process.env.MODEL_TIMEOUT_MS) || 8000, clock = Date.now } = {}) {
   return async function qualify(transcript) {
     if (!client && !apiKey) return { status: 'pending_model' };
     if (!client) {

@@ -2,6 +2,7 @@
 // Eval harness. Same pipeline as production, each tenant on its own vendor mock, fresh state per trial.
 //   node evals/run.mjs --mode sample     hand-written SAMPLE answers: checks harness + rules + connectors, NOT the model
 //   node evals/run.mjs --mode fallback   model forced to fail: every call must land in human review
+//   node evals/run.mjs --mode open       open model behind a local Anthropic-compatible server (ANTHROPIC_BASE_URL, MODEL): $0, says nothing about Claude
 //   node evals/run.mjs --mode live       real Claude (needs ANTHROPIC_API_KEY); without a key the report says pending
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,7 @@ export function production(rows) {
 const LABEL = {
   sample: 'SAMPLE mode: answers are hand-written references. This checks the harness, the guards, the rules and the CRM writes. It does not measure Claude.',
   fallback: 'FALLBACK mode: the model is forced to fail on every call. This checks that nothing is written as qualified without a model.',
+  open: `OPEN MODEL mode: ${model}, prompt ${PROMPT_VERSION}. Same pipeline, open weights from Hugging Face on a free GitHub runner. These figures describe this model on that machine. They do not measure Claude.`,
   live: `LIVE mode: ${model}, prompt ${PROMPT_VERSION}.`,
 };
 
@@ -64,6 +66,7 @@ export async function runEvals() {
   if (mode === 'live' && !process.env.ANTHROPIC_API_KEY) {
     return { mode, status: 'pending', label: 'LIVE run pending: no API key in this environment. No score is reported.', at: new Date().toISOString(), suites: {}, cases: [] };
   }
+  if (mode === 'open' && !(process.env.ANTHROPIC_BASE_URL && process.env.MODEL)) throw new Error('open mode needs ANTHROPIC_BASE_URL and MODEL');
   const selected = cases.filter((c) => !only || c.suite === only);
   const qualify = qualifierFor();
   const rows = [];
@@ -90,7 +93,7 @@ export async function runEvals() {
   }
   const g = suites[cfg.gate.suite];
   const gate = g ? g.pass_at_1 >= cfg.gate.pass_at_1 && g.pass_all_trials >= cfg.gate.pass_all_trials : null;
-  return { mode, status: 'ran', label: LABEL[mode], at: new Date().toISOString(), prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: mode === 'live' ? { model, ...production(rows) } : null, cases: rows };
+  return { mode, status: 'ran', label: LABEL[mode], at: new Date().toISOString(), prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: ['live', 'open'].includes(mode) ? { model, ...production(rows) } : null, cases: rows };
 }
 
 const usd = (x) => (x == null ? 'unknown' : `$${x.toFixed(6)}`);
@@ -124,6 +127,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, `${r.mode}.json`), JSON.stringify(r, null, 2));
   writeFileSync(join(out, `${r.mode}.md`), toMarkdown(r));
-  process.stdout.write(toMarkdown(r).split('\n').slice(0, r.mode === 'live' ? 60 : 14).join('\n') + '\n');
+  process.stdout.write(toMarkdown(r).split('\n').slice(0, ['live', 'open'].includes(r.mode) ? 60 : 14).join('\n') + '\n');
   if (r.status === 'ran' && r.gate.passed === false) process.exit(1);
 }

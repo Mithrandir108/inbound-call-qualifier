@@ -15,6 +15,7 @@
     "test:all": "npm test && npm run test:zapier && npm run test:workato",
     "mcp": "node mcp/server.js",
     "evals": "node evals/run.mjs --mode live",
+    "evals:open": "node evals/run.mjs --mode open",
     "evals:sample": "node evals/run.mjs --mode sample",
     "evals:fallback": "node evals/run.mjs --mode fallback",
     "monitor": "node src/monitoring/report.mjs",
