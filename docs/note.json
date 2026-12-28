@@ -2,7 +2,7 @@
   "meta": {
     "agent": "Inbound Call Qualifier",
     "client": "Forward Deployed Engineer application · Aircall, LatAm",
-    "date": "Dec 14, 2026",
+    "date": "Dec 28, 2026",
     "author": "Florian Nègre",
     "lang": "en",
     "file": "inbound-call-qualifier.build-note.html",
@@ -1005,6 +1005,77 @@
         "audience": "Product/Engineering",
         "lever": "1 connector, 1 builder, 1 loop that names the next agent",
         "measure": "Handoff topics ranked by people-minutes, agent 2 pass^3 in shadow mode, field failures turned into cases"
+      }
+    ]
+  },
+  "ops": {
+    "title": "Production starts",
+    "accent": "with these 4 invariants.",
+    "lede": "The measured start, the pilot frame and the failure already found, on 1 page.",
+    "baseline": [
+      {
+        "value": "20/20",
+        "label": "calls routed as labelled, n8n run with sample answers",
+        "source": "Live n8n run, Dec 14, 2026"
+      },
+      {
+        "value": "0",
+        "label": "calls read by the real model so far",
+        "source": "evals/reports/live.md"
+      },
+      {
+        "value": "To measure",
+        "label": "containment, AHT & CSAT over 2 weeks",
+        "source": "Pilot, weeks 1 & 2"
+      }
+    ],
+    "pilot": {
+      "scope": "1 phone number, 1 CRM, review mode: a person approves each write.",
+      "out": "Refunds, legal questions & outbound calls stay with people.",
+      "success": "9 test calls out of 10 are routed correctly on the first try, and 85% stay correct 3 times in a row. Then callers rate the service 4.0 out of 5 or more.",
+      "stop": "Model errors over 2% or human review over 30% of calls: back to the native CRM sync."
+    },
+    "postmortem": [
+      {
+        "date": "Dec 28, 2026",
+        "symptom": "Every live call would land in human review. Caught before the first live call.",
+        "cause": "Both Claude requests send temperature 0. Haiku 5.5 refuses that setting with a 400 error.",
+        "fix": "Remove the setting from both requests. Pending.",
+        "guard": "A test on the request body, plus the first live eval run. Pending."
+      }
+    ],
+    "signals": [
+      {
+        "q": "Share of runs that triggered a fallback",
+        "answer": "Unknown today",
+        "text": "The status of each call is logged, but no live call has run. The forced-failure test sent 20 of 20 calls to a person."
+      },
+      {
+        "q": "Worst unit cost of the week",
+        "answer": "Unknown today",
+        "text": "Token usage is logged per call. No live call has run, and the log holds no price."
+      }
+    ],
+    "invariants": [
+      {
+        "name": "Strict timeout",
+        "status": "pass",
+        "text": "8 s per attempt, 1 retry."
+      },
+      {
+        "name": "Validated output schema",
+        "status": "pass",
+        "text": "Strict tool call, then the full schema is checked again in code."
+      },
+      {
+        "name": "Token & cost cap per run",
+        "status": "partial",
+        "text": "600 output tokens per call. No cap in dollars."
+      },
+      {
+        "name": "Structured log with trace_id",
+        "status": "partial",
+        "text": "1 JSON event per call with its call_id, status & usage. A trace_id shared with n8n & the CRM is missing."
       }
     ]
   },
