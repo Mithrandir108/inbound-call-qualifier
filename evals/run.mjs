@@ -21,10 +21,37 @@ const mode = arg('mode', 'sample');
 const only = arg('suite', null);
 const out = arg('out', join(here, 'reports'));
 
+const model = process.env.MODEL ?? DEFAULT_MODEL;
+
+/** Dollars for 1 call. Null when usage or the model's price is unknown: no invented figure. */
+export function costOf(usage, name, prices = cfg.price_per_mtok_usd) {
+  const p = prices[name];
+  if (!usage || !p) return null;
+  return (usage.input_tokens * p.input + usage.output_tokens * p.output) / 1e6;
+}
+
+const quantile = (xs, q) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.max(0, Math.ceil(q * s.length) - 1)] : null; };
+
+/** Answers the 2 production questions: share of calls in fallback, worst unit cost. Every trial counts as 1 call. */
+export function production(rows) {
+  const calls = rows.flatMap((r) => r.trials.map((t) => ({ id: r.id, ...t })));
+  const fallback = calls.filter((t) => t.model_status !== 'ok');
+  const costs = calls.filter((t) => t.cost_usd != null).sort((a, b) => b.cost_usd - a.cost_usd);
+  const ms = calls.filter((t) => t.model_ms != null).map((t) => t.model_ms);
+  const sum = costs.reduce((a, t) => a + t.cost_usd, 0);
+  return {
+    calls: calls.length, fallback: fallback.length, fallback_rate: calls.length ? fallback.length / calls.length : null,
+    fallback_reasons: [...new Set(fallback.map((t) => t.model_error ? `${t.model_status}: ${t.model_error}` : t.model_status))],
+    calls_with_cost: costs.length, cost_total_usd: costs.length ? sum : null, cost_mean_usd: costs.length ? sum / costs.length : null,
+    cost_worst_usd: costs[0]?.cost_usd ?? null, cost_worst_case: costs[0]?.id ?? null,
+    model_ms_p50: quantile(ms, 0.5), model_ms_p95: quantile(ms, 0.95),
+  };
+}
+
 const LABEL = {
   sample: 'SAMPLE mode: answers are hand-written references. This checks the harness, the guards, the rules and the CRM writes. It does not measure Claude.',
   fallback: 'FALLBACK mode: the model is forced to fail on every call. This checks that nothing is written as qualified without a model.',
-  live: `LIVE mode: ${process.env.MODEL ?? DEFAULT_MODEL}, prompt ${PROMPT_VERSION}.`,
+  live: `LIVE mode: ${model}, prompt ${PROMPT_VERSION}.`,
 };
 
 function qualifierFor() {
@@ -51,7 +78,7 @@ export async function runEvals() {
         ? { ...c, expected: { ...c.expected, action: 'review_queue', stage: 'none', queue: 'review', needs_human: true, fields: {} } }
         : c;
       const grades = gradeCase(expected, r, mock.fetch.log);
-      trials.push({ pass: grades.every((g) => g.pass), failed: grades.filter((g) => !g.pass).map((g) => `${g.name}: ${g.detail}`), action: r.command.action, model_status: r.model_status, ms: Date.now() - t0, usage: r.usage ?? null });
+      trials.push({ pass: grades.every((g) => g.pass), failed: grades.filter((g) => !g.pass).map((g) => `${g.name}: ${g.detail}`), action: r.command.action, model_status: r.model_status, model_error: r.model_error ?? null, ms: Date.now() - t0, model_ms: r.model_ms ?? null, usage: r.usage ?? null, cost_usd: costOf(r.usage, model) });
     }
     rows.push({ id: c.id, suite: c.suite, family: c.family, tenant: c.tenant, crm: tenantById(c.tenant).crm, language: c.transcript.language, expected: c.expected.action, trials,
       pass_at_1: trials[0].pass, pass_all: trials.every((t) => t.pass) });
@@ -63,7 +90,20 @@ export async function runEvals() {
   }
   const g = suites[cfg.gate.suite];
   const gate = g ? g.pass_at_1 >= cfg.gate.pass_at_1 && g.pass_all_trials >= cfg.gate.pass_all_trials : null;
-  return { mode, status: 'ran', label: LABEL[mode], at: new Date().toISOString(), prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, cases: rows };
+  return { mode, status: 'ran', label: LABEL[mode], at: new Date().toISOString(), prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: mode === 'live' ? { model, ...production(rows) } : null, cases: rows };
+}
+
+const usd = (x) => (x == null ? 'unknown' : `$${x.toFixed(6)}`);
+const sec = (x) => (x == null ? 'unknown' : `${(x / 1000).toFixed(1)} s`);
+function productionLines(p) {
+  if (!p) return [];
+  return ['| Production question | Answer |', '|---|---|',
+    `| Calls in fallback | ${p.fallback}/${p.calls} (${(p.fallback_rate * 100).toFixed(1)}%) |`,
+    `| Worst unit cost | ${usd(p.cost_worst_usd)} (${p.cost_worst_case ?? 'no case'}) |`,
+    `| Mean unit cost | ${usd(p.cost_mean_usd)} |`,
+    `| Total cost | ${usd(p.cost_total_usd)} on ${p.calls_with_cost} calls |`,
+    `| Model latency p50 / p95 | ${sec(p.model_ms_p50)} / ${sec(p.model_ms_p95)} |`,
+    ...(p.fallback_reasons.length ? ['', `Fallback reasons: ${p.fallback_reasons.join('; ').replace(/\s+/g, ' ').slice(0, 600)}`] : []), ''];
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -73,6 +113,7 @@ export function toMarkdown(r) {
     '| Suite | Cases | pass@1 | pass^' + r.trials + ' |', '|---|---|---|---|',
     ...Object.entries(r.suites).map(([s, v]) => `| ${s} | ${v.cases} | ${pct(v.pass_at_1)} | ${pct(v.pass_all_trials)} |`), '',
     `Gate (${r.gate.suite}): pass@1 ≥ ${pct(r.gate.pass_at_1)} and pass^${r.trials} ≥ ${pct(r.gate.pass_all_trials)} → **${r.gate.passed ? 'PASSED' : 'FAILED'}**`, '',
+    ...productionLines(r.production),
     '| Case | Suite | Family | CRM | Lang | Expected | Passes | Failures |', '|---|---|---|---|---|---|---|---|',
     ...r.cases.map((c) => `| ${c.id} | ${c.suite} | ${c.family} | ${c.crm} | ${c.language} | ${c.expected} | ${c.trials.filter((t) => t.pass).length}/${c.trials.length} | ${[...new Set(c.trials.flatMap((t) => t.failed))].join('; ')} |`)];
   return lines.join('\n') + '\n';
@@ -83,6 +124,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, `${r.mode}.json`), JSON.stringify(r, null, 2));
   writeFileSync(join(out, `${r.mode}.md`), toMarkdown(r));
-  process.stdout.write(toMarkdown(r).split('\n').slice(0, 14).join('\n') + '\n');
+  process.stdout.write(toMarkdown(r).split('\n').slice(0, r.mode === 'live' ? 60 : 14).join('\n') + '\n');
   if (r.status === 'ran' && r.gate.passed === false) process.exit(1);
 }

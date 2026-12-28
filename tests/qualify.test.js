@@ -49,6 +49,11 @@ test('request: one strict tool, forced tool choice, masked and indexed transcrip
   assert.doesNotMatch(req.messages[0].content, /4111/);
 });
 
+test('request: no sampling setting, Haiku 5.5 rejects them', () => {
+  const req = buildRequest(byId('c01').transcript);
+  for (const k of ['temperature', 'top_p', 'top_k']) assert.equal(k in req, false, k);
+});
+
 test('the model-facing schema drops bounds; the code schema keeps them', () => {
   assert.equal(JSON.stringify(tool.input_schema).includes('maximum'), false);
   assert.equal(tool.input_schema.additionalProperties, false);
@@ -65,7 +70,7 @@ test('a valid tool call is accepted; an out-of-bounds one is caught by the code'
   const ok = await createClaudeQualifier({ client: client(baseQ) })(byId('c01').transcript);
   assert.equal(ok.status, 'ok'); assert.equal(ok.usage.input_tokens, 900);
   const bad = await createClaudeQualifier({ client: client({ ...baseQ, confidence: 7 }) })(byId('c01').transcript);
-  assert.equal(bad.status, 'invalid_output');
+  assert.equal(bad.status, 'invalid_output'); assert.equal(bad.usage.output_tokens, 120); // a refused answer was still paid for
 });
 
 test('an API outage is a retryable model_error, a 400 is not', async () => {

@@ -7,7 +7,7 @@ import { validate } from '../src/contracts.js';
 import { lint, MANDATORY_GUARDRAILS } from '../src/builder/lint.js';
 import { compile } from '../src/builder/compile.js';
 import { build } from '../src/builder/cli.mjs';
-import { createGenerator, tool, inlineRefs } from '../src/builder/generate.js';
+import { buildRequest, createGenerator, tool, inlineRefs } from '../src/builder/generate.js';
 
 const notesAlba = readFileSync('fixtures/discovery/clinicas-alba.md', 'utf8');
 const sample = (id) => JSON.parse(readFileSync(`samples/agent-configs/${id}.json`, 'utf8')).config;
@@ -98,4 +98,9 @@ test('the model-facing schema has no $ref and keeps additionalProperties false',
   assert.equal(JSON.stringify(tool.input_schema).includes('$ref'), false);
   assert.equal(tool.input_schema.properties.kpis.properties.aht_s.additionalProperties, false);
   assert.deepEqual(inlineRefs({ a: { $ref: '#/$defs/x' }, $defs: { x: { type: 'string' } } }), { a: { type: 'string' } });
+});
+
+test('builder request: no sampling setting, Haiku 5.5 rejects them', () => {
+  const req = buildRequest('notes');
+  for (const k of ['temperature', 'top_p', 'top_k']) assert.equal(k in req, false, k);
 });

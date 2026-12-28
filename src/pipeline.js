@@ -32,7 +32,8 @@ export async function processCall({ call, transcript, tenant, crm, qualify, log 
 
   const result = {
     call_id: call.id, tenant_id: tenant.id, crm: crm.vendor, prompt_version: PROMPT_VERSION,
-    model_status: model.status, qualification: model.qualification ?? null,
+    model_status: model.status, model_error: model.error ?? null, usage: model.usage ?? null, model_ms: model.ms ?? null,
+    qualification: model.qualification ?? null,
     flags, fired: decision.fired, command, crm_result: crmResult, trace,
   };
   log('call.processed', {
