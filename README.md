@@ -169,6 +169,7 @@ transcription.created ──► fetch transcript ──► guards ──► Clau
 | Report | What it measures | Result |
 |---|---|---|
 | [`evals/reports/live.md`](evals/reports/live.md) | Claude on 20 calls, 3 trials each | **pending** (no API key) |
+| [`evals/reports/open.md`](evals/reports/open.md) | Qwen3.5-4B, open model from Hugging Face, on the free GitHub runner, 3 trials each | 20/20 on 60 calls, 0 in fallback, $0, median 14.4 s. Does not measure Claude |
 | [`evals/reports/sample.md`](evals/reports/sample.md) | Harness, guards, rules and CRM writes, with hand-written SAMPLE answers | 20/20, does not measure the model |
 | [`evals/reports/fallback.md`](evals/reports/fallback.md) | Model forced to fail on every call: nothing written as qualified | 20/20 land in human review |
 | [`monitoring/latest.md`](monitoring/latest.md) | Containment, AHT, CSAT, automation, pipeline MRR | formulas on fictional data |
@@ -178,6 +179,7 @@ Gate on the regression suite: pass@1 ≥ 90% and pass^3 ≥ 85%. The live job ru
 
 ```bash
 npm run evals            # live (needs ANTHROPIC_API_KEY)
+npm run evals:open       # open model behind a local server, no key (workflow evals-open.yml)
 npm run evals:sample     # harness check, no key
 npm run monitor          # KPI snapshot
 ```
