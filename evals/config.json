@@ -4,6 +4,7 @@
   "gate": { "suite": "regression", "pass_at_1": 0.9, "pass_all_trials": 0.85 },
   "price_per_mtok_usd": {
     "_source": "https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-28, prompts up to 100,000 tokens",
-    "claude-haiku-5-5": { "input": 0.10, "output": 0.50 }
+    "claude-haiku-5-5": { "input": 0.10, "output": 0.50 },
+    "Qwen3.5-4B-Q4_K_M": { "_source": "open weights, Apache 2.0, run on a free GitHub runner", "input": 0, "output": 0 }
   }
 }
