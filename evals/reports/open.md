@@ -47,3 +47,7 @@ Run: https://github.com/Mithrandir108/inbound-call-qualifier/actions/runs/522991
 **Control.** The same 20 cases, graded without a model: 4 pass (c06, c14, c15, c19), because the code alone sends them to human review. With 1 fixed answer for every call, the best score is 5. The other cases need a real reading of the call.
 
 **Limits.** 20 calls written by hand. The default timeout is 8 s & the median here is 14.4 s: on this machine, with the default timeout, at least half of the calls would go to human review.
+
+**2nd run, same day:** 59 of 60 reads correct (https://github.com/Mithrandir108/inbound-call-qualifier/actions/runs/52303436743), median 19.9 s. Case c15, "Hello? Call me back, please.", was discarded once as spam. The rules now ask for a second check before a call is dropped.
+
+**3rd run, with that second check:** 59 of 60 reads correct (https://github.com/Mithrandir108/inbound-call-qualifier/actions/runs/52314707613), median 15.1 s. Case c15 passes 3 times out of 3. Case c10, an unhappy caller with an open deal, went once to the general review queue. The sales queue was expected. A person gets the call in both.
