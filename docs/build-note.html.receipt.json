@@ -1,8 +1,8 @@
 {
   "file": "build-note.html",
-  "sha256": "1ff343a8b0bd85ecad53f2ba81a1fe04960cf96720266a0466c070a7f36230aa",
-  "bytes": 204816,
-  "at": "2026-12-15T08:00:29+00:00",
+  "sha256": "03d93e08d4302021e2903467d2364c84cd36ca4250ced6e88f226722915baadb",
+  "bytes": 209156,
+  "at": "2026-12-28T09:15:00+00:00",
   "gates": {
     "validate": "pass",
     "deliver": "pass",
@@ -17,6 +17,7 @@
     "run",
     "deploy",
     "value",
+    "ops",
     "facts"
   ]
 }
