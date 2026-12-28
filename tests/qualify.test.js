@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { maskPII, screen, groundFields } from '../src/qualify/guards.js';
 import { buildRequest, createClaudeQualifier, toStrictSchema, tool } from '../src/qualify/claude.js';
 import { createSampleQualifier } from '../src/qualify/samples.js';
-import { decide } from '../src/qualify/rules.js';
+import { decide, safeToDiscard } from '../src/qualify/rules.js';
 import { processCall } from '../src/pipeline.js';
 import { createWorker } from '../src/worker.js';
 import { createCrm } from '../src/crm/index.js';
@@ -147,4 +147,17 @@ test('worker: transcription before call.ended is retried, then processed', async
   await work({ event: 'call.ended', data: c.call });
   const r = await work({ event: 'transcription.created', data: { call_id: c.call.id } });
   assert.equal(r.crm, 'monday'); assert.equal([...mock.state.items.values()][0].cols.status.label, 'SQL');
+});
+
+// Found by the open model run of Dec 28, 2026: "Hello? Call me back, please." was read as spam and dropped.
+test('rules: a call read as spam is dropped only when the caller said enough and asked for no call back', () => {
+  const spam = { ...baseQ, intent: 'spam_or_wrong_number', confidence: 0.95, fields: { first_name: null, last_name: null, company: null, city: null, need: null } };
+  const run = (c) => decide({ call: c.call, tenant: tenantById(c.tenant), transcript: c.transcript, flags: [], model: okModel(spam) });
+  const short = run(byId('c15'));
+  assert.equal(short.command.action, 'review_queue');
+  assert.match(short.fired.at(-1), /read as spam, but the caller asks for a call back/);
+  assert.equal(run(byId('c08')).command.action, 'discard');
+  assert.equal(safeToDiscard(caller('Hello? Hello?')).ok, false);
+  assert.equal(safeToDiscard(caller('Por favor llámame cuando puedas, estoy en la oficina hasta las seis')).ok, false);
+  assert.equal(safeToDiscard(caller('Me llamo Ana y marqué mal, buscaba la pizzería de la esquina')).ok, true);
 });

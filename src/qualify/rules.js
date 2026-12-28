@@ -6,6 +6,18 @@ import { groundFields, maskPII } from './guards.js';
 
 export const CONFIDENCE_FLOOR = 0.6;
 
+// A discarded call is lost for good. "Spam" from the model alone is not enough to drop it:
+// a caller who asks for a call back, or says fewer than 8 words, goes to a person.
+export const MIN_WORDS_TO_DISCARD = 8;
+const CALL_BACK = /\b(call|ring|phone) (me|us) (back|again)|\bcall ?back\b|return my call|devuelv\w+ la llamada|ll[aá]m[ea](me|nme|rme)|\bme (llaman|llame[ns]?|liga|ligam|liguem?)\b|retorn\w+ (a |minha )?(liga|chamada)|lig(ue|a|ar) (de volta|para mim)/i;
+export function safeToDiscard(transcript) {
+  const said = transcript.segments.filter((s) => s.speaker === 'caller').map((s) => s.text).join(' ');
+  if (CALL_BACK.test(said)) return { ok: false, why: 'the caller asks for a call back' };
+  const words = (said.match(/[\p{L}\p{N}']+/gu) ?? []).length;
+  if (words < MIN_WORDS_TO_DISCARD) return { ok: false, why: `only ${words} words from the caller` };
+  return { ok: true };
+}
+
 const FOLLOW_UP = {
   sql: { channel: 'callback', due_in_hours: 2, owner_queue: 'sales', template_id: 'sql-callback' },
   mql: { channel: 'email', due_in_hours: 24, owner_queue: 'sales', template_id: 'mql-nurture' },
@@ -57,7 +69,11 @@ export function decide({ call, tenant, transcript, flags, model }) {
   if (flags.includes('money') || q.intent === 'billing_question') return out('review_queue', 'customer', 'billing', 'rule: money or billing goes to billing');
   if (flags.includes('legal')) return out('review_queue', 'none', 'review', 'guard: legal question');
   if (q.intent === 'other') return out('review_queue', 'none', 'review', 'rule: intent other');
-  if (q.intent === 'spam_or_wrong_number') return out('discard', 'none', null, 'rule: spam or wrong number');
+  if (q.intent === 'spam_or_wrong_number') {
+    const check = safeToDiscard(transcript);
+    if (!check.ok) return out('review_queue', 'none', 'review', `rule: read as spam, but ${check.why}`);
+    return out('discard', 'none', null, 'rule: spam or wrong number');
+  }
   // 4. Unhappy callers with a deal in progress: a person calls back fast.
   if (q.intent === 'existing_opportunity') {
     if (flags.includes('frustration') || q.sentiment === 'negative' || q.needs_human) return out('review_queue', 'sql', 'sql', 'rule: unhappy open opportunity');
