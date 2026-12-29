@@ -117,7 +117,7 @@ export async function runEvals() {
   const gate = g ? g.pass_at_1 >= cfg.gate.pass_at_1 && g.pass_all_trials >= cfg.gate.pass_all_trials : null;
   const at = new Date().toISOString();
   const audit = { at, model: real ? model : `${mode} (no model)`, version, free_model: cfg.price_per_mtok_usd[model]?.input === 0 && cfg.price_per_mtok_usd[model]?.output === 0,
-    note: real ? null : LABEL[mode], langfuse: lf.urls,
+    note: real ? null : LABEL[mode], langfuse_on: lf.enabled, langfuse: lf.urls,
     rows: rows.map((r) => ({ id: r.id, suite: r.suite, expects_human: selected.find((c) => c.id === r.id).expected.needs_human,
       runs: r.trials.map((t) => ({ pass: t.pass, failed: t.failed, human: t.human, fallback: !['ok', 'sample'].includes(t.model_status), ms: t.model_ms, cost_usd: t.cost_usd, trace_id: t.trace_id })) })) };
   return { mode, status: 'ran', audit, label: LABEL[mode], at, prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: ['live', 'open'].includes(mode) ? { model, ...production(rows) } : null, cases: rows };
