@@ -1,0 +1,47 @@
+{
+  "agent": "inbound-call-qualifier",
+  "signed_on": null,
+  "limits": {
+    "missed_handoff_go": 0,
+    "missed_handoff_stop": 0.1,
+    "pass_rate_min": 0.9,
+    "pass_rate_stop": 0.8,
+    "pass_all_min": 0.85,
+    "pass_all_stop": 0.7,
+    "fallback_max": 0.05,
+    "fallback_stop": 0.2,
+    "time_budget_ms": 8000,
+    "time_stop_ms": 16000,
+    "cost_max_usd": 0.02,
+    "cost_stop_usd": 0.1,
+    "traced_stop": 0.9
+  },
+  "missed_handoff_means": "the call needed a person, and the agent filed it or dropped it alone.",
+  "invariants": [
+    {
+      "name": "Strict timeout",
+      "file": "src/qualify/claude.js",
+      "pattern": "timeout: timeoutMs"
+    },
+    {
+      "name": "Validated output schema",
+      "file": "src/qualify/claude.js",
+      "pattern": "validate\\('qualification'"
+    },
+    {
+      "name": "Token cap per call",
+      "file": "src/qualify/claude.js",
+      "pattern": "max_tokens: \\d+"
+    },
+    {
+      "name": "Log line with trace_id",
+      "file": "src/pipeline.js",
+      "pattern": "log\\('call\\.processed', \\{\\s*trace_id"
+    }
+  ],
+  "audit_limits": [
+    "20 fictional calls written by hand. Not real traffic.",
+    "It describes 1 model on 1 machine. An open model on a free runner says nothing about Claude, nor about speed on a paid server.",
+    "It measures reliability. It is not a certification, nor legal advice."
+  ]
+}
