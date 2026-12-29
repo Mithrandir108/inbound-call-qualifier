@@ -194,7 +194,7 @@ With the `LANGFUSE_PUBLIC_KEY` & `LANGFUSE_SECRET_KEY` secrets, each eval run is
 | Traces | 1 trace per run: guards, model call, rules, CRM write. Emails & phone numbers hidden before sending | first real send checked on 29 December 2026, with test answers |
 | Evaluation | The 20 cases as a dataset, 1 experiment per trial, each code check as a score | same |
 | Metrics | `observability/dashboard.mjs` creates a dashboard: runs correct, handoffs missed, fallback, latency | same |
-| Audit | `observability/audit.mjs` turns a run into 1 page with a verdict: Go, Fix or Stop. Limits in `observability/criteria.json` | runs locally · limits not signed yet |
+| Audit | `observability/audit.mjs` turns a run into 1 page with a verdict: Go, Fix or Stop. Limits in `observability/criteria.json` | runs locally · limits signed on 29 December 2026 |
 
 A handoff missed means the call needed a person and the agent filed it or dropped it alone. It is the critical error. Past any Stop limit, the GitHub run turns red.
 Without the secrets nothing is sent and the evals run as before. The server sends nothing to Langfuse.
