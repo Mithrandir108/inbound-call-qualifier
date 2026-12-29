@@ -169,7 +169,7 @@ transcription.created ──► fetch transcript ──► guards ──► Clau
 | Report | What it measures | Result |
 |---|---|---|
 | [`evals/reports/live.md`](evals/reports/live.md) | Claude on 20 calls, 3 trials each | **pending** (no API key) |
-| [`evals/reports/open.md`](evals/reports/open.md) | Qwen3.5-4B, open model from Hugging Face, on the free GitHub runner, 3 trials each | 20/20 on 60 calls, 0 in fallback, $0, median 14.4 s. Does not measure Claude |
+| [`evals/reports/open.md`](evals/reports/open.md) | Qwen3.5-4B, open model from Hugging Face, on the free GitHub runner, 3 trials each | 178 of 180 reads correct over 3 runs, 0 in fallback, $0, median 14.4 to 19.9 s. Does not measure Claude |
 | [`evals/reports/sample.md`](evals/reports/sample.md) | Harness, guards, rules and CRM writes, with hand-written SAMPLE answers | 20/20, does not measure the model |
 | [`evals/reports/fallback.md`](evals/reports/fallback.md) | Model forced to fail on every call: nothing written as qualified | 20/20 land in human review |
 | [`monitoring/latest.md`](monitoring/latest.md) | Containment, AHT, CSAT, automation, pipeline MRR | formulas on fictional data |

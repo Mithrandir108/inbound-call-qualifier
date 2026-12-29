@@ -1011,7 +1011,7 @@
   "ops": {
     "title": "Production starts",
     "accent": "with these 4 invariants.",
-    "lede": "The measured start, the pilot frame and the failure already found, on 1 page.",
+    "lede": "The measured start, the pilot frame and the failures already found, on 1 page.",
     "baseline": [
       {
         "value": "20/20",
@@ -1019,9 +1019,9 @@
         "source": "Live n8n run, Dec 14, 2026"
       },
       {
-        "value": "0",
-        "label": "calls read by the real model so far",
-        "source": "evals/reports/live.md"
+        "value": "119/120",
+        "label": "test reads correct with an open model, over 2 runs",
+        "source": "Qwen3.5-4B, Dec 28, 2026"
       },
       {
         "value": "To measure",
@@ -1040,20 +1040,27 @@
         "date": "Dec 28, 2026",
         "symptom": "Every live call would land in human review. Caught before the first live call.",
         "cause": "Both Claude requests send temperature 0. Haiku 5.5 refuses that setting with a 400 error.",
-        "fix": "Remove the setting from both requests. Pending.",
-        "guard": "A test on the request body, plus the first live eval run. Pending."
+        "fix": "Setting removed from both requests. Done Dec 28, 2026.",
+        "guard": "A test on the request body: done. First run with Claude: pending."
+      },
+      {
+        "date": "Dec 28, 2026",
+        "symptom": "A caller who only asked for a call back was discarded, 1 time in 6.",
+        "cause": "The model read the call as spam, and the rule drops spam with no second check.",
+        "fix": "Spam is dropped only when the caller said 8 words or more & asked for no call back. Else a person gets it.",
+        "guard": "1 test on this exact call, plus a new run with the open model."
       }
     ],
     "signals": [
       {
         "q": "Share of runs that triggered a fallback",
-        "answer": "Unknown today",
-        "text": "The status of each call is logged, but no live call has run. The forced-failure test sent 20 of 20 calls to a person."
+        "answer": "0%",
+        "text": "0 of 120 test reads, with a 10 min limit. At the planned 8 s, at least half would go to a person on this free machine."
       },
       {
         "q": "Worst unit cost of the week",
-        "answer": "Unknown today",
-        "text": "Token usage is logged per call. No live call has run, and the log holds no price."
+        "answer": "$0",
+        "text": "Open model on a free GitHub machine. The cost with Claude is still unknown."
       }
     ],
     "invariants": [
