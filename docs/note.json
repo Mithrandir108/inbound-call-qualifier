@@ -1112,6 +1112,10 @@
         "a": "The status is model_error, no field is written, and the call goes to human review. The fallback eval forces this on all 20 calls."
       },
       {
+        "q": "Why an open model for the tests?",
+        "a": "It shows that the code rules hold without relying on 1 vendor. It can also run on the client's own servers, so data stays there. Claude stays the production choice, to be measured on the same cases."
+      },
+      {
         "q": "How would you run a pilot?",
         "a": "2 weeks of baseline on containment, AHT and CSAT, then the flow on 1 number in review mode, then automation per intent, with a continue, adapt or stop decision at day 90."
       },
