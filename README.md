@@ -184,6 +184,23 @@ npm run evals:sample     # harness check, no key
 npm run monitor          # KPI snapshot
 ```
 
+## Observability & audit
+Every call has 1 `trace_id`, in the result and in the log line, also when it fails.
+
+With the `LANGFUSE_PUBLIC_KEY` & `LANGFUSE_SECRET_KEY` secrets, each eval run is also sent to [Langfuse](https://langfuse.com):
+
+| Piece | What it does | Status |
+|---|---|---|
+| Traces | 1 trace per run: guards, model call, rules, CRM write. Emails & phone numbers hidden before sending | tested on a fake server · first real send pending |
+| Evaluation | The 20 cases as a dataset, 1 experiment per trial, each code check as a score | same |
+| Metrics | `observability/dashboard.mjs` creates a dashboard: runs correct, handoffs missed, fallback, latency | same |
+| Audit | `observability/audit.mjs` turns a run into 1 page with a verdict: Go, Fix or Stop. Limits in `observability/criteria.json` | runs locally · limits not signed yet |
+
+A handoff missed means the call needed a person and the agent filed it or dropped it alone. It is the critical error: above 10% the audit says Stop and the GitHub run turns red.
+Without the secrets nothing is sent and the evals run as before. The server sends nothing to Langfuse.
+
+To check the keys: Actions, "Langfuse check", Run workflow (or the label `langfuse-check` on a pull request). No model, no cost.
+
 ## Low-code orchestration
 
 The orchestrator owns the sequence. The service owns the judgement (guards, Claude, rules) and the CRM contract, through 3 endpoints: `POST /v1/qualify`, `POST /v1/crm/apply`, `GET /v1/results`.

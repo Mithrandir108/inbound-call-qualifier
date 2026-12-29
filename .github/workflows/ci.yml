@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm ci --prefix observability
       - run: npm test
       - run: npm ci --prefix orchestration/zapier
       - run: npm run test:zapier

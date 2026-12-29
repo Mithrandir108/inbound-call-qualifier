@@ -1,5 +1,6 @@
 name: Evals · open model
 # The same 20 calls x 3, read by an open model from Hugging Face on the free runner. No key, no cost.
+# With the 2 LANGFUSE secrets, each run is also sent to Langfuse. Without them, only the report below is written.
 # Starts by hand, or when the label "run-open-evals" is put on a pull request.
 on:
   workflow_dispatch:
@@ -18,6 +19,9 @@ jobs:
       ANTHROPIC_BASE_URL: http://127.0.0.1:8080
       ANTHROPIC_API_KEY: local-server-no-key
       MODEL_TIMEOUT_MS: 600000
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_BASE_URL: https://cloud.langfuse.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +29,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm ci --prefix observability
       - name: Download the model
         run: |
           mkdir -p "$RUNNER_TEMP/models"
@@ -41,8 +46,12 @@ jobs:
       - name: Full report
         if: always()
         run: cat evals/reports/open.md 2>/dev/null || true; docker logs llm 2>&1 | tail -25
+      # Red on Stop: GitHub then sends its usual email. That is the alert.
+      - name: Audit (Go, Fix or Stop)
+        if: always()
+        run: node observability/audit.mjs evals/reports/open.json --out evals/reports/open-audit.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: eval-report-open
-          path: evals/reports/open.*
+          path: evals/reports/open*

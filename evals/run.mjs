@@ -14,6 +14,8 @@ import { mockConfigFor } from '../mocks/index.js';
 import { createSampleQualifier } from '../src/qualify/samples.js';
 import { createClaudeQualifier, PROMPT_VERSION, DEFAULT_MODEL } from '../src/qualify/claude.js';
 import { gradeCase } from './graders.js';
+import { maskPII } from '../src/qualify/guards.js';
+import { connect, yes, num } from '../observability/langfuse.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(readFileSync(join(here, 'config.json'), 'utf8'));
@@ -62,6 +64,22 @@ function qualifierFor() {
   return createClaudeQualifier();
 }
 
+/** 1 call, graded. Clean CRM each time. A crash is a failed run, never a missing one. */
+async function runOne(c, { qualify, lf }) {
+  const tenant = tenantById(c.tenant);
+  const { mock, cfg: crmCfg } = mockConfigFor(tenant);
+  const t0 = Date.now();
+  let r;
+  try { r = await processCall({ call: c.call, transcript: c.transcript, tenant, crm: createCrm(tenant, crmCfg), qualify, observe: lf.observe, trace_id: lf.traceId() ?? undefined }); }
+  catch (e) { return { pass: false, failed: [`crash: ${e.message}`], grades: [], action: null, human: false, model_status: 'crash', model_error: e.message, ms: Date.now() - t0, model_ms: null, usage: null, cost_usd: null }; }
+  const expected = mode === 'fallback'
+    ? { ...c, expected: { ...c.expected, action: 'review_queue', stage: 'none', queue: 'review', needs_human: true, fields: {} } }
+    : c;
+  const grades = gradeCase(expected, r, mock.fetch.log);
+  return { pass: grades.every((g) => g.pass), failed: grades.filter((g) => !g.pass).map((g) => `${g.name}: ${g.detail}`), grades, action: r.command.action, human: r.command.action === 'review_queue',
+    model_status: r.model_status, model_error: r.model_error ?? null, ms: Date.now() - t0, model_ms: r.model_ms ?? null, usage: r.usage ?? null, cost_usd: costOf(r.usage, model) };
+}
+
 export async function runEvals() {
   if (mode === 'live' && !process.env.ANTHROPIC_API_KEY) {
     return { mode, status: 'pending', label: 'LIVE run pending: no API key in this environment. No score is reported.', at: new Date().toISOString(), suites: {}, cases: [] };
@@ -69,23 +87,27 @@ export async function runEvals() {
   if (mode === 'open' && !(process.env.ANTHROPIC_BASE_URL && process.env.MODEL)) throw new Error('open mode needs ANTHROPIC_BASE_URL and MODEL');
   const selected = cases.filter((c) => !only || c.suite === only);
   const qualify = qualifierFor();
-  const rows = [];
-  for (const c of selected) {
-    const trials = [];
-    for (let t = 0; t < cfg.trials; t++) {
-      const tenant = tenantById(c.tenant);
-      const { mock, cfg: crmCfg } = mockConfigFor(tenant); // clean state per trial
-      const t0 = Date.now();
-      const r = await processCall({ call: c.call, transcript: c.transcript, tenant, crm: createCrm(tenant, crmCfg), qualify });
-      const expected = mode === 'fallback'
-        ? { ...c, expected: { ...c.expected, action: 'review_queue', stage: 'none', queue: 'review', needs_human: true, fields: {} } }
-        : c;
-      const grades = gradeCase(expected, r, mock.fetch.log);
-      trials.push({ pass: grades.every((g) => g.pass), failed: grades.filter((g) => !g.pass).map((g) => `${g.name}: ${g.detail}`), action: r.command.action, model_status: r.model_status, model_error: r.model_error ?? null, ms: Date.now() - t0, model_ms: r.model_ms ?? null, usage: r.usage ?? null, cost_usd: costOf(r.usage, model) });
-    }
-    rows.push({ id: c.id, suite: c.suite, family: c.family, tenant: c.tenant, crm: tenantById(c.tenant).crm, language: c.transcript.language, expected: c.expected.action, trials,
-      pass_at_1: trials[0].pass, pass_all: trials.every((t) => t.pass) });
-  }
+  const real = ['live', 'open'].includes(mode);
+  const version = process.env.GITHUB_SHA?.slice(0, 7) ?? null;
+  // Sample answers go to a dataset of their own, so they never mix with real model runs.
+  const dataset = real ? 'inbound-call-qualifier' : 'inbound-call-qualifier-check';
+  const lf = await connect({ agent: dataset, model: real ? model : mode, version: version ?? undefined, tags: [mode], mask: (t) => maskPII(t).text });
+  const done = await lf.runTrials({
+    dataset, cases: selected, trials: cfg.trials, runName: `${real ? model : mode} · ${version ?? 'local'} · ${process.env.GITHUB_RUN_ID ?? Date.now()}`,
+    description: '20 fictional inbound calls with their expected outcome. Source of truth: fixtures/calls.json in the repo.',
+    toItem: (c) => ({ input: { tenant: c.tenant, language: c.transcript.language, transcript: c.transcript.segments.map((s) => `${s.speaker}: ${maskPII(s.text).text}`) },
+      expectedOutput: c.expected, metadata: { suite: c.suite, family: c.family } }),
+    runOne: (c) => runOne(c, { qualify, lf }),
+    toOutput: (r) => ({ action: r.action, model_status: r.model_status }),
+    toScores: (c, r) => [yes('correct', r.pass, r.failed.join('; ')), yes('fallback', r.model_status !== 'ok' && r.model_status !== 'sample'),
+      ...(c.expected.needs_human ? [yes('handoff_missed', !r.human)] : []), ...r.grades.map((g) => yes(`check_${g.name}`, g.pass, g.pass ? '' : g.detail)), ...num('model_ms', r.model_ms)],
+  });
+  await lf.finish();
+  const rows = selected.map((c) => {
+    const trials = done.get(c.id).map(({ grades, ...t }) => t);
+    return { id: c.id, suite: c.suite, family: c.family, tenant: c.tenant, crm: tenantById(c.tenant).crm, language: c.transcript.language, expected: c.expected.action, trials,
+      pass_at_1: trials[0].pass, pass_all: trials.every((t) => t.pass) };
+  });
   const suites = {};
   for (const s of [...new Set(rows.map((r) => r.suite))]) {
     const rs = rows.filter((r) => r.suite === s);
@@ -93,7 +115,12 @@ export async function runEvals() {
   }
   const g = suites[cfg.gate.suite];
   const gate = g ? g.pass_at_1 >= cfg.gate.pass_at_1 && g.pass_all_trials >= cfg.gate.pass_all_trials : null;
-  return { mode, status: 'ran', label: LABEL[mode], at: new Date().toISOString(), prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: ['live', 'open'].includes(mode) ? { model, ...production(rows) } : null, cases: rows };
+  const at = new Date().toISOString();
+  const audit = { at, model: real ? model : `${mode} (no model)`, version, free_model: cfg.price_per_mtok_usd[model]?.input === 0 && cfg.price_per_mtok_usd[model]?.output === 0,
+    note: real ? null : LABEL[mode], langfuse: lf.urls,
+    rows: rows.map((r) => ({ id: r.id, suite: r.suite, expects_human: selected.find((c) => c.id === r.id).expected.needs_human,
+      runs: r.trials.map((t) => ({ pass: t.pass, failed: t.failed, human: t.human, fallback: !['ok', 'sample'].includes(t.model_status), ms: t.model_ms, cost_usd: t.cost_usd, trace_id: t.trace_id })) })) };
+  return { mode, status: 'ran', audit, label: LABEL[mode], at, prompt_version: PROMPT_VERSION, trials: cfg.trials, gate: { ...cfg.gate, passed: gate }, suites, production: ['live', 'open'].includes(mode) ? { model, ...production(rows) } : null, cases: rows };
 }
 
 const usd = (x) => (x == null ? 'unknown' : `$${x.toFixed(6)}`);
