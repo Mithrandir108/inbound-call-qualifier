@@ -1019,8 +1019,8 @@
         "source": "Live n8n run, Dec 14, 2026"
       },
       {
-        "value": "119/120",
-        "label": "test reads correct with an open model, over 2 runs",
+        "value": "178/180",
+        "label": "test reads correct with an open model, over 3 runs",
         "source": "Qwen3.5-4B, Dec 28, 2026"
       },
       {
@@ -1055,7 +1055,7 @@
       {
         "q": "Share of runs that triggered a fallback",
         "answer": "0%",
-        "text": "0 of 120 test reads, with a 10 min limit. At the planned 8 s, at least half would go to a person on this free machine."
+        "text": "0 of 180 test reads, with a 10 min limit. At the planned 8 s, at least half would go to a person on this free machine."
       },
       {
         "q": "Worst unit cost of the week",
